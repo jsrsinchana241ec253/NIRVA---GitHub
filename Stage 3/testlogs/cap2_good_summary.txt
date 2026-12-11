@@ -1,0 +1,22 @@
+=== cap2_good.txt ===
+samples 1596, sample-number gaps 0, duration 61.3 s, rate by Blue Pill clock 26.04 Hz
+stopwatch 60.0 s vs last tick 61.4 s -> clock factor 0.977, real rate 26.64 Hz (human timing error about +/-0.5 s = +/-0.8 %)
+dupIR 0.45 % (chance is 0.4 %), saturated samples: 0
+settled segment 7.1 s to 59.8 s | IR mean 130101, RED mean 103817
+ripple/DC: IR 0.19 %, RED 0.11 % | red-IR correlation 0.75
+
+HEART RATE, bpm, using rate 26.04 Hz   median (min to max, n)
+  A FFT 15 s windows          83.2  (80.0 to 87.3, n=8)
+  B autocorrelation 15 s      82.9  (41.8 to 86.2, n=8)
+  C firmware v3 replay        82.0  (71.0 to 87.0, n=49)   valid 43/56 windows
+  D candidate v4 (10 s DFT, tracking)  83.1  (77.8 to 85.8, n=30)
+  with the stopwatch-corrected rate (26.64 Hz) multiply by 1.023:  A 85.1  B 84.8  D 85.0
+  vs Omron pulse 81: A +2.7%  B +2.3%  C +1.2%  D +2.6%
+  C worst single reading error vs Omron: 12.3 %
+  D worst single reading error vs Omron: 5.9 %
+
+SpO2 (UNCALIBRATED formula output, not a measurement)
+  R (20 s windows, band 0.99-1.79 Hz) = 0.41 +/- 0.05  (n=4)
+  generic quadratic 99.7 %, linear 110-25R 99.8 %
+  firmware v3 replay SpO2   99.0  (90.1 to 99.7, n=49)
+  candidate v4 R 0.39 (range 0.32 to 0.47, lock-in at heart-rate frequency)
