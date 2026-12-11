@@ -1,0 +1,41 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.01 15:45:21 =~=~=~=~=~=~=~=~=~=~=~=
+
+--- MAX30102 bring-up ---
+Bus level test (1 = high, 0 = low)
+mode       SCL(PB6) SDA(PB7)
+no pull    1        1
+pull-up    1        1
+pull-down  1        1
+I2C scan...
+  found 0x57 (HAL 0xAE)
+Part ID = 0x15 (expect 0x15)
+max30102_init = 0
+RED=1801 IR=1799 no finger
+RED=1802 IR=1799 no finger
+RED=1800 IR=1799 no finger
+RED=1812 IR=1799 no finger
+RED=1806 IR=1799 no finger
+RED=1795 IR=1799 no finger
+RED=1802 IR=1799 no finger
+RED=1807 IR=1799 no finger
+RED=1798 IR=1799 no finger
+RED=1799 IR=1799 no finger
+RED=1798 IR=1799 no finger
+RED=1802 IR=1799 no finger
+RED=1803 IR=1799 no finger
+RED=1807 IR=1799 no finger
+RED=1806 IR=1799 no finger
+RED=1795 IR=1799 no finger
+RED=1806 IR=1799 no finger
+RED=1815 IR=1799 no finger
+RED=1825 IR=1799 no finger
+RED=1837 IR=1799 no finger
+RED=1805 IR=1799 no finger
+RED=1797 IR=1799 no finger
+RED=1799 IR=1799 no finger
+RED=1804 IR=1799 no finger
+RED=1810 IR=1799 no finger
+RED=1811 IR=1799 no finger
+RED=1812 IR=1799 no finger
+RED=1806 IR=1799 no finger
+RE

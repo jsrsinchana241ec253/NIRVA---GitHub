@@ -1,0 +1,185 @@
+--- MAX30102 bring-up ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  found 0x57 (HAL 0xAE)
+Part ID = 0x15 (expect 0x15)
+max30102_init = 0
+Register dump:
+  reg 0x00 = 0x01
+  reg 0x04 = 0x00
+  reg 0x05 = 0x00
+  reg 0x06 = 0x00
+  reg 0x08 = 0x5F
+  reg 0x09 = 0x03
+  reg 0x0A = 0x27
+  reg 0x0C = 0x24
+  reg 0x0D = 0x24
+Entering main loop //Trial C 
+t=1s n=25 RED mean=737 p2p=82 | IR mean=680 p2p=88 dupIR=0 rs=0 no finger
+t=2s n=27 RED mean=2640 p2p=16957 | IR mean=2479 p2p=17333 dupIR=0 rs=0 no finge                                                                                                             r
+t=3s n=26 RED mean=84252 p2p=65154 | IR mean=102967 p2p=90374 dupIR=0 rs=0 FINGE                                                                                                             R
+t=4s n=26 RED mean=99015 p2p=1568 | IR mean=123729 p2p=1699 dupIR=0 rs=0 FINGER
+t=5s n=26 RED mean=100605 p2p=626 | IR mean=125474 p2p=796 dupIR=0 rs=0 FINGER
+t=6s n=26 RED mean=100627 p2p=2372 | IR mean=125229 p2p=4399 dupIR=0 rs=0 FINGER
+t=7s n=26 RED mean=99544 p2p=5412 | IR mean=119750 p2p=6745 dupIR=0 rs=0 FINGER
+t=8s n=26 RED mean=98548 p2p=1782 | IR mean=115693 p2p=3127 dupIR=0 rs=0 FINGER
+t=9s n=26 RED mean=98888 p2p=1561 | IR mean=114295 p2p=1257 dupIR=0 rs=0 FINGER
+t=10s n=26 RED mean=98514 p2p=327 | IR mean=112767 p2p=839 dupIR=0 rs=0 FINGER
+t=11s n=27 RED mean=96963 p2p=3432 | IR mean=110565 p2p=4450 dupIR=0 rs=0 FINGER
+t=12s n=26 RED mean=95999 p2p=442 | IR mean=108984 p2p=597 dupIR=0 rs=0 FINGER
+t=13s n=26 RED mean=96413 p2p=734 | IR mean=109323 p2p=626 dupIR=0 rs=0 FINGER
+t=14s n=26 RED mean=96207 p2p=1286 | IR mean=108627 p2p=1419 dupIR=0 rs=0 FINGER
+t=15s n=26 RED mean=98753 p2p=3481 | IR mean=108573 p2p=13597 dupIR=0 rs=0 FINGE                                                                                                             R
+t=16s n=26 RED mean=98524 p2p=15306 | IR mean=109919 p2p=21990 dupIR=0 rs=0 FING                                                                                                             ER
+t=17s n=26 RED mean=89870 p2p=5103 | IR mean=97518 p2p=7055 dupIR=0 rs=0 FINGER
+t=18s n=26 RED mean=91167 p2p=5232 | IR mean=99523 p2p=7352 dupIR=0 rs=0 FINGER
+t=19s n=26 RED mean=91599 p2p=2308 | IR mean=100179 p2p=2690 dupIR=0 rs=0 FINGER
+t=20s n=26 RED mean=90497 p2p=1667 | IR mean=98907 p2p=2169 dupIR=0 rs=0 FINGER
+t=21s n=27 RED mean=90593 p2p=533 | IR mean=98648 p2p=1091 dupIR=1 rs=0 FINGER
+t=22s n=26 RED mean=91022 p2p=405 | IR mean=99209 p2p=352 dupIR=0 rs=0 FINGER
+t=23s n=26 RED mean=91663 p2p=8200 | IR mean=99631 p2p=9378 dupIR=0 rs=0 FINGER
+t=24s n=26 RED mean=86933 p2p=14934 | IR mean=93364 p2p=20420 dupIR=0 rs=0 FINGE                                                                                                             R
+t=25s n=26 RED mean=92413 p2p=5832 | IR mean=98698 p2p=9153 dupIR=0 rs=0 FINGER
+t=26s n=26 RED mean=90336 p2p=1852 | IR mean=96446 p2p=1425 dupIR=0 rs=0 FINGER
+t=27s n=26 RED mean=90234 p2p=12197 | IR mean=95712 p2p=14469 dupIR=0 rs=0 FINGE                                                                                                             R
+t=28s n=26 RED mean=90316 p2p=3651 | IR mean=94799 p2p=5059 dupIR=0 rs=0 FINGER
+t=29s n=26 RED mean=88289 p2p=576 | IR mean=92193 p2p=591 dupIR=0 rs=0 FINGER
+t=30s n=27 RED mean=88092 p2p=656 | IR mean=91982 p2p=775 dupIR=0 rs=0 FINGER
+t=31s n=26 RED mean=88386 p2p=786 | IR mean=92129 p2p=893 dupIR=0 rs=0 FINGER
+t=32s n=26 RED mean=89026 p2p=463 | IR mean=92702 p2p=644 dupIR=0 rs=0 FINGER
+
+--- MAX30102 bring-up ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  found 0x57 (HAL 0xAE)
+Part ID = 0x15 (expect 0x15)
+max30102_init = 0
+Register dump:
+  reg 0x00 = 0x01
+  reg 0x04 = 0x00
+  reg 0x05 = 0x00
+  reg 0x06 = 0x00
+  reg 0x08 = 0x5F
+  reg 0x09 = 0x03
+  reg 0x0A = 0x27
+  reg 0x0C = 0x24
+  reg 0x0D = 0x24
+Entering main loop    // Trial D
+t=1s n=25 RED mean=118195 p2p=38389 | IR mean=139405 p2p=60602 dupIR=0 rs=0 FING                                                                                                             ER
+t=2s n=27 RED mean=119567 p2p=511 | IR mean=141930 p2p=489 dupIR=1 rs=0 FINGER
+t=3s n=26 RED mean=119821 p2p=779 | IR mean=141913 p2p=484 dupIR=1 rs=0 FINGER
+t=4s n=26 RED mean=120684 p2p=603 | IR mean=141937 p2p=537 dupIR=0 rs=0 FINGER
+t=5s n=26 RED mean=120874 p2p=1202 | IR mean=141802 p2p=807 dupIR=0 rs=0 FINGER
+t=6s n=26 RED mean=121949 p2p=543 | IR mean=142320 p2p=633 dupIR=0 rs=0 FINGER
+t=7s n=26 RED mean=121023 p2p=1890 | IR mean=141408 p2p=2089 dupIR=0 rs=0 FINGER
+t=8s n=26 RED mean=119727 p2p=798 | IR mean=139983 p2p=1076 dupIR=0 rs=0 FINGER
+t=9s n=26 RED mean=119226 p2p=402 | IR mean=139043 p2p=345 dupIR=0 rs=0 FINGER
+t=10s n=26 RED mean=119629 p2p=813 | IR mean=139865 p2p=1288 dupIR=0 rs=0 FINGER
+t=11s n=27 RED mean=119455 p2p=454 | IR mean=140264 p2p=331 dupIR=0 rs=0 FINGER
+t=12s n=26 RED mean=119514 p2p=296 | IR mean=139936 p2p=346 dupIR=0 rs=0 FINGER
+t=13s n=26 RED mean=119599 p2p=236 | IR mean=140301 p2p=548 dupIR=0 rs=0 FINGER
+t=14s n=26 RED mean=119459 p2p=175 | IR mean=140234 p2p=228 dupIR=0 rs=0 FINGER
+t=15s n=26 RED mean=119080 p2p=295 | IR mean=139782 p2p=366 dupIR=0 rs=0 FINGER
+t=16s n=26 RED mean=118949 p2p=432 | IR mean=139675 p2p=431 dupIR=0 rs=0 FINGER
+t=17s n=26 RED mean=118540 p2p=282 | IR mean=139192 p2p=223 dupIR=1 rs=0 FINGER
+t=18s n=26 RED mean=118363 p2p=216 | IR mean=138986 p2p=262 dupIR=1 rs=0 FINGER
+t=19s n=26 RED mean=118201 p2p=141 | IR mean=138819 p2p=173 dupIR=0 rs=0 FINGER
+t=20s n=26 RED mean=45860 p2p=118346 | IR mean=52962 p2p=140134 dupIR=0 rs=0 FIN                                                                                                             GER
+
+--- MAX30102 bring-up ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  found 0x57 (HAL 0xAE)
+Part ID = 0x15 (expect 0x15)
+max30102_init = 0
+Register dump:
+  reg 0x00 = 0x01
+  reg 0x04 = 0x00
+  reg 0x05 = 0x00
+  reg 0x06 = 0x00
+  reg 0x08 = 0x5F
+  reg 0x09 = 0x03
+  reg 0x0A = 0x27
+  reg 0x0C = 0x24
+  reg 0x0D = 0x24
+Entering main loop
+t=1s n=25 RED mean=81598 p2p=15545 | IR mean=90241 p2p=27013 dupIR=0 rs=0 FINGER
+t=2s n=27 RED mean=71227 p2p=3542 | IR mean=78330 p2p=5039 dupIR=0 rs=0 FINGER
+t=3s n=26 RED mean=72587 p2p=11233 | IR mean=79341 p2p=18184 dupIR=0 rs=0 FINGER
+t=4s n=26 RED mean=80666 p2p=8553 | IR mean=89371 p2p=12103 dupIR=0 rs=0 FINGER
+t=5s n=26 RED mean=78727 p2p=10702 | IR mean=83747 p2p=16840 dupIR=0 rs=0 FINGER
+t=6s n=26 RED mean=79000 p2p=35059 | IR mean=85878 p2p=42084 dupIR=1 rs=0 FINGER
+t=7s n=26 RED mean=62146 p2p=15801 | IR mean=66898 p2p=19082 dupIR=0 rs=0 FINGER
+t=8s n=26 RED mean=68030 p2p=12531 | IR mean=71902 p2p=13576 dupIR=0 rs=0 FINGER
+t=9s n=26 RED mean=63544 p2p=22825 | IR mean=69242 p2p=19749 dupIR=0 rs=0 FINGER
+t=10s n=26 RED mean=61012 p2p=2999 | IR mean=67036 p2p=2490 dupIR=0 rs=0 FINGER
+t=11s n=27 RED mean=64940 p2p=7735 | IR mean=70360 p2p=6587 dupIR=1 rs=0 FINGER
+t=12s n=26 RED mean=70178 p2p=5462 | IR mean=75042 p2p=5627 dupIR=0 rs=0 FINGER
+t=13s n=26 RED mean=72800 p2p=3342 | IR mean=77633 p2p=4071 dupIR=0 rs=0 FINGER
+t=14s n=26 RED mean=71911 p2p=3108 | IR mean=76583 p2p=3553 dupIR=0 rs=0 FINGER
+t=15s n=26 RED mean=72271 p2p=1901 | IR mean=77040 p2p=2223 dupIR=0 rs=0 FINGER
+t=16s n=26 RED mean=60783 p2p=73525 | IR mean=65006 p2p=78769 dupIR=0 rs=0 FINGE                                                                                                             R
+--- MAX30102 bring-up ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  found 0x57 (HAL 0xAE)
+Part ID = 0x15 (expect 0x15)
+max30102_init = 0
+Register dump:
+  reg 0x00 = 0x01
+  reg 0x04 = 0x00
+  reg 0x05 = 0x00
+  reg 0x06 = 0x00
+  reg 0x08 = 0x5F
+  reg 0x09 = 0x03
+  reg 0x0A = 0x27
+  reg 0x0C = 0x24
+  reg 0x0D = 0x24
+Entering main loop // Trial E
+t=1s n=25 RED mean=1009 p2p=240 | IR mean=742 p2p=78 dupIR=0 rs=0 no finger
+t=2s n=27 RED mean=1292 p2p=1368 | IR mean=912 p2p=414 dupIR=0 rs=0 no finger
+t=3s n=26 RED mean=3005 p2p=16518 | IR mean=2538 p2p=12906 dupIR=0 rs=0 no finge                                                                                                             r
+t=4s n=26 RED mean=85586 p2p=90917 | IR mean=86435 p2p=109234 dupIR=0 rs=0 FINGE                                                                                                             R
+t=5s n=26 RED mean=86362 p2p=33549 | IR mean=88080 p2p=42255 dupIR=0 rs=0 FINGER
+t=6s n=26 RED mean=82158 p2p=86407 | IR mean=84448 p2p=93560 dupIR=0 rs=0 FINGER
+t=7s n=26 RED mean=94100 p2p=43958 | IR mean=104376 p2p=53998 dupIR=0 rs=0 FINGE                                                                                                             R
+t=8s n=26 RED mean=62019 p2p=80812 | IR mean=65843 p2p=87315 dupIR=0 rs=0 FINGER
+t=9s n=26 RED mean=41528 p2p=84291 | IR mean=38949 p2p=88476 dupIR=0 rs=0 FINGER
+t=10s n=26 RED mean=45365 p2p=60452 | IR mean=44744 p2p=61532 dupIR=0 rs=0 FINGE                                                                                                             R
+t=11s n=27 RED mean=37736 p2p=78843 | IR mean=40912 p2p=80009 dupIR=0 rs=0 FINGE                                                                                                             R
+
+--- MAX30102 bring-up ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  found 0x57 (HAL 0xAE)
+Part ID = 0x15 (expect 0x15)
+max30102_init = 0
+Register dump:
+  reg 0x00 = 0x01
+  reg 0x04 = 0x00
+  reg 0x05 = 0x00
+  reg 0x06 = 0x00
+  reg 0x08 = 0x5F
+  reg 0x09 = 0x03
+  reg 0x0A = 0x27
+  reg 0x0C = 0x24
+  reg 0x0D = 0x24
+Entering main loop    // Trial F
+t=1s n=25 RED mean=23036 p2p=59354 | IR mean=21567 p2p=57241 dupIR=0 rs=0 no fin                                                                                                             ger
+t=2s n=27 RED mean=59169 p2p=99164 | IR mean=59086 p2p=109941 dupIR=0 rs=0 FINGE                                                                                                             R
+t=3s n=26 RED mean=78846 p2p=85856 | IR mean=83194 p2p=110677 dupIR=0 rs=0 FINGE                                                                                                             R
+t=4s n=26 RED mean=79796 p2p=101275 | IR mean=81572 p2p=124728 dupIR=0 rs=0 FING                                                                                                             ER
+t=5s n=26 RED mean=91486 p2p=32754 | IR mean=98734 p2p=52223 dupIR=0 rs=0 FINGER
+t=6s n=26 RED mean=73282 p2p=85079 | IR mean=76819 p2p=106710 dupIR=0 rs=0 FINGE                                                                                                             R
+t=7s n=26 RED mean=65805 p2p=92492 | IR mean=63239 p2p=98723 dupIR=0 rs=0 FINGER
+t=8s n=27 RED mean=66103 p2p=104303 | IR mean=64446 p2p=118880 dupIR=0 rs=0 FING                                                                                                             ER
+t=9s n=26 RED mean=59174 p2p=101883 | IR mean=67662 p2p=121250 dupIR=0 rs=0 FING                                                                                                             ER
+t=10s n=26 RED mean=92456 p2p=75418 | IR mean=106783 p2p=100313 dupIR=0 rs=0 FIN                                                                                                             GER
+t=11s n=26 RED mean=78822 p2p=107390 | IR mean=85617 p2p=127296 dupIR=1 rs=0 FIN                                                                                                             GER
+t=12s n=26 RED mean=64453 p2p=94685 | IR mean=65880 p2p=117747 dupIR=0 rs=0 FING                                                                                                             ER
+t=13s n=26 RED mean=93997 p2p=52463 | IR mean=99373 p2p=78763 dupIR=0 rs=0 FINGE                                                                                                             R
+t=14s n=26 RED mean=89117 p2p=37006 | IR mean=95711 p2p=69426 dupIR=1 rs=0 FINGE                                                                                                             R
+t=15s n=26 RED mean=94367 p2p=38436 | IR mean=102329 p2p=69839 dupIR=0 rs=0 FING                                                                                                             ER
+t=16s n=26 RED mean=70043 p2p=47826 | IR mean=69920 p2p=62591 dupIR=0 rs=0 FINGE                                                                                                             R
+t=17s n=26 RED mean=84279 p2p=37884 | IR mean=82889 p2p=28954 dupIR=0 rs=0 FINGE                                                                                                             R
+t=18s n=27 RED mean=16590 p2p=77439 | IR mean=13565 p2p=66909 dupIR=0 rs=0 no fi                                                                                                             nger
