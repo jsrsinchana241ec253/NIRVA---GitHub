@@ -59,6 +59,8 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define MQ_CH4_Pin GPIO_PIN_0
 #define MQ_CH4_GPIO_Port GPIOA
+#define ON_OFF_Pin GPIO_PIN_5
+#define ON_OFF_GPIO_Port GPIOA
 #define Buzzer_Pin GPIO_PIN_0
 #define Buzzer_GPIO_Port GPIOB
 #define Alarm_Pin GPIO_PIN_1

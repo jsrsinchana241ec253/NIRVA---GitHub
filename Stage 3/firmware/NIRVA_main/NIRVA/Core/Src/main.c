@@ -2,17 +2,18 @@
 /**
   ******************************************************************************
   * @file           : main.c
-  * @brief          : Main program body
-  ******************************************************************************
-  * @attention
+  * @brief          : NIRVA main v2.2+: MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2
+  *                     + N-of-M gas levels + HR/Skin/Wet-Bulb alarms + latching
+  *                     alarm with ACK, fault outputs, watchdog, latency stamps,
+  *                     OLED (I2C2, 5s NIRVA splash, 3 pages) & 4 buttons
   *
-  * Copyright (c) 2026 STMicroelectronics.
-  * All rights reserved.
-  *
-  * This software is licensed under terms that can be found in the LICENSE file
-  * in the root directory of this software component.
-  * If no LICENSE file comes with this software, it is provided AS-IS.
-  *
+  * PIN MAP
+  *   MQ-4 PA0 (IN0)   MQ-7 PA1 (IN1)   MQ-2 PA3 (IN3)   PA2 kept for MQ-135
+  *   Buzzer PB0 (active-LOW)   Alarm LED PB1   PA8 output (as in CubeMX)
+  *   I2C1 PB6/PB7: MAX30102 0x57 + TMP117 0x49     DHT11 PB5 (TIM2 = 1 us)
+  *   I2C2 PB10/PB11: OLED 0x3C                      UART1 PA9/PA10   SWD PA13/PA14
+  *   Buttons (to GND): ACK PB8, PAGE PB9, TEST PA4, ON/OFF PA5
+  *   PB12..PB15 kept FREE for LoRa (SPI2)
   ******************************************************************************
   */
 /* USER CODE END Header */
@@ -32,41 +33,154 @@
 /* USER CODE BEGIN PTD */
 typedef enum {
   DHT_OK = 0,
-  DHT_ERR_LINE_LOW,     /* line is low when it should be high          */
-  DHT_ERR_NO_RESPONSE,  /* sensor never pulled the line low            */
-  DHT_ERR_RESP_LOW,     /* sensor's "ready" low pulse never ended      */
-  DHT_ERR_RESP_HIGH,    /* sensor's "ready" high pulse never ended     */
-  DHT_ERR_BIT_LOW,      /* low part of a data bit never ended          */
-  DHT_ERR_BIT_HIGH,     /* high part of a data bit never ended         */
-  DHT_ERR_CHECKSUM,     /* 40 bits arrived but the sum is wrong        */
-  DHT_ERR_RANGE         /* sum is right but the values are impossible  */
+  DHT_ERR_LINE_LOW,
+  DHT_ERR_NO_RESPONSE,
+  DHT_ERR_RESP_LOW,
+  DHT_ERR_RESP_HIGH,
+  DHT_ERR_BIT_LOW,
+  DHT_ERR_BIT_HIGH,
+  DHT_ERR_CHECKSUM,
+  DHT_ERR_RANGE
 } dht_status_t;
 
 typedef struct {
-  uint8_t  raw[5];       /* the 40 bits, as 5 bytes                    */
-  uint16_t rh_x10;       /* humidity in tenths of %RH   (580 = 58.0)   */
-  int16_t  temp_x10;     /* temperature in tenths of C  (273 = 27.3)   */
-  uint8_t  bits_got;     /* bits received before stopping              */
-  uint16_t zero_max_us;  /* longest high pulse that was decoded as 0   */
-  uint16_t one_min_us;   /* shortest high pulse that was decoded as 1  */
+  uint8_t  raw[5];
+  uint16_t rh_x10;
+  int16_t  temp_x10;
+  uint8_t  bits_got;
+  uint16_t zero_max_us;
+  uint16_t one_min_us;
 } dht_data_t;
+
+typedef struct {
+  const char *name;
+  uint32_t    adc_ch;
+  uint32_t    div_num;
+  uint32_t    div_den;
+  uint32_t    base_mv;
+  uint32_t    warn_mv;
+  uint32_t    alarm_mv;
+} mq_cfg_t;
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-/* ---- Gas sensor config block (disabled until integration) ---- */
-//#define GAS_SENSOR_NAME   "MQ-2"
-//#define GAS_ADC_CHANNEL   ADC_CHANNEL_0   /* PA0 */
-//#define DIV_NUM           6U              /* divider ratio 0.6 = 6/10 */
-//#define DIV_DEN           10U
-//#define N_AVG             16U
-//#define VREFINT_NOM_MV    1200UL          /* typical internal reference, datasheet 1.16-1.24 V */
-//#define GAS_ON_MV         400             /* alarm ON  when AO >= this (first guess, 324 mV baseline) */
-//#define GAS_OFF_MV        365             /* alarm OFF when AO <= this (hysteresis) */
+
+/* ==========================================================================
+ *  GAS SENSORS + BODY/AMBIENT ALARMS + HARDWARE CHOICES  START
+ *  Restore the 4 "TEMP" constants before tomorrow's 30-min soak & gas runs.
+ * ======================================================================== */
+
+#define MQ_N_CH             3
+#define MQ_N_AVG            16U
+#define MQ_VREFINT_NOM_MV   1200UL
+#define MQ_VDD_MIN_MV       2000UL    /* TEMP for 2.54 V board -> restore to 3000UL tomorrow */
+#define MQ_CSV_EVERY_S      5U
+#define MQ_SUM_EVERY_S      60U
+#define MQ_FAULT_CONFIRM    3U
+#define MQ_RAW_FAULT_LOW    3U
+
+/* [EDIT 1] BASELINE MODE (0 off / 1 fixed / 2 auto). */
+#define MQ_BASELINE_MODE    2U
+#define MQ_BASE_CAPTURE_S   10U       /* TEMP for bench test -> restore to 60U tomorrow */
+#define MQ_BASE_DRIFT_MV    10U
+
+/* [EDIT 2] DIVIDER RATIO of each channel = num / den. */
+#define MQ4_DIV_NUM         6U
+#define MQ4_DIV_DEN         10U
+#define MQ7_DIV_NUM         6U
+#define MQ7_DIV_DEN         10U
+#define MQ2_DIV_NUM         6U
+#define MQ2_DIV_DEN         10U
+
+/* [EDIT 3] FIXED BASELINE (used ONLY when MQ_BASELINE_MODE is 1). */
+#define MQ4_BASE_MV         175U
+#define MQ7_BASE_MV         1350U
+#define MQ2_BASE_MV         190U
+
+/* [EDIT 4] GAS THRESHOLDS: mV ABOVE session baseline (provisional). */
+#define MQ4_WARN_MV         90U
+#define MQ4_ALARM_MV        200U
+#define MQ7_WARN_MV         450U
+#define MQ7_ALARM_MV        900U
+#define MQ2_WARN_MV         100U
+#define MQ2_ALARM_MV        220U
+
+/* [EDIT 5] GAS FILTERING & WARM-UP. */
+#define MQ_N_ON             3U
+#define MQ_M_WIN            5U
+#define MQ_HYST_MV          30U
+#define MQ_WARMUP_S         5UL       /* TEMP for bench test -> restore to 900UL tomorrow */
+
+/* [EDIT 6] OUTPUTS (PB0 buzzer active-LOW, PB1 LED active-HIGH). */
+#define MQ_DRIVE_OUTPUTS    1U
+#define ALARM_BEEP_ON_MS    600UL
+#define ALARM_BEEP_OFF_MS   300UL
+#define WARN_LED_PERIOD_MS  250UL
+#define FAULT_LED_PERIOD_MS 1000UL
+#define FAULT_CHIRP_EVERY_S 10U
+#define SELFTEST_MS         1500UL
+
+/* [EDIT 7] LOGGING AND TEST COMMANDS. */
+#define MQ_LOG_CSV          1U
+#define MQ_IN_LINE          1U
+#define MQ_TEST_COMMANDS    1U        /* TEMP for bench test -> set 0U for real gas runs */
+
+/* [EDIT 8] WATCHDOG (independent hardware watchdog). */
+#define WDG_ENABLE          1U
+#define WDG_TIMEOUT_MS      4000UL
+
+/* [EDIT 9] HARDWARE CHOICES: buttons, OLED on I2C2. */
+#define BTN_ACK_PORT        GPIOB
+#define BTN_ACK_PIN         GPIO_PIN_8
+#define BTN_PAGE_PORT       GPIOB
+#define BTN_PAGE_PIN        GPIO_PIN_9
+#define BTN_TEST_PORT       GPIOA
+#define BTN_TEST_PIN        GPIO_PIN_4
+#define BTN_DEBOUNCE_MS     30UL
+#define OLED_I2C_ADDR       0x3CU
+#define OLED_COL_OFFSET     0U
+#define OLED_FLIP           1U
+#define OLED_PERIOD_MS      500UL
+#define OLED_RETRY_MS       5000UL
+#define OLED_SPLASH_MS      5000UL
+#define OLED_NUM_PAGES      3U        /* 0 = all readings, 1 = diagnostics, 2 = vitals */
+
+/* ---- Software ON/OFF button on PA5 (active-low to GND, internal pull-up) ---- */
+#define PWR_BTN_PORT        GPIOA
+#define PWR_BTN_PIN         GPIO_PIN_5
+#define PWR_BTN_DEBOUNCE_MS 40UL
+
+/* ---- Body & Ambient alarm thresholds (underground coal mine) ---- */
+#define HR_WARN_LOW_BPM     50
+#define HR_ALARM_LOW_BPM    45
+#define HR_WARN_HIGH_BPM    130
+#define HR_ALARM_HIGH_BPM   150
+#define SKIN_WARN_MC        36500L    /* 36.50 C wrist skin temperature */
+#define SKIN_ALARM_MC       37500L    /* 37.50 C wrist skin temperature */
+#define WB_WARN_X10         305       /* 30.5 C wet-bulb (CMR 2017 Reg 153(2)(d)) */
+#define WB_ALARM_X10        335       /* 33.5 C wet-bulb (CMR 2017 Reg 153(2)(d)) */
+#define BIO_CONFIRM_S       3U        /* consecutive seconds required before triggering */
+
+#if (MQ_N_ON > MQ_M_WIN) || (MQ_M_WIN > 16)
+  #error "MQ_N_ON must be <= MQ_M_WIN and MQ_M_WIN must be <= 16"
+#endif
+#if WDG_ENABLE && (((WDG_TIMEOUT_MS * 625UL) / 1000UL) > 4095UL)
+  #error "WDG_TIMEOUT_MS is too long (max 6500)"
+#endif
+#if (MQ_BASELINE_MODE > 2U)
+  #error "MQ_BASELINE_MODE must be 0, 1 or 2"
+#endif
+#if (MQ_BASE_CAPTURE_S < 10U) || (MQ_BASE_CAPTURE_S > 600U)
+  #error "MQ_BASE_CAPTURE_S must be 10 to 600"
+#endif
+
+/* ==========================================================================
+ *  GAS SENSORS + BODY/AMBIENT ALARMS + HARDWARE CHOICES  END
+ * ======================================================================== */
 
 /* ---- MAX30102 ---- */
-#define MAX30102_ADDR      (0x57 << 1)   /* 8-bit HAL form = 0xAE */
-
+#define MAX30102_ADDR      (0x57 << 1)
 #define REG_INT_STATUS1    0x00
 #define REG_FIFO_WR_PTR    0x04
 #define REG_OVF_COUNTER    0x05
@@ -75,53 +189,48 @@ typedef struct {
 #define REG_FIFO_CONFIG    0x08
 #define REG_MODE_CONFIG    0x09
 #define REG_SPO2_CONFIG    0x0A
-#define REG_LED1_PA        0x0C          /* red */
-#define REG_LED2_PA        0x0D          /* IR  */
+#define REG_LED1_PA        0x0C
+#define REG_LED2_PA        0x0D
 #define REG_PART_ID        0xFF
 
-#define FINGER_IR_THRESH   30000UL       /* threshold to detect finger presence */
-#define BURST_KEEP_MAX     8             /* most samples kept per read */
-
-/* ---- display behaviour ---- */
-#define HOLD_MAX_SEC       3             /* hold last good reading for 3 s through a rejected window */
+#define FINGER_IR_THRESH   30000UL
+#define BURST_KEEP_MAX     8
+#define HOLD_MAX_SEC       3
 #define DISPLAY_PERIOD_MS  1000
 
 /* ---- TMP117 skin temperature ---- */
-#define TMP117_ADDR_FIRST      0x48      /* 7-bit; this board answers at 0x49 */
+#define TMP117_ADDR_FIRST      0x48
 #define TMP117_ADDR_LAST       0x4B
 #define TMP117_REG_TEMP        0x00
 #define TMP117_REG_CONFIG      0x01
 #define TMP117_REG_ID          0x0F
 #define TMP117_ID_VALUE        0x0117
 #define TMP117_CFG_SOFT_RESET  0x0002
-#define TMP117_CFG_RUN         0x0220    /* continuous, 8 averages, 1 s */
+#define TMP117_CFG_RUN         0x0220
 #define TMP117_CFG_MASK        0x0FFC
 #define TMP117_CFG_DATA_READY  0x2000
 #define TMP117_RAW_NOT_READY   0x8000
 #define TMP117_POLL_MS         100
-#define HIST_LEN               20        /* about 20 s of readings */
-#define STABLE_BAND_MC         400       /* 400 milli-C = 0.40 C */
+#define HIST_LEN               20
+#define STABLE_BAND_MC         400
 
 /* ---- fault handling (both I2C sensors) ---- */
 #define I2C_TIMEOUT_MS         50
 #define RETRY_PERIOD_MS        2000
 #define STALE_LIMIT_MS         3000
 
-/* ---- DHT11 ambient temperature and humidity (data on PB5, TIM2 = 1 us) ---- */
+/* ---- DHT11 ambient temperature and humidity (PB5, TIM2 = 1 us) ---- */
 #define DHT_PORT           GPIOB
 #define DHT_PIN            GPIO_PIN_5
-#define DHT_TIM_PRESCALER  71U       /* 72 MHz / (71 + 1) = 1 MHz, one count = 1 us */
-#define DHT_PERIOD_MS      2500U     /* datasheet: more than 2 s between reads      */
-#define DHT_FIRST_READ_MS  2500U     /* wait after start-up before the first read   */
-#define DHT_START_LOW_MS   20U       /* start signal, must be at least 18 ms        */
-#define DHT_TIMEOUT_US     150U      /* longest legal pulse is about 90 us          */
-#define DHT_ONE_ABOVE_US   45U       /* high ~24 us = bit 0, high ~71 us = bit 1    */
-#define DHT_FAULT_AFTER    3U        /* failed reads in a row before FAULT          */
-#define DHT_VERBOSE        0U        /* 1 = also print one detail line per good read
-                                        (raw bytes, pulse widths, ok/fail counts)   */
-#define DISPLAY_COMPACT    1U        /* 1 = short one-second line (fits a normal PuTTY
-                                        window, good for the video)
-                                        0 = long line with IR, range20s and resync  */
+#define DHT_TIM_PRESCALER  71U
+#define DHT_PERIOD_MS      2500U
+#define DHT_FIRST_READ_MS  2500U
+#define DHT_START_LOW_MS   20U
+#define DHT_TIMEOUT_US     150U
+#define DHT_ONE_ABOVE_US   45U
+#define DHT_FAULT_AFTER    3U
+#define DHT_VERBOSE        0U
+#define DISPLAY_COMPACT    1U
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -139,8 +248,7 @@ TIM_HandleTypeDef htim2;
 UART_HandleTypeDef huart1;
 
 /* USER CODE BEGIN PV */
-//static uint8_t alarm_on = 0;     /* for the gas code, uncomment at integration */
-static uint32_t fifo_resyncs = 0;   /* how many times we fell behind and resynchronised */
+static uint32_t fifo_resyncs = 0;
 
 /* heart rate / SpO2 state */
 static uint8_t  max_ok = 0;
@@ -151,9 +259,9 @@ static uint32_t max_last_sample_ms = 0;
 static uint32_t max_last_retry_ms = 0;
 
 /* skin temperature state */
-static uint8_t  tmp117_addr = 0;     /* 0 means "not working" */
-static uint8_t  tmp_have = 0;        /* at least one reading since start */
-static int32_t  tmp_mc = 0;          /* latest temperature, milli-C */
+static uint8_t  tmp117_addr = 0;
+static uint8_t  tmp_have = 0;
+static int32_t  tmp_mc = 0;
 static int32_t  tmp_range_mc = 0;
 static int32_t  hist_mc[HIST_LEN];
 static uint8_t  hist_index = 0;
@@ -165,14 +273,90 @@ static uint32_t tmp_last_retry_ms = 0;
 static uint32_t display_next_ms = 0;
 
 /* ambient temperature and humidity state (DHT11) */
-static dht_data_t dht_last_good;           /* last reading that passed every check */
+static dht_data_t dht_last_good;
 static uint8_t    dht_have_good  = 0;
-static uint8_t    dht_fail_count = 0;      /* failed reads in a row                */
-static uint8_t    dht_fault      = 0;      /* 1 = sensor declared faulty           */
+static uint8_t    dht_fail_count = 0;
+static uint8_t    dht_fault      = 0;
 static uint32_t   dht_ok_total   = 0;
 static uint32_t   dht_fail_total = 0;
-static uint32_t   dht_next_ms    = 0;      /* when the next read is due            */
-static uint32_t   dht_good_ms    = 0;      /* when the last good read happened     */
+static uint32_t   dht_next_ms    = 0;
+static uint32_t   dht_good_ms    = 0;
+static int16_t    amb_wb_x10     = 0;
+
+/* body & ambient alarm state (0 = OK, 1 = WARN, 2 = ALARM) */
+static uint8_t  hr_lvl = 0, skin_lvl = 0, amb_lvl = 0;
+static uint8_t  hr_cnt_w = 0, hr_cnt_a = 0;
+static uint8_t  skin_cnt_w = 0, skin_cnt_a = 0;
+static uint8_t  amb_cnt_w = 0, amb_cnt_a = 0;
+static uint32_t bio_next_ms = 0;
+
+/* gas sensors (MQ-4, MQ-7, MQ-2) */
+static const mq_cfg_t mq_cfg[MQ_N_CH] = {
+  { "MQ4", ADC_CHANNEL_0, MQ4_DIV_NUM, MQ4_DIV_DEN, MQ4_BASE_MV, MQ4_WARN_MV, MQ4_ALARM_MV },
+  { "MQ7", ADC_CHANNEL_1, MQ7_DIV_NUM, MQ7_DIV_DEN, MQ7_BASE_MV, MQ7_WARN_MV, MQ7_ALARM_MV },
+  { "MQ2", ADC_CHANNEL_3, MQ2_DIV_NUM, MQ2_DIV_DEN, MQ2_BASE_MV, MQ2_WARN_MV, MQ2_ALARM_MV },
+};
+
+static uint32_t mq_raw[MQ_N_CH];
+static uint32_t mq_ao[MQ_N_CH];
+static uint32_t mq_base[MQ_N_CH];
+static uint8_t  mq_base_ok;
+static uint8_t  mq_cap_active;
+static uint8_t  mq_auto_done;
+static uint8_t  mq_base_request;
+static uint8_t  mq_base_drift;
+static uint16_t mq_cap_n;
+static uint32_t mq_cap_sum[MQ_N_CH], mq_cap_h1[MQ_N_CH], mq_cap_min[MQ_N_CH], mq_cap_max[MQ_N_CH];
+static const char *mq_cap_src = "";
+static uint32_t mq_sum[MQ_N_CH];
+static uint32_t mq_min[MQ_N_CH];
+static uint32_t mq_max[MQ_N_CH];
+static uint8_t  mq_lvl[MQ_N_CH];
+static uint16_t mq_hr[MQ_N_CH][2];
+static uint16_t mq_hh[MQ_N_CH][2];
+static uint8_t  mq_act[MQ_N_CH][2];
+static uint32_t mq_tcross[MQ_N_CH][2];
+static uint32_t mq_cnt;
+static uint32_t mq_n;
+static uint32_t mq_minutes;
+static uint32_t mq_vdd;
+static uint32_t mq_next_ms;
+static uint8_t  mq_fault;
+static uint8_t  mq_fault_cnt;
+static uint8_t  gas_chain_fault;
+static int32_t  mq_inj[MQ_N_CH];
+
+/* shared alarm latch state (gas + body + ambient) */
+static uint8_t  alarm_latched;
+static uint8_t  alarm_silenced;
+static uint8_t  alarm_acked;
+static uint32_t alarm_raised_ms;
+static uint8_t  alarm_buz_logged;
+static uint32_t mark_ms;
+static int32_t  last_latency_ms = -1;
+static uint32_t selftest_until_ms;
+static uint8_t  boot_iwdg;
+
+/* buttons */
+typedef struct { GPIO_TypeDef *port; uint16_t pin; uint8_t raw; uint8_t stable; uint32_t t; } btn_t;
+static btn_t btn[3];                 /* 0 = ACK, 1 = PAGE, 2 = TEST */
+
+/* OLED on I2C2 */
+static uint8_t  oled_ok;
+static uint8_t  oled_page;           /* 0 = readings, 1 = diagnostics, 2 = vitals only */
+static uint32_t oled_next_ms;
+static uint32_t oled_retry_ms;
+static uint8_t  oled_splash_active;
+static uint32_t oled_splash_until_ms;
+static uint8_t  oled_splash_fb[128 * 8];
+static char     oled_line[8][22];
+static char     oled_shown[8][22];
+
+/* Software ON/OFF button state (PA5) */
+static uint8_t  sys_on = 1U;
+static uint8_t  pwr_btn_stable = 1U;
+static uint8_t  pwr_btn_last_raw = 1U;
+static uint32_t pwr_btn_change_ms = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -195,7 +379,7 @@ static void log_str(const char *s)
 
 static void log_printf(const char *fmt, ...)
 {
-    char line[192];
+    char line[320];
     va_list args;
     va_start(args, fmt);
     vsnprintf(line, sizeof line, fmt, args);
@@ -218,16 +402,22 @@ static void i2c_scan(void)
     if (!found) log_str("  nothing found\r\n");
 }
 
-/* Reset I2C1 only if the bus is stuck "busy". Both sensors share it. */
+/* Reset I2C1 only if the bus stays genuinely stuck "busy" for > 5 ms. */
 static void i2c_recover_if_stuck(void)
 {
-    if (__HAL_I2C_GET_FLAG(&hi2c1, I2C_FLAG_BUSY) == RESET) return;
-    log_str("I2C bus busy, resetting I2C1\r\n");
-    HAL_I2C_DeInit(&hi2c1);
-    __HAL_RCC_I2C1_FORCE_RESET();
-    HAL_Delay(2);
-    __HAL_RCC_I2C1_RELEASE_RESET();
-    MX_I2C1_Init();
+    uint32_t t0 = HAL_GetTick();
+    while (__HAL_I2C_GET_FLAG(&hi2c1, I2C_FLAG_BUSY) != RESET) {
+        if ((HAL_GetTick() - t0) >= 5U) {
+            log_str("I2C bus busy, resetting I2C1\r\n");
+            HAL_I2C_DeInit(&hi2c1);
+            __HAL_RCC_I2C1_FORCE_RESET();
+            HAL_Delay(2);
+            __HAL_RCC_I2C1_RELEASE_RESET();
+            MX_I2C1_Init();
+            HAL_Delay(5);
+            return;
+        }
+    }
 }
 
 /* ===================== MAX30102 driver ===================================== */
@@ -258,7 +448,6 @@ static void reg_dump(void)
     }
 }
 
-/* returns 0 = OK, negative = error */
 static int max30102_init(void)
 {
     uint8_t id = 0, m = 0;
@@ -269,7 +458,6 @@ static int max30102_init(void)
     log_str(s);
     if (id != 0x15) return -2;
 
-    /* soft reset, wait until the reset bit clears */
     if (max_write(REG_MODE_CONFIG, 0x40) != HAL_OK) return -3;
     for (int i = 0; i < 20; i++) {
         HAL_Delay(10);
@@ -277,16 +465,15 @@ static int max30102_init(void)
     }
     if (m & 0x40) return -4;
 
-    /* clear FIFO pointers */
     max_write(REG_FIFO_WR_PTR, 0);
     max_write(REG_OVF_COUNTER, 0);
     max_write(REG_FIFO_RD_PTR, 0);
 
-    max_write(REG_FIFO_CONFIG, 0x5F);   /* average 4 samples, FIFO rollover ON, almost-full 15 */
-    max_write(REG_SPO2_CONFIG, 0x27);   /* ADC 4096 nA, 100 sps, 411 us (18-bit) */
-    max_write(REG_LED1_PA, 0x24);       /* red about 7 mA */
-    max_write(REG_LED2_PA, 0x24);       /* IR  about 7 mA */
-    max_write(REG_MODE_CONFIG, 0x03);   /* SpO2 mode: red + IR */
+    max_write(REG_FIFO_CONFIG, 0x5F);
+    max_write(REG_SPO2_CONFIG, 0x27);
+    max_write(REG_LED1_PA, 0x24);
+    max_write(REG_LED2_PA, 0x24);
+    max_write(REG_MODE_CONFIG, 0x03);
     return 0;
 }
 
@@ -302,7 +489,7 @@ static int max30102_read_burst(uint32_t *red, uint32_t *ir, int maxn)
     if (max_read(REG_FIFO_RD_PTR, &rd, 1) != HAL_OK) return -1;
     if (max_read(REG_OVF_COUNTER, &ovf, 1) != HAL_OK) return -1;
 
-    if (ovf != 0) {                         /* we fell behind: resynchronise */
+    if (ovf != 0) {
         max_write(REG_FIFO_RD_PTR, wr);
         max_write(REG_OVF_COUNTER, 0);
         fifo_resyncs++;
@@ -310,7 +497,7 @@ static int max30102_read_burst(uint32_t *red, uint32_t *ir, int maxn)
     }
 
     avail = (int)((wr - rd) & 0x1F);
-    if (avail < 2) return 0;                /* need one to keep + one to sacrifice */
+    if (avail < 2) return 0;
 
     keep = avail - 1;
     if (keep > maxn) keep = maxn;
@@ -323,34 +510,28 @@ static int max30102_read_burst(uint32_t *red, uint32_t *ir, int maxn)
         ir[i]  = (((uint32_t)p[3] << 16) | ((uint32_t)p[4] << 8) | p[5]) & 0x3FFFF;
     }
 
-    /* chip moved RD by keep+1; move it back by one so the sacrificed sample is re-read */
     if (max_write(REG_FIFO_RD_PTR, (uint8_t)((rd + keep) & 0x1F)) != HAL_OK) return -1;
     return keep;
 }
 
-/* ===== PPG estimator v4 =====================================================
- * 10 s window, simple moving-average filters, Goertzel scan 45..150 bpm on a
- * 1 bpm grid (integer maths), lock-and-track, R taken from the red and IR
- * strength AT the heart-rate frequency.
- * HR is indicative. SpO2 is an UNCALIBRATED formula output, not a measurement.
- * ========================================================================== */
-#define PPG_FS_HZ      26.05f        /* measured against stopwatch, see bench log */
-#define PPG_WIN        261           /* 10 s at 26.05 Hz */
-#define PPG_MA         13            /* 0.5 s moving average = high-pass */
-#define PPG_WARM       78            /* ignore the first 3 s after finger-on */
-#define PPG_NBINS      106           /* 45..150 bpm */
+/* ===== PPG estimator v4 ==================================================== */
+#define PPG_FS_HZ      26.05f
+#define PPG_WIN        261
+#define PPG_MA         13
+#define PPG_WARM       78
+#define PPG_NBINS      106
 #define PPG_BPM_MIN    45
 #define PPG_DC_MIN     30000.0f
 #define PPG_OK         1
 #define PPG_WARMUP     0
 #define PPG_BAD        (-1)
 
-static uint32_t ppg_red[PPG_WIN], ppg_ir[PPG_WIN];   /* ring of raw samples */
+static uint32_t ppg_red[PPG_WIN], ppg_ir[PPG_WIN];
 static int      ppg_wr = 0;
-static uint32_t ppg_since = 0;                        /* samples since finger-on */
+static uint32_t ppg_since = 0;
 static int16_t  ppg_hann[PPG_WIN];
 static int32_t  ppg_coeff[PPG_NBINS];
-static float    ppg_hb[5], ppg_hr[5];                 /* last accepted bpm and R */
+static float    ppg_hb[5], ppg_hr[5];
 static int      ppg_hn = 0, ppg_hix = 0;
 static float    ppg_lock = 0.0f;
 static int      ppg_have_lock = 0, ppg_miss = 0;
@@ -382,7 +563,6 @@ static void ppg_push(uint32_t red, uint32_t ir)
     if (ppg_since < 100000UL) ppg_since++;
 }
 
-/* y = 3-sample average of ( x - 13-sample moving average of x ) */
 static void ppg_filter(const uint32_t *x, int16_t *y, int n)
 {
     static int32_t h[PPG_WIN];
@@ -405,7 +585,6 @@ static void ppg_filter(const uint32_t *x, int16_t *y, int n)
     }
 }
 
-/* power of the windowed signal at one frequency (generalised Goertzel) */
 static float ppg_goertzel(const int32_t *xw, int n, int32_t coeff)
 {
     int32_t s1 = 0, s2 = 0;
@@ -419,9 +598,6 @@ static float ppg_goertzel(const int32_t *xw, int n, int32_t coeff)
     return (float)p;
 }
 
-/* call about once per second while a finger is on.
- * returns PPG_OK (bpm_out set, spo2_x10_out = 0 if the R value is not usable),
- * PPG_WARMUP (not enough data yet) or PPG_BAD (this window was rejected). */
 static int ppg_update(int *bpm_out, int *spo2_x10_out)
 {
     static uint32_t wr_[PPG_WIN], wi_[PPG_WIN];
@@ -438,7 +614,6 @@ static int ppg_update(int *bpm_out, int *spo2_x10_out)
         wi_[i] = ppg_ir[p];
     }
 
-    /* DC levels and DC stability (first half vs second half) */
     uint64_t sr = 0, si = 0, sh1 = 0, sh2 = 0;
     int n1 = n - n / 2;
     for (int i = 0; i < n; i++) {
@@ -454,7 +629,6 @@ static int ppg_update(int *bpm_out, int *spo2_x10_out)
     ppg_filter(wr_, fr, n);
     ppg_filter(wi_, fi, n);
 
-    /* signal strength and red-IR correlation */
     int64_t ar = 0, ai = 0;
     for (int i = 0; i < n; i++) { ar += fr[i]; ai += fi[i]; }
     float mr = (float)ar / (float)n, mi = (float)ai / (float)n;
@@ -467,7 +641,6 @@ static int ppg_update(int *bpm_out, int *spo2_x10_out)
     if (std_i < 20.0f || std_r < 5.0f) return PPG_BAD;
     if (cv / (sqrtf(vr * vi) + 1e-6f) < 0.70f) return PPG_BAD;
 
-    /* scan IR over 45..150 bpm */
     for (int i = 0; i < n; i++) xw[i] = ((int32_t)fi[i] * ppg_hann[i]) >> 15;
     float psum = 0.0f;
     for (int b = 0; b < PPG_NBINS; b++) {
@@ -500,7 +673,6 @@ static int ppg_update(int *bpm_out, int *spo2_x10_out)
     }
     float bpm = (float)(PPG_BPM_MIN + k) + d;
 
-    /* red strength at the same frequency -> R */
     for (int i = 0; i < n; i++) xw[i] = ((int32_t)fr[i] * ppg_hann[i]) >> 15;
     float pr = ppg_goertzel(xw, n, ppg_coeff[k]);
     float R = (sqrtf(pr > 0 ? pr : 0) / dcr) / (sqrtf(P[k]) / dci + 1e-9f);
@@ -561,7 +733,6 @@ static void max_start(void)
     }
 }
 
-/* Call as often as possible: empties the sensor FIFO. */
 static void max_task(void)
 {
     uint32_t now = HAL_GetTick();
@@ -588,7 +759,7 @@ static void max_task(void)
     for (int j = 0; j < k; j++) {
         last_ir = ir[j];
         if (last_ir < FINGER_IR_THRESH) {
-            if (++low_cnt >= 5) {            /* about 0.2 s without a finger, not one dip */
+            if (++low_cnt >= 5) {
                 finger_on = 0;
                 ppg_reset();
                 last_bpm = 0; last_spo2 = 0; hold_cnt = 0;
@@ -602,12 +773,13 @@ static void max_task(void)
 }
 
 /* ===================== TMP117 driver and task ============================== */
+/* Read 3 bytes (using b[0], b[1]) to bypass the STM32F103 2-byte I2C POS bug. */
 static HAL_StatusTypeDef tmp117_read16(uint8_t reg, uint16_t *value)
 {
-    uint8_t b[2];
+    uint8_t b[3] = {0};
     HAL_StatusTypeDef st = HAL_I2C_Mem_Read(&hi2c1, (uint16_t)(tmp117_addr << 1), reg,
-                                            I2C_MEMADD_SIZE_8BIT, b, 2, I2C_TIMEOUT_MS);
-    if (st == HAL_OK) *value = (uint16_t)((b[0] << 8) | b[1]);
+                                            I2C_MEMADD_SIZE_8BIT, b, 3, I2C_TIMEOUT_MS);
+    if (st == HAL_OK) *value = (uint16_t)(((uint16_t)b[0] << 8) | b[1]);
     return st;
 }
 
@@ -627,7 +799,6 @@ static void tmp117_fault(const char *why)
     tmp_last_retry_ms = HAL_GetTick();
 }
 
-/* Find the sensor, check its ID, reset it, configure it. */
 static void tmp117_start(void)
 {
     uint16_t id = 0, cfg = 0;
@@ -636,14 +807,23 @@ static void tmp117_start(void)
         if (HAL_I2C_IsDeviceReady(&hi2c1, (uint16_t)(a << 1), 2, 10) != HAL_OK) continue;
 
         tmp117_addr = a;
-        if (tmp117_read16(TMP117_REG_ID, &id) != HAL_OK ||
-            (id & 0x0FFF) != TMP117_ID_VALUE) continue;
+        HAL_StatusTypeDef s1 = tmp117_read16(TMP117_REG_ID, &id);
+        if (s1 != HAL_OK || (id & 0x0FFF) != TMP117_ID_VALUE) {
+            log_printf("TMP117 dbg 0x%02X: ID fail st=%d id=0x%04X\r\n", a, (int)s1, id);
+            continue;
+        }
 
-        if (tmp117_write16(TMP117_REG_CONFIG, TMP117_CFG_SOFT_RESET) != HAL_OK) break;
-        HAL_Delay(5);
-        if (tmp117_write16(TMP117_REG_CONFIG, TMP117_CFG_RUN) != HAL_OK ||
-            tmp117_read16(TMP117_REG_CONFIG, &cfg) != HAL_OK ||
-            (cfg & TMP117_CFG_MASK) != TMP117_CFG_RUN) break;
+        HAL_StatusTypeDef s2 = tmp117_read16(TMP117_REG_CONFIG, &cfg);
+        if (s2 != HAL_OK || (cfg & TMP117_CFG_MASK) != TMP117_CFG_RUN) {
+            HAL_StatusTypeDef sw = tmp117_write16(TMP117_REG_CONFIG, TMP117_CFG_RUN);
+            HAL_Delay(5);
+            s2 = tmp117_read16(TMP117_REG_CONFIG, &cfg);
+            if (sw != HAL_OK || s2 != HAL_OK || (cfg & TMP117_CFG_MASK) != TMP117_CFG_RUN) {
+                log_printf("TMP117 dbg 0x%02X: cfg fail wr=%d rd=%d cfg=0x%04X\r\n",
+                           a, (int)sw, (int)s2, cfg);
+                break;
+            }
+        }
 
         log_printf("TMP117 OK at 0x%02X, ID=0x%04X, config=0x%04X\r\n",
                    a, id, cfg & TMP117_CFG_MASK);
@@ -658,7 +838,7 @@ static void tmp117_start(void)
 
 static void tmp117_store(uint16_t raw)
 {
-    tmp_mc = ((int32_t)(int16_t)raw * 125) / 16;     /* raw / 128 C, in milli-C */
+    tmp_mc = ((int32_t)(int16_t)raw * 125) / 16;
     tmp_have = 1;
 
     hist_mc[hist_index] = tmp_mc;
@@ -703,11 +883,19 @@ static void tmp117_task(void)
 }
 
 /* ===================== DHT11 ambient temperature and humidity ============== */
-/* Single-wire protocol on PB5, timed with TIM2 at 1 MHz (1 us per count).      */
-/* These are AMBIENT values near the pod. They are not skin temperature.        */
+/* Stull (2011) wet-bulb approximation in tenths of degC (e.g. 305 = 30.5 C) */
+static int16_t calc_wetbulb_x10(int16_t temp_x10, uint16_t rh_x10)
+{
+    float T  = (float)temp_x10 * 0.1f;
+    float RH = (float)rh_x10   * 0.1f;
+    float tw = T * atanf(0.151977f * sqrtf(RH + 8.313659f))
+             + atanf(T + RH)
+             - atanf(RH - 1.676331f)
+             + 0.00391838f * (RH * sqrtf(RH)) * atanf(0.023101f * RH)
+             - 4.686035f;
+    return (int16_t)lroundf(tw * 10.0f);
+}
 
-/* PB5 as open-drain output, released (high). Done here as well, so it is right
- * whatever CubeMX generated for the pin. */
 static void dht_gpio_init(void)
 {
     GPIO_InitTypeDef g = {0};
@@ -720,8 +908,6 @@ static void dht_gpio_init(void)
     HAL_GPIO_Init(DHT_PORT, &g);
 }
 
-/* TIM2 must count microseconds. If CubeMX still has another prescaler, correct
- * it here and warn, then prove the result with a 10 ms check. */
 static void dht_timer_start(void)
 {
     if (htim2.Init.Prescaler != DHT_TIM_PRESCALER || htim2.Init.Period != 65535U) {
@@ -733,7 +919,7 @@ static void dht_timer_start(void)
         htim2.Init.Period    = 65535U;
         __HAL_TIM_SET_PRESCALER(&htim2, DHT_TIM_PRESCALER);
         __HAL_TIM_SET_AUTORELOAD(&htim2, 65535U);
-        HAL_TIM_GenerateEvent(&htim2, TIM_EVENTSOURCE_UPDATE);   /* load the new values now */
+        HAL_TIM_GenerateEvent(&htim2, TIM_EVENTSOURCE_UPDATE);
     }
     HAL_TIM_Base_Start(&htim2);
 
@@ -745,20 +931,15 @@ static void dht_timer_start(void)
                (n >= 9900 && n <= 11200) ? "OK" : "WRONG, fix the timer");
 }
 
-/* Waits as long as the pin stays at 'level'.
- * Returns the time it stayed there in us, or -1 if it took too long. */
 static int32_t dht_wait_while(GPIO_PinState level)
 {
     uint16_t start = (uint16_t)__HAL_TIM_GET_COUNTER(&htim2);
-    uint32_t guard = 100000;   /* backup exit if the timer is not running */
+    uint32_t guard = 100000;
 
     while (HAL_GPIO_ReadPin(DHT_PORT, DHT_PIN) == level)
     {
         uint16_t waited = (uint16_t)((uint16_t)__HAL_TIM_GET_COUNTER(&htim2) - start);
-        if (waited > DHT_TIMEOUT_US || --guard == 0)
-        {
-            return -1;
-        }
+        if (waited > DHT_TIMEOUT_US || --guard == 0) return -1;
     }
     return (uint16_t)((uint16_t)__HAL_TIM_GET_COUNTER(&htim2) - start);
 }
@@ -768,53 +949,40 @@ static dht_status_t dht11_read(dht_data_t *d)
     memset(d, 0, sizeof(*d));
     d->one_min_us = 999;
 
-    /* 0. Idle line must be high (pull-up on the module) */
     if (HAL_GPIO_ReadPin(DHT_PORT, DHT_PIN) == GPIO_PIN_RESET) return DHT_ERR_LINE_LOW;
 
-    /* 1. Start signal: STM32 pulls low for 20 ms, then lets go */
     HAL_GPIO_WritePin(DHT_PORT, DHT_PIN, GPIO_PIN_RESET);
     HAL_Delay(DHT_START_LOW_MS);
     HAL_GPIO_WritePin(DHT_PORT, DHT_PIN, GPIO_PIN_SET);
 
-    /* 2. Line rises, sensor waits 20-40 us, then pulls it low */
     if (dht_wait_while(GPIO_PIN_RESET) < 0) return DHT_ERR_LINE_LOW;
     if (dht_wait_while(GPIO_PIN_SET)   < 0) return DHT_ERR_NO_RESPONSE;
-
-    /* 3. Sensor says "ready": about 80 us low, then about 80 us high */
     if (dht_wait_while(GPIO_PIN_RESET) < 0) return DHT_ERR_RESP_LOW;
     if (dht_wait_while(GPIO_PIN_SET)   < 0) return DHT_ERR_RESP_HIGH;
 
-    /* 4. 40 data bits, most significant bit first */
     for (uint8_t i = 0; i < 40; i++)
     {
         if (dht_wait_while(GPIO_PIN_RESET) < 0) return DHT_ERR_BIT_LOW;
-
         int32_t high_us = dht_wait_while(GPIO_PIN_SET);
         if (high_us < 0) return DHT_ERR_BIT_HIGH;
 
         d->raw[i / 8] <<= 1;
-        if (high_us > (int32_t)DHT_ONE_ABOVE_US)
-        {
+        if (high_us > (int32_t)DHT_ONE_ABOVE_US) {
             d->raw[i / 8] |= 1;
             if (high_us < d->one_min_us) d->one_min_us = (uint16_t)high_us;
-        }
-        else
-        {
+        } else {
             if (high_us > d->zero_max_us) d->zero_max_us = (uint16_t)high_us;
         }
         d->bits_got = i + 1;
     }
 
-    /* 5. Checksum: byte 4 = low 8 bits of (byte0 + byte1 + byte2 + byte3) */
     uint8_t sum = (uint8_t)(d->raw[0] + d->raw[1] + d->raw[2] + d->raw[3]);
     if (sum != d->raw[4]) return DHT_ERR_CHECKSUM;
 
-    /* 6. Convert (integers only, so no %f is needed) */
     d->rh_x10   = (uint16_t)(d->raw[0] * 10 + d->raw[1]);
     d->temp_x10 = (int16_t)(d->raw[2] * 10 + (d->raw[3] & 0x7F));
     if (d->raw[3] & 0x80) d->temp_x10 = -d->temp_x10;
 
-    /* 7. Sanity: reject values the sensor cannot really produce */
     if (d->rh_x10 < 50 || d->rh_x10 > 1000 || d->temp_x10 < -200 || d->temp_x10 > 600)
         return DHT_ERR_RANGE;
 
@@ -823,8 +991,7 @@ static dht_status_t dht11_read(dht_data_t *d)
 
 static const char *dht_err_text(dht_status_t s)
 {
-    switch (s)
-    {
+    switch (s) {
         case DHT_OK:              return "OK";
         case DHT_ERR_LINE_LOW:    return "LINE_LOW";
         case DHT_ERR_NO_RESPONSE: return "NO_RESPONSE";
@@ -838,8 +1005,6 @@ static const char *dht_err_text(dht_status_t s)
     }
 }
 
-/* One text piece for the combined display line (used by display_task).
- * Shows the last good reading; STALE / FAULT is added if reads are failing. */
 static void format_ambient(char *s, size_t n)
 {
     if (!dht_have_good) {
@@ -851,12 +1016,15 @@ static void format_ambient(char *s, size_t n)
     int a = (t < 0) ? -t : t;
     const char *sign = (t < 0) ? "-" : "";
     unsigned rh = dht_last_good.rh_x10;
+    int wb = amb_wb_x10;
+    int wba = (wb < 0) ? -wb : wb;
+    const char *wbs = (wb < 0) ? "-" : "";
 
     if (dht_fail_count == 0)
-        snprintf(s, n, "Ambient=%s%d.%d C RH=%u.%u %%",
-                 sign, a / 10, a % 10, rh / 10, rh % 10);
+        snprintf(s, n, "Ambient=%s%d.%d C RH=%u.%u%% WB=%s%d.%d C",
+                 sign, a / 10, a % 10, rh / 10, rh % 10, wbs, wba / 10, wba % 10);
     else
-        snprintf(s, n, "Ambient=%s%d.%d C RH=%u.%u %% %s (%lu s old)",
+        snprintf(s, n, "Ambient=%s%d.%d C RH=%u.%u%% %s (%lu s old)",
                  sign, a / 10, a % 10, rh / 10, rh % 10,
                  dht_fault ? "FAULT" : "STALE",
                  (unsigned long)((HAL_GetTick() - dht_good_ms) / 1000UL));
@@ -870,8 +1038,6 @@ static void dht_start(void)
     log_str("DHT11 ready on PB5, first read in 2.5 s\r\n");
 }
 
-/* Call as often as you like. It only reads once every DHT_PERIOD_MS.
- * A read blocks the CPU for about 25 ms (20 ms start signal + 4 ms of data). */
 static void dht_task(void)
 {
     uint32_t now = HAL_GetTick();
@@ -881,30 +1047,15 @@ static void dht_task(void)
     dht_data_t d;
     dht_status_t s = dht11_read(&d);
 
-    if (s == DHT_OK)
-    {
+    if (s == DHT_OK) {
         dht_last_good  = d;
         dht_have_good  = 1;
         dht_good_ms    = now;
         dht_fail_count = 0;
         dht_fault      = 0;
         dht_ok_total++;
-
-#if DHT_VERBOSE
-        {
-            char amb[72];
-            format_ambient(amb, sizeof amb);
-            log_printf("t=%lu s | DHT11 | %s | raw=%02X %02X %02X %02X %02X | "
-                       "pulse0<=%uus pulse1>=%uus | ok=%lu fail=%lu\r\n",
-                       (unsigned long)(now / 1000), amb,
-                       d.raw[0], d.raw[1], d.raw[2], d.raw[3], d.raw[4],
-                       d.zero_max_us, d.one_min_us,
-                       (unsigned long)dht_ok_total, (unsigned long)dht_fail_total);
-        }
-#endif
-    }
-    else
-    {
+        amb_wb_x10     = calc_wetbulb_x10(d.temp_x10, d.rh_x10);
+    } else {
         if (dht_fail_count < 255) dht_fail_count++;
         if (dht_fail_count >= DHT_FAULT_AFTER) dht_fault = 1;
         dht_fail_total++;
@@ -915,8 +1066,1015 @@ static void dht_task(void)
                    d.raw[0], d.raw[1], d.raw[2], d.raw[3], d.raw[4],
                    dht_fail_count, (unsigned long)dht_ok_total, (unsigned long)dht_fail_total,
                    dht_fault ? " ** DHT11 FAULT **" : "");
-        /* the combined line below shows the STALE / FAULT state every second */
     }
+}
+
+/* ===================== MQ gas sensors & shared alarm logic ================= */
+static uint32_t mq_adc_once(uint32_t channel)
+{
+    ADC_ChannelConfTypeDef c = {0};
+    c.Channel      = channel;
+    c.Rank         = ADC_REGULAR_RANK_1;
+    c.SamplingTime = ADC_SAMPLETIME_239CYCLES_5;
+    if (HAL_ADC_ConfigChannel(&hadc1, &c) != HAL_OK) return 0;
+    HAL_ADC_Start(&hadc1);
+    if (HAL_ADC_PollForConversion(&hadc1, 10) != HAL_OK) {
+        HAL_ADC_Stop(&hadc1);
+        return 0;
+    }
+    uint32_t v = HAL_ADC_GetValue(&hadc1);
+    HAL_ADC_Stop(&hadc1);
+    return v;
+}
+
+static uint32_t mq_adc_avg(uint32_t channel, uint32_t n)
+{
+    uint32_t s = 0;
+    (void)mq_adc_once(channel);
+    for (uint32_t i = 0; i < n; i++) s += mq_adc_once(channel);
+    return s / n;
+}
+
+static uint32_t mq_vdd_mv(void)
+{
+    uint32_t r = mq_adc_avg(ADC_CHANNEL_VREFINT, MQ_N_AVG);
+    if (r == 0U) return 0U;
+    return (MQ_VREFINT_NOM_MV * 4096UL) / r;
+}
+
+static void mq_stat_reset(void)
+{
+    mq_cnt = 0;
+    for (int i = 0; i < MQ_N_CH; i++) {
+        mq_sum[i] = 0;
+        mq_min[i] = 0xFFFFFFFFUL;
+        mq_max[i] = 0;
+    }
+}
+
+static uint8_t mq_overall_level(void)
+{
+    uint8_t m = 0;
+    for (int i = 0; i < MQ_N_CH; i++) if (mq_lvl[i] > m) m = mq_lvl[i];
+    return m;
+}
+
+static uint8_t bio_overall_level(void)
+{
+    uint8_t m = hr_lvl;
+    if (skin_lvl > m) m = skin_lvl;
+    if (amb_lvl  > m) m = amb_lvl;
+    return m;
+}
+
+static uint8_t system_overall_level(void)
+{
+    uint8_t g = mq_overall_level();
+    uint8_t b = bio_overall_level();
+    return (b > g) ? b : g;
+}
+
+static const char *mq_level_text(uint8_t l)
+{
+    return (l >= 2) ? "ALARM" : (l == 1) ? "WARN" : "OK";
+}
+
+static uint32_t mq_warmup_left_s(void)
+{
+    uint32_t up = HAL_GetTick() / 1000UL;
+    return (up >= MQ_WARMUP_S) ? 0UL : (MQ_WARMUP_S - up);
+}
+
+static void alarm_release_if_ok(uint32_t now)
+{
+    if (alarm_latched && alarm_acked && system_overall_level() < 2U) {
+        alarm_latched = 0; alarm_silenced = 0; alarm_acked = 0;
+        log_printf("LATCH_CLEAR,t_ms=%lu\r\n", (unsigned long)now);
+    }
+}
+
+static void alarm_logic(uint32_t now)
+{
+    if (!alarm_latched) {
+        if (system_overall_level() >= 2U) {
+            alarm_latched = 1; alarm_silenced = 0; alarm_acked = 0;
+            alarm_raised_ms = now; alarm_buz_logged = 0;
+            log_printf("ALARM_LATCHED,t_ms=%lu\r\n", (unsigned long)now);
+        }
+    } else {
+        alarm_release_if_ok(now);
+    }
+}
+
+/* 1 Hz check for HR, Skin Temp, and Ambient Wet-Bulb alarms (3 s confirm) */
+static void bio_update_ch(const char *tag, uint8_t cond_w, uint8_t cond_a,
+                          uint8_t *cnt_w, uint8_t *cnt_a, uint8_t *lvl,
+                          long val, uint32_t now)
+{
+    if (cond_a) { if (*cnt_a < BIO_CONFIRM_S) (*cnt_a)++; } else { *cnt_a = 0; }
+    if (cond_w) { if (*cnt_w < BIO_CONFIRM_S) (*cnt_w)++; } else { *cnt_w = 0; }
+
+    uint8_t nl = (*cnt_a >= BIO_CONFIRM_S) ? 2U : ((*cnt_w >= BIO_CONFIRM_S) ? 1U : 0U);
+    if (nl != *lvl) {
+        log_printf("EVT,t_ms=%lu,%s,%s->%s,val=%ld\r\n",
+                   (unsigned long)now, tag, mq_level_text(*lvl), mq_level_text(nl), val);
+        *lvl = nl;
+    }
+}
+
+static void bio_alarm_task(uint32_t now)
+{
+    if ((int32_t)(now - bio_next_ms) < 0) return;
+    bio_next_ms = now + 1000U;
+
+    uint8_t hr_w = 0, hr_a = 0;
+    if (max_ok && finger_on && last_bpm > 0) {
+        if (last_bpm < HR_ALARM_LOW_BPM || last_bpm > HR_ALARM_HIGH_BPM) hr_a = 1;
+        if (last_bpm < HR_WARN_LOW_BPM  || last_bpm > HR_WARN_HIGH_BPM)  hr_w = 1;
+    }
+    bio_update_ch("HR", hr_w, hr_a, &hr_cnt_w, &hr_cnt_a, &hr_lvl, (long)last_bpm, now);
+
+    uint8_t sk_w = 0, sk_a = 0;
+    if (tmp117_addr != 0 && tmp_have) {
+        if (tmp_mc >= SKIN_ALARM_MC) sk_a = 1;
+        if (tmp_mc >= SKIN_WARN_MC)  sk_w = 1;
+    }
+    bio_update_ch("SKIN", sk_w, sk_a, &skin_cnt_w, &skin_cnt_a, &skin_lvl, (long)tmp_mc, now);
+
+    uint8_t wb_w = 0, wb_a = 0;
+    if (dht_have_good && !dht_fault) {
+        if (amb_wb_x10 >= WB_ALARM_X10) wb_a = 1;
+        if (amb_wb_x10 >= WB_WARN_X10)  wb_w = 1;
+    }
+    bio_update_ch("WETBULB", wb_w, wb_a, &amb_cnt_w, &amb_cnt_a, &amb_lvl, (long)amb_wb_x10, now);
+
+    alarm_logic(now);
+}
+
+static void ack_press(uint32_t now, const char *src)
+{
+    if (alarm_latched) {
+        alarm_acked = 1; alarm_silenced = 1;
+        log_printf("ACK,t_ms=%lu,src=%s,since_alarm_ms=%lu\r\n",
+                   (unsigned long)now, src, (unsigned long)(now - alarm_raised_ms));
+        alarm_release_if_ok(now);
+    } else {
+        log_printf("ACK,t_ms=%lu,src=%s,nothing to acknowledge\r\n", (unsigned long)now, src);
+    }
+}
+
+static void selftest_start(uint32_t now, const char *src)
+{
+    selftest_until_ms = now + SELFTEST_MS;
+    log_printf("SELFTEST,t_ms=%lu,src=%s,vdd=%lu,raw=%lu/%lu/%lu,gasfault=0x%02X,"
+               "max=%d,tmp117=%d,dht=%d,oled=%d,latched=%d\r\n",
+               (unsigned long)now, src, (unsigned long)mq_vdd,
+               (unsigned long)mq_raw[0], (unsigned long)mq_raw[1], (unsigned long)mq_raw[2],
+               (unsigned)mq_fault, (int)max_ok, (int)(tmp117_addr != 0),
+               (int)(dht_have_good && !dht_fault), (int)oled_ok, (int)alarm_latched);
+}
+
+static uint8_t mq_inj_active(void)
+{
+#if MQ_TEST_COMMANDS
+    return (mq_inj[0] != 0 || mq_inj[1] != 0 || mq_inj[2] != 0) ? 1U : 0U;
+#else
+    return 0U;
+#endif
+}
+
+#if MQ_TEST_COMMANDS
+static void test_inject_key(char c, uint32_t now)
+{
+    if (c == '0') {
+        memset(mq_inj, 0, sizeof mq_inj);
+        log_printf("INJECT,t_ms=%lu,all FAKE rises removed\r\n", (unsigned long)now);
+        return;
+    }
+    if (mq_cap_active) {
+        log_str("INJECT_REFUSED,a baseline capture is running\r\n");
+        return;
+    }
+    int ch = (c - '1') % MQ_N_CH;
+    int32_t val = (c <= '3') ? (int32_t)(mq_cfg[ch].alarm_mv + 50U)
+                             : (int32_t)(mq_cfg[ch].warn_mv + 20U);
+    mq_inj[ch] = (mq_inj[ch] == val) ? 0 : val;
+    log_printf("INJECT,t_ms=%lu,%s,%+ld mV (FAKE, not gas)\r\n",
+               (unsigned long)now, mq_cfg[ch].name, (long)mq_inj[ch]);
+}
+#endif
+
+static void baseline_start(uint32_t now, const char *src_txt)
+{
+    mq_base_ok = 0U;
+    mq_cap_active = 1U;
+    mq_cap_n = 0U;
+    mq_cap_src = src_txt;
+    if (mq_inj_active()) { memset(mq_inj, 0, sizeof mq_inj); log_str("INJECT,all FAKE rises removed for the baseline\r\n"); }
+    for (int i = 0; i < MQ_N_CH; i++) {
+        mq_cap_sum[i] = 0UL; mq_cap_h1[i] = 0UL;
+        mq_cap_min[i] = 0xFFFFFFFFUL; mq_cap_max[i] = 0UL;
+    }
+    log_printf("BASELINE_START,src=%s,t_ms=%lu,seconds=%u,levels paused\r\n",
+               src_txt, (unsigned long)now, (unsigned)MQ_BASE_CAPTURE_S);
+}
+
+static void baseline_step(uint32_t now)
+{
+#if (MQ_BASELINE_MODE == 2U)
+    if (mq_base_request) {
+        mq_base_request = 0U;
+        if (mq_warmup_left_s() > 0UL)
+            log_printf("BASELINE_REFUSED,still in warm-up, %lu s left\r\n", (unsigned long)mq_warmup_left_s());
+        else if (alarm_latched || mq_overall_level() != 0U)
+            log_str("BASELINE_REFUSED,a WARN or ALARM is active (the baseline must be clean air)\r\n");
+        else if (mq_cap_active)
+            log_str("BASELINE_REFUSED,a capture is already running\r\n");
+        else
+            baseline_start(now, "key");
+    }
+    if (!mq_cap_active && !mq_auto_done && mq_warmup_left_s() == 0UL) {
+        mq_auto_done = 1U;
+        baseline_start(now, "auto");
+    }
+    if (mq_cap_active && mq_vdd >= MQ_VDD_MIN_MV && mq_fault == 0U) {
+        for (int i = 0; i < MQ_N_CH; i++) {
+            mq_cap_sum[i] += mq_ao[i];
+            if (mq_cap_n < (MQ_BASE_CAPTURE_S / 2U)) mq_cap_h1[i] += mq_ao[i];
+            if (mq_ao[i] < mq_cap_min[i]) mq_cap_min[i] = mq_ao[i];
+            if (mq_ao[i] > mq_cap_max[i]) mq_cap_max[i] = mq_ao[i];
+        }
+        mq_cap_n++;
+        if (mq_cap_n >= MQ_BASE_CAPTURE_S) {
+            const uint32_t half1 = MQ_BASE_CAPTURE_S / 2U;
+            const uint32_t half2 = MQ_BASE_CAPTURE_S - half1;
+            int32_t d_h[MQ_N_CH];
+            mq_base_drift = 0U;
+            for (int i = 0; i < MQ_N_CH; i++) {
+                mq_base[i] = mq_cap_sum[i] / MQ_BASE_CAPTURE_S;
+                d_h[i] = (int32_t)((mq_cap_sum[i] - mq_cap_h1[i]) / half2) - (int32_t)(mq_cap_h1[i] / half1);
+                if (d_h[i] >= (int32_t)MQ_BASE_DRIFT_MV || d_h[i] <= -(int32_t)MQ_BASE_DRIFT_MV) mq_base_drift = 1U;
+            }
+            mq_cap_active = 0U;
+            mq_base_ok = 1U;
+            log_printf("BASELINE_SET,src=%s,t_ms=%lu,n=%u,MQ4=%lu(%lu-%lu,half2-half1=%+ld),"
+                       "MQ7=%lu(%lu-%lu,%+ld),MQ2=%lu(%lu-%lu,%+ld)%s\r\n",
+                       mq_cap_src, (unsigned long)now, (unsigned)mq_cap_n,
+                       (unsigned long)mq_base[0], (unsigned long)mq_cap_min[0], (unsigned long)mq_cap_max[0], (long)d_h[0],
+                       (unsigned long)mq_base[1], (unsigned long)mq_cap_min[1], (unsigned long)mq_cap_max[1], (long)d_h[1],
+                       (unsigned long)mq_base[2], (unsigned long)mq_cap_min[2], (unsigned long)mq_cap_max[2], (long)d_h[2],
+                       mq_base_drift ? ",DRIFTING (readings still moving, press b again later)" : "");
+        }
+    }
+#else
+    if (mq_base_request) {
+        mq_base_request = 0U;
+        log_str("BASELINE_REFUSED,key b works only in MQ_BASELINE_MODE 2\r\n");
+    }
+    (void)now;
+#endif
+}
+
+static void mq_log_event(int i, uint8_t from, uint8_t to, int32_t delta)
+{
+    log_printf("EVT,t_ms=%lu,%s,%s->%s,ao=%lu,base=%lu,delta=%ld\r\n",
+               (unsigned long)HAL_GetTick(), mq_cfg[i].name,
+               mq_level_text(from), mq_level_text(to),
+               (unsigned long)mq_ao[i], (unsigned long)mq_base[i], (long)delta);
+}
+
+static void mq_update_levels(uint32_t now)
+{
+    if (!mq_base_ok || mq_cap_active || mq_warmup_left_s() > 0UL) {
+        for (int i = 0; i < MQ_N_CH; i++) {
+            mq_lvl[i] = 0;
+            for (int L = 0; L < 2; L++) { mq_hr[i][L] = 0; mq_hh[i][L] = 0; mq_act[i][L] = 0; mq_tcross[i][L] = 0; }
+        }
+        return;
+    }
+
+    const uint16_t mask = (uint16_t)((1UL << MQ_M_WIN) - 1UL);
+
+    for (int i = 0; i < MQ_N_CH; i++) {
+        int32_t delta  = (int32_t)mq_ao[i] - (int32_t)mq_base[i];
+        int32_t thr[2] = { (int32_t)mq_cfg[i].warn_mv, (int32_t)mq_cfg[i].alarm_mv };
+
+        for (int L = 0; L < 2; L++) {
+            uint16_t before = (uint16_t)(mq_hr[i][L] & mask);
+            uint16_t bit_r  = (delta >= thr[L]) ? 1U : 0U;
+            uint16_t bit_h  = (delta >= thr[L] - (int32_t)MQ_HYST_MV) ? 1U : 0U;
+
+            mq_hr[i][L] = (uint16_t)(((mq_hr[i][L] << 1) | bit_r) & mask);
+            mq_hh[i][L] = (uint16_t)(((mq_hh[i][L] << 1) | bit_h) & mask);
+
+            if (bit_r && before == 0U) mq_tcross[i][L] = now;
+            if (mq_hr[i][L] == 0U)     mq_tcross[i][L] = 0U;
+
+            if (!mq_act[i][L]) {
+                if (__builtin_popcount(mq_hr[i][L]) >= (int)MQ_N_ON) mq_act[i][L] = 1;
+            } else if (mq_hh[i][L] == 0U) {
+                mq_act[i][L] = 0;
+            }
+        }
+
+        uint8_t nl = mq_act[i][1] ? 2U : (mq_act[i][0] ? 1U : 0U);
+        if (nl != mq_lvl[i]) {
+            mq_log_event(i, mq_lvl[i], nl, delta);
+            if (nl == 2U) {
+                uint32_t tc = mq_tcross[i][1];
+                if (tc == 0U) tc = now;
+                last_latency_ms = (int32_t)(now - tc);
+                log_printf("LATENCY,%s,t_cross_ms=%lu,t_level_ms=%lu,software_ms=%lu,since_mark_ms=%ld,delta_mv=%ld\r\n",
+                           mq_cfg[i].name, (unsigned long)tc, (unsigned long)now,
+                           (unsigned long)(now - tc),
+                           (mark_ms != 0U) ? (long)(now - mark_ms) : -1L, (long)delta);
+            }
+            mq_lvl[i] = nl;
+        }
+    }
+}
+
+static void outputs_task(uint32_t now)
+{
+    uint8_t buz = 0, led = 0;
+
+    if ((int32_t)(selftest_until_ms - now) > 0) {
+        led = 1;
+        buz = ((selftest_until_ms - now) > (SELFTEST_MS - 300UL)) ? 1U : 0U;
+    }
+#if MQ_DRIVE_OUTPUTS
+    else if (alarm_latched) {
+        led = 1;
+        if (!alarm_silenced)
+            buz = ((now % (ALARM_BEEP_ON_MS + ALARM_BEEP_OFF_MS)) < ALARM_BEEP_ON_MS) ? 1U : 0U;
+        if (buz && !alarm_buz_logged) {
+            alarm_buz_logged = 1;
+            log_printf("BUZZER_ON,t_ms=%lu,after_level_ms=%lu\r\n",
+                       (unsigned long)now, (unsigned long)(now - alarm_raised_ms));
+        }
+    } else if (gas_chain_fault) {
+        led = ((now % FAULT_LED_PERIOD_MS) < (FAULT_LED_PERIOD_MS / 2UL)) ? 1U : 0U;
+        if (FAULT_CHIRP_EVERY_S > 0U)
+            buz = (((now / 1000UL) % FAULT_CHIRP_EVERY_S) == 0UL && (now % 1000UL) < 100UL) ? 1U : 0U;
+    } else if (system_overall_level() == 1U) {
+        led = ((now % WARN_LED_PERIOD_MS) < (WARN_LED_PERIOD_MS / 2UL)) ? 1U : 0U;
+    }
+#endif
+    HAL_GPIO_WritePin(Buzzer_GPIO_Port, Buzzer_Pin, buz ? GPIO_PIN_RESET : GPIO_PIN_SET);
+    HAL_GPIO_WritePin(Alarm_GPIO_Port,  Alarm_Pin,  led ? GPIO_PIN_SET   : GPIO_PIN_RESET);
+}
+
+static void mq_init(void)
+{
+    GPIO_InitTypeDef g = {0};
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    g.Pin  = GPIO_PIN_0 | GPIO_PIN_1 | GPIO_PIN_3;
+    g.Mode = GPIO_MODE_ANALOG;
+    HAL_GPIO_Init(GPIOA, &g);
+
+    HAL_ADCEx_Calibration_Start(&hadc1);
+    mq_stat_reset();
+    mq_n = 0;
+    mq_minutes = 0;
+    memset(mq_lvl, 0, sizeof mq_lvl);
+    memset(mq_hr, 0, sizeof mq_hr);
+    memset(mq_hh, 0, sizeof mq_hh);
+    memset(mq_act, 0, sizeof mq_act);
+    memset(mq_tcross, 0, sizeof mq_tcross);
+    mq_next_ms = HAL_GetTick() + 1000U;
+
+    for (int i = 0; i < MQ_N_CH; i++) mq_base[i] = (MQ_BASELINE_MODE == 1U) ? mq_cfg[i].base_mv : 0UL;
+    mq_base_ok = (MQ_BASELINE_MODE == 1U) ? 1U : 0U;
+    mq_cap_active = 0U; mq_auto_done = 0U; mq_base_request = 0U; mq_base_drift = 0U;
+
+    log_printf("MQ ready: PA0=MQ4 PA1=MQ7 PA3=MQ2, baseline %s, outputs %s, warm-up %lu s, N-of-M %u of %u\r\n",
+               (MQ_BASELINE_MODE == 2U) ? "AUTO (captured after warm-up, key b = again)" :
+               (MQ_BASELINE_MODE == 1U) ? "FIXED constants" : "OFF (levels off)",
+               MQ_DRIVE_OUTPUTS ? "ON" : "OFF", (unsigned long)MQ_WARMUP_S,
+               (unsigned)MQ_N_ON, (unsigned)MQ_M_WIN);
+#if MQ_LOG_CSV
+    log_str("MQ_HDR,t_s,vdd_mv,mq4_raw,mq4_ao_mv,mq7_raw,mq7_ao_mv,mq2_raw,mq2_ao_mv\r\n");
+#endif
+}
+
+static void mq_task(void)
+{
+    uint32_t now = HAL_GetTick();
+    if ((int32_t)(now - mq_next_ms) < 0) return;
+    mq_next_ms += 1000U;
+    if ((int32_t)(now - mq_next_ms) > 3000) mq_next_ms = now + 1000U;
+    mq_n++;
+
+    mq_vdd = mq_vdd_mv();
+    for (int i = 0; i < MQ_N_CH; i++) {
+        mq_raw[i] = mq_adc_avg(mq_cfg[i].adc_ch, MQ_N_AVG);
+        uint32_t pin_mv = (mq_raw[i] * mq_vdd) / 4096U;
+        mq_ao[i] = (pin_mv * mq_cfg[i].div_den) / mq_cfg[i].div_num;
+#if MQ_TEST_COMMANDS
+        mq_ao[i] = (uint32_t)((int32_t)mq_ao[i] + mq_inj[i]);
+#endif
+        mq_sum[i] += mq_ao[i];
+        if (mq_ao[i] < mq_min[i]) mq_min[i] = mq_ao[i];
+        if (mq_ao[i] > mq_max[i]) mq_max[i] = mq_ao[i];
+    }
+    mq_cnt++;
+
+    mq_fault = (mq_vdd == 0U) ? 0x80U : 0U;
+    for (int i = 0; i < MQ_N_CH; i++)
+        if (mq_raw[i] <= MQ_RAW_FAULT_LOW || mq_raw[i] >= 4090U) mq_fault |= (uint8_t)(1U << i);
+    if (mq_fault != 0U || mq_vdd < MQ_VDD_MIN_MV) { if (mq_fault_cnt < 255U) mq_fault_cnt++; }
+    else mq_fault_cnt = 0U;
+    gas_chain_fault = (mq_fault_cnt >= MQ_FAULT_CONFIRM) ? 1U : 0U;
+
+    now = HAL_GetTick();
+    baseline_step(now);
+    if (mq_vdd >= MQ_VDD_MIN_MV) mq_update_levels(now);
+    alarm_logic(now);
+
+#if MQ_LOG_CSV
+    {
+        char line[160];
+        if ((mq_n % MQ_CSV_EVERY_S) == 0U) {
+            snprintf(line, sizeof(line), "MQ,%lu,%lu,%lu,%lu,%lu,%lu,%lu,%lu\r\n",
+                     (unsigned long)(HAL_GetTick() / 1000U), (unsigned long)mq_vdd,
+                     (unsigned long)mq_raw[0], (unsigned long)mq_ao[0],
+                     (unsigned long)mq_raw[1], (unsigned long)mq_ao[1],
+                     (unsigned long)mq_raw[2], (unsigned long)mq_ao[2]);
+            log_str(line);
+            if (mq_vdd < MQ_VDD_MIN_MV) log_str("WARN,vdd below MQ_VDD_MIN_MV\r\n");
+        }
+
+        if (mq_cnt >= MQ_SUM_EVERY_S) {
+            mq_minutes++;
+            snprintf(line, sizeof(line), "MQ1M,min=%lu,vdd=%lu",
+                     (unsigned long)mq_minutes, (unsigned long)mq_vdd);
+            log_str(line);
+            for (int i = 0; i < MQ_N_CH; i++) {
+                snprintf(line, sizeof(line), " | %s mean=%lu min=%lu max=%lu",
+                         mq_cfg[i].name,
+                         (unsigned long)(mq_sum[i] / mq_cnt),
+                         (unsigned long)mq_min[i],
+                         (unsigned long)mq_max[i]);
+                log_str(line);
+            }
+            log_str("\r\n");
+            mq_stat_reset();
+        }
+    }
+#else
+    if (mq_cnt >= MQ_SUM_EVERY_S) mq_stat_reset();
+#endif
+}
+
+static void format_gas(char *s, size_t n)
+{
+    if (mq_n == 0U) {
+        snprintf(s, n, "Gas: WAITING");
+        return;
+    }
+    if (mq_vdd < MQ_VDD_MIN_MV) {
+        snprintf(s, n, "Gas: SUPPLY LOW %lu mV", (unsigned long)mq_vdd);
+        return;
+    }
+    if (gas_chain_fault) {
+        snprintf(s, n, "Gas: SENSOR FAULT (code 0x%02X)", (unsigned)mq_fault);
+        return;
+    }
+    if (mq_warmup_left_s() > 0UL) {
+        snprintf(s, n, "Gas=WARMUP %lus MQ4=%lu MQ7=%lu MQ2=%lu mV",
+                 (unsigned long)mq_warmup_left_s(),
+                 (unsigned long)mq_ao[0], (unsigned long)mq_ao[1], (unsigned long)mq_ao[2]);
+        return;
+    }
+    if (mq_cap_active) {
+        snprintf(s, n, "Gas=BASELINE %us MQ4=%lu MQ7=%lu MQ2=%lu mV",
+                 (unsigned)(MQ_BASE_CAPTURE_S - mq_cap_n),
+                 (unsigned long)mq_ao[0], (unsigned long)mq_ao[1], (unsigned long)mq_ao[2]);
+        return;
+    }
+    if (mq_base_ok) {
+        snprintf(s, n, "Gas=%s%s MQ4=%lu(%+ld) MQ7=%lu(%+ld) MQ2=%lu(%+ld) mV",
+                 mq_level_text(mq_overall_level()),
+                 alarm_latched ? (alarm_silenced ? "/LATCH-ACK" : "/LATCHED") : "",
+                 (unsigned long)mq_ao[0], (long)((int32_t)mq_ao[0] - (int32_t)mq_base[0]),
+                 (unsigned long)mq_ao[1], (long)((int32_t)mq_ao[1] - (int32_t)mq_base[1]),
+                 (unsigned long)mq_ao[2], (long)((int32_t)mq_ao[2] - (int32_t)mq_base[2]));
+    } else {
+        snprintf(s, n, "Gas=NOBASE MQ4=%lu MQ7=%lu MQ2=%lu mV",
+                 (unsigned long)mq_ao[0], (unsigned long)mq_ao[1], (unsigned long)mq_ao[2]);
+    }
+}
+
+/* ===================== push buttons (ACK, PAGE, TEST) ===================== */
+static void buttons_init(void)
+{
+    GPIO_InitTypeDef g = {0};
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+
+    btn[0].port = BTN_ACK_PORT;  btn[0].pin = BTN_ACK_PIN;
+    btn[1].port = BTN_PAGE_PORT; btn[1].pin = BTN_PAGE_PIN;
+    btn[2].port = BTN_TEST_PORT; btn[2].pin = BTN_TEST_PIN;
+
+    for (int i = 0; i < 3; i++) {
+        g.Pin   = btn[i].pin;
+        g.Mode  = GPIO_MODE_INPUT;
+        g.Pull  = GPIO_PULLUP;
+        g.Speed = GPIO_SPEED_FREQ_LOW;
+        HAL_GPIO_Init(btn[i].port, &g);
+        btn[i].raw = btn[i].stable = (uint8_t)HAL_GPIO_ReadPin(btn[i].port, btn[i].pin);
+        btn[i].t = HAL_GetTick();
+    }
+}
+
+static void buttons_task(uint32_t now)
+{
+    for (int i = 0; i < 3; i++) {
+        uint8_t r = (uint8_t)HAL_GPIO_ReadPin(btn[i].port, btn[i].pin);
+        if (r != btn[i].raw) {
+            btn[i].raw = r;
+            btn[i].t = now;
+        } else if (r != btn[i].stable && (now - btn[i].t) >= BTN_DEBOUNCE_MS) {
+            btn[i].stable = r;
+            if (r == GPIO_PIN_RESET) {
+                if (i == 0)      ack_press(now, "button");
+                else if (i == 1) {
+                    oled_splash_active = 0U;
+                    oled_page = (uint8_t)((oled_page + 1U) % OLED_NUM_PAGES);
+                    memset(oled_shown, 0, sizeof oled_shown);
+                }
+                else             selftest_start(now, "button");
+            }
+        }
+    }
+}
+
+/* ===================== PuTTY keys ========================================== */
+static void cmd_task(uint32_t now)
+{
+    if (!__HAL_UART_GET_FLAG(&huart1, UART_FLAG_RXNE)) return;
+    uint8_t c = 0;
+    if (HAL_UART_Receive(&huart1, &c, 1, 10) != HAL_OK) return;
+
+    if (c == 'm' || c == 'M') {
+        mark_ms = now;
+        log_printf("MARK,t_ms=%lu\r\n", (unsigned long)now);
+    }
+    else if (c == 'b' || c == 'B') {
+        mq_base_request = 1U;
+    }
+#if MQ_TEST_COMMANDS
+    else if (c == 'a' || c == 'A') ack_press(now, "uart");
+    else if (c == 's' || c == 'S') selftest_start(now, "uart");
+    else if (c >= '0' && c <= '6') test_inject_key((char)c, now);
+    else if (c == 'x' || c == 'X') {
+        log_str("HANG TEST: loop stops now, the watchdog should reset the chip\r\n");
+        for (;;) { }
+    }
+#endif
+}
+
+/* ===================== independent watchdog (IWDG) ========================= */
+static void wdg_start(void)
+{
+#if WDG_ENABLE
+    DBGMCU->CR |= DBGMCU_CR_DBG_IWDG_STOP;
+    IWDG->KR  = 0xCCCCU;
+    IWDG->KR  = 0x5555U;
+    IWDG->PR  = 4U;
+    IWDG->RLR = (uint32_t)((WDG_TIMEOUT_MS * 625UL) / 1000UL);
+    uint32_t guard = 200000UL;
+    while ((IWDG->SR & (IWDG_SR_PVU | IWDG_SR_RVU)) != 0U && guard-- > 0U) { }
+    IWDG->KR  = 0xAAAAU;
+    log_printf("Watchdog ON, timeout about %lu ms\r\n", (unsigned long)WDG_TIMEOUT_MS);
+#else
+    log_str("Watchdog OFF\r\n");
+#endif
+}
+
+static void wdg_feed(void)
+{
+#if WDG_ENABLE
+    IWDG->KR = 0xAAAAU;
+#endif
+}
+
+/* ===================== OLED on I2C2 (PB10 = SCL, PB11 = SDA) ================ */
+static I2C_HandleTypeDef hi2c2;
+
+static const uint8_t font5x7[95][5] = {
+  {0x00,0x00,0x00,0x00,0x00},{0x00,0x00,0x5F,0x00,0x00},{0x00,0x07,0x00,0x07,0x00},{0x14,0x7F,0x14,0x7F,0x14},
+  {0x24,0x2A,0x7F,0x2A,0x12},{0x23,0x13,0x08,0x64,0x62},{0x36,0x49,0x56,0x20,0x50},{0x00,0x05,0x03,0x00,0x00},
+  {0x00,0x1C,0x22,0x41,0x00},{0x00,0x41,0x22,0x1C,0x00},{0x08,0x2A,0x1C,0x2A,0x08},{0x08,0x08,0x3E,0x08,0x08},
+  {0x00,0x50,0x30,0x00,0x00},{0x08,0x08,0x08,0x08,0x08},{0x00,0x60,0x60,0x00,0x00},{0x20,0x10,0x08,0x04,0x02},
+  {0x3E,0x51,0x49,0x45,0x3E},{0x00,0x42,0x7F,0x40,0x00},{0x42,0x61,0x51,0x49,0x46},{0x21,0x41,0x45,0x4B,0x31},
+  {0x18,0x14,0x12,0x7F,0x10},{0x27,0x45,0x45,0x45,0x39},{0x3C,0x4A,0x49,0x49,0x30},{0x01,0x71,0x09,0x05,0x03},
+  {0x36,0x49,0x49,0x49,0x36},{0x06,0x49,0x49,0x29,0x1E},{0x00,0x36,0x36,0x00,0x00},{0x00,0x56,0x36,0x00,0x00},
+  {0x08,0x14,0x22,0x41,0x00},{0x14,0x14,0x14,0x14,0x14},{0x00,0x41,0x22,0x14,0x08},{0x02,0x01,0x51,0x09,0x06},
+  {0x32,0x49,0x79,0x41,0x3E},{0x7E,0x11,0x11,0x11,0x7E},{0x7F,0x49,0x49,0x49,0x36},{0x3E,0x41,0x41,0x41,0x22},
+  {0x7F,0x41,0x41,0x22,0x1C},{0x7F,0x49,0x49,0x49,0x41},{0x7F,0x09,0x09,0x09,0x01},{0x3E,0x41,0x49,0x49,0x7A},
+  {0x7F,0x08,0x08,0x08,0x7F},{0x00,0x41,0x7F,0x41,0x00},{0x20,0x40,0x41,0x3F,0x01},{0x7F,0x08,0x14,0x22,0x41},
+  {0x7F,0x40,0x40,0x40,0x40},{0x7F,0x02,0x0C,0x02,0x7F},{0x7F,0x04,0x08,0x10,0x7F},{0x3E,0x41,0x41,0x41,0x3E},
+  {0x7F,0x09,0x09,0x09,0x06},{0x3E,0x41,0x51,0x21,0x5E},{0x7F,0x09,0x19,0x29,0x46},{0x46,0x49,0x49,0x49,0x31},
+  {0x01,0x01,0x7F,0x01,0x01},{0x3F,0x40,0x40,0x40,0x3F},{0x1F,0x20,0x40,0x20,0x1F},{0x3F,0x40,0x38,0x40,0x3F},
+  {0x63,0x14,0x08,0x14,0x63},{0x07,0x08,0x70,0x08,0x07},{0x61,0x51,0x49,0x45,0x43},{0x00,0x7F,0x41,0x41,0x00},
+  {0x02,0x04,0x08,0x10,0x20},{0x00,0x41,0x41,0x7F,0x00},{0x04,0x02,0x01,0x02,0x04},{0x40,0x40,0x40,0x40,0x40},
+  {0x00,0x01,0x02,0x04,0x00},{0x20,0x54,0x54,0x54,0x78},{0x7F,0x48,0x44,0x44,0x38},{0x38,0x44,0x44,0x44,0x20},
+  {0x38,0x44,0x44,0x48,0x7F},{0x38,0x54,0x54,0x54,0x18},{0x08,0x7E,0x09,0x01,0x02},{0x08,0x14,0x54,0x54,0x3C},
+  {0x7F,0x08,0x04,0x04,0x78},{0x00,0x44,0x7D,0x40,0x00},{0x20,0x40,0x44,0x3D,0x00},{0x00,0x7F,0x10,0x28,0x44},
+  {0x00,0x41,0x7F,0x40,0x00},{0x7C,0x04,0x18,0x04,0x78},{0x7C,0x08,0x04,0x04,0x78},{0x38,0x44,0x44,0x44,0x38},
+  {0x7C,0x14,0x14,0x14,0x08},{0x08,0x14,0x14,0x18,0x7C},{0x7C,0x08,0x04,0x04,0x08},{0x48,0x54,0x54,0x54,0x20},
+  {0x04,0x3F,0x44,0x40,0x20},{0x3C,0x40,0x40,0x20,0x7C},{0x1C,0x20,0x40,0x20,0x1C},{0x3C,0x40,0x30,0x40,0x3C},
+  {0x44,0x28,0x10,0x28,0x44},{0x0C,0x50,0x50,0x50,0x3C},{0x44,0x64,0x54,0x4C,0x44},{0x00,0x08,0x36,0x41,0x00},
+  {0x00,0x00,0x7F,0x00,0x00},{0x00,0x41,0x36,0x08,0x00},{0x10,0x08,0x08,0x10,0x08}
+};
+
+static void oled_i2c_init(void)
+{
+    GPIO_InitTypeDef g = {0};
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    __HAL_RCC_I2C2_CLK_ENABLE();
+    g.Pin   = GPIO_PIN_10 | GPIO_PIN_11;
+    g.Mode  = GPIO_MODE_AF_OD;
+    g.Pull  = GPIO_NOPULL;
+    g.Speed = GPIO_SPEED_FREQ_HIGH;
+    HAL_GPIO_Init(GPIOB, &g);
+
+    hi2c2.Instance             = I2C2;
+    hi2c2.Init.ClockSpeed      = 400000;
+    hi2c2.Init.DutyCycle       = I2C_DUTYCYCLE_2;
+    hi2c2.Init.OwnAddress1     = 0;
+    hi2c2.Init.AddressingMode  = I2C_ADDRESSINGMODE_7BIT;
+    hi2c2.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+    hi2c2.Init.OwnAddress2     = 0;
+    hi2c2.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+    hi2c2.Init.NoStretchMode   = I2C_NOSTRETCH_DISABLE;
+    (void)HAL_I2C_Init(&hi2c2);
+}
+
+static void oled_i2c_recover(void)
+{
+    HAL_I2C_DeInit(&hi2c2);
+    __HAL_RCC_I2C2_FORCE_RESET();
+    HAL_Delay(2);
+    __HAL_RCC_I2C2_RELEASE_RESET();
+    oled_i2c_init();
+}
+
+static HAL_StatusTypeDef oled_cmds(const uint8_t *c, uint16_t n)
+{
+    return HAL_I2C_Mem_Write(&hi2c2, (uint16_t)(OLED_I2C_ADDR << 1), 0x00,
+                             I2C_MEMADD_SIZE_8BIT, (uint8_t *)c, n, 30);
+}
+
+static HAL_StatusTypeDef oled_write_line(uint8_t page, const char *txt)
+{
+    uint8_t buf[128];
+    memset(buf, 0, sizeof buf);
+    for (int k = 0; k < 21 && txt[k] != '\0'; k++) {
+        uint8_t ch = (uint8_t)txt[k];
+        if (ch < 32U || ch > 126U) ch = '?';
+        memcpy(&buf[k * 6], font5x7[ch - 32U], 5);
+    }
+    uint8_t pos[3] = { (uint8_t)(0xB0U | page),
+                       (uint8_t)(OLED_COL_OFFSET & 0x0FU),
+                       (uint8_t)(0x10U | (OLED_COL_OFFSET >> 4)) };
+    if (oled_cmds(pos, 3) != HAL_OK) return HAL_ERROR;
+    return HAL_I2C_Mem_Write(&hi2c2, (uint16_t)(OLED_I2C_ADDR << 1), 0x40,
+                             I2C_MEMADD_SIZE_8BIT, buf, sizeof buf, 30);
+}
+
+/* ---------- 5-second NIRVA boot splash screen helpers --------------------- */
+static void oled_splash_set_px(uint8_t x, uint8_t y)
+{
+    if (x >= 128U || y >= 64U) return;
+    oled_splash_fb[(y >> 3) * 128U + x] |= (uint8_t)(1U << (y & 7U));
+}
+
+static void oled_splash_str(uint8_t x, uint8_t page, const char *s)
+{
+    if (page >= 8U) return;
+    while (*s && x <= 122U) {
+        uint8_t ch = (uint8_t)*s++;
+        if (ch < 32U || ch > 126U) ch = '?';
+        memcpy(&oled_splash_fb[page * 128U + x], font5x7[ch - 32U], 5);
+        oled_splash_fb[page * 128U + x + 5U] = 0x00U;
+        x = (uint8_t)(x + 6U);
+    }
+}
+
+static void oled_splash_str_scaled(uint8_t x, uint8_t y, const char *s, uint8_t scale)
+{
+    while (*s) {
+        uint8_t ch = (uint8_t)*s++;
+        if (ch < 32U || ch > 126U) ch = '?';
+        const uint8_t *glyph = font5x7[ch - 32U];
+        for (uint8_t col = 0; col < 5U; col++) {
+            uint8_t bits = glyph[col];
+            for (uint8_t row = 0; row < 7U; row++) {
+                if (bits & (1U << row)) {
+                    for (uint8_t dx = 0; dx < scale; dx++) {
+                        for (uint8_t dy = 0; dy < scale; dy++) {
+                            oled_splash_set_px((uint8_t)(x + col * scale + dx),
+                                               (uint8_t)(y + row * scale + dy));
+                        }
+                    }
+                }
+            }
+        }
+        x = (uint8_t)(x + 6U * scale);
+    }
+}
+
+static HAL_StatusTypeDef oled_show_splash(uint32_t now)
+{
+    memset(oled_splash_fb, 0, sizeof oled_splash_fb);
+    oled_splash_str_scaled(20U, 7U, "NIRVA", 3U);
+    for (uint8_t x = 12U; x < 116U; x++) oled_splash_set_px(x, 33U);
+    oled_splash_str(28U, 5U, "Intelligence");
+    oled_splash_str(7U,  6U, "Beneath the Surface");
+
+    for (uint8_t p = 0; p < 8U; p++) {
+        uint8_t pos[3] = { (uint8_t)(0xB0U | p),
+                           (uint8_t)(OLED_COL_OFFSET & 0x0FU),
+                           (uint8_t)(0x10U | (OLED_COL_OFFSET >> 4)) };
+        if (oled_cmds(pos, 3) != HAL_OK) return HAL_ERROR;
+        if (HAL_I2C_Mem_Write(&hi2c2, (uint16_t)(OLED_I2C_ADDR << 1), 0x40,
+                              I2C_MEMADD_SIZE_8BIT, &oled_splash_fb[p * 128U], 128U, 30) != HAL_OK)
+            return HAL_ERROR;
+    }
+    oled_splash_active = 1U;
+    oled_splash_until_ms = now + OLED_SPLASH_MS;
+    memset(oled_shown, 0, sizeof oled_shown);
+    return HAL_OK;
+}
+
+static void oled_fail(const char *why)
+{
+    if (oled_ok) log_printf("OLED lost (%s), will retry every %lu s\r\n", why, (unsigned long)(OLED_RETRY_MS / 1000UL));
+    oled_ok = 0;
+    oled_splash_active = 0U;
+    oled_retry_ms = HAL_GetTick();
+    oled_i2c_recover();
+}
+
+static uint8_t oled_start(void)
+{
+    if (HAL_I2C_IsDeviceReady(&hi2c2, (uint16_t)(OLED_I2C_ADDR << 1), 1, 10) != HAL_OK) return 0;
+    const uint8_t init[] = {
+        0xAE, 0xD5, 0x80, 0xA8, 0x3F, 0xD3, 0x00, 0x40,
+        0x8D, 0x14, 0x20, 0x02,
+#if OLED_FLIP
+        0xA1, 0xC8,
+#else
+        0xA0, 0xC0,
+#endif
+        0xDA, 0x12, 0x81, 0xCF, 0xD9, 0xF1, 0xDB, 0x40,
+        0xA4, 0xA6, 0xAF
+    };
+    if (oled_cmds(init, sizeof init) != HAL_OK) return 0;
+    for (uint8_t p = 0; p < 8; p++)
+        if (oled_write_line(p, "") != HAL_OK) return 0;
+    memset(oled_shown, 0, sizeof oled_shown);
+    return 1;
+}
+
+#define OL(n, ...) snprintf(oled_line[n], sizeof oled_line[n], __VA_ARGS__)
+
+static void oled_build(void)
+{
+    uint32_t now = HAL_GetTick();
+    memset(oled_line, 0, sizeof oled_line);
+
+    if (oled_page == 0U) {
+        const char *st;
+        if (alarm_latched)                 st = alarm_silenced ? "ALARM-ACK" : "ALARM!";
+        else if (gas_chain_fault)          st = "FAULT";
+        else if (mq_n == 0U)               st = "WAIT";
+        else if (mq_warmup_left_s() > 0UL) st = "WARMUP";
+        else if (mq_cap_active)            st = "BASELINE";
+        else if (!mq_base_ok)              st = "NOBASE";
+        else                               st = mq_level_text(mq_overall_level());
+        OL(0, "GAS:%s%s", st, mq_inj_active() ? " *FAKE*" : "");
+
+        for (int i = 0; i < MQ_N_CH; i++) {
+            if (mq_base_ok && mq_warmup_left_s() == 0UL)
+                OL(1 + i, "%s %4lu mV %+ld", mq_cfg[i].name, (unsigned long)mq_ao[i],
+                   (long)((int32_t)mq_ao[i] - (int32_t)mq_base[i]));
+            else
+                OL(1 + i, "%s %4lu mV", mq_cfg[i].name, (unsigned long)mq_ao[i]);
+        }
+
+        if (!max_ok)                       OL(4, "HR: SENSOR FAULT");
+        else if (!finger_on)               OL(4, "HR: no finger");
+        else if (last_bpm <= 0)            OL(4, "HR: measuring");
+        else if (last_spo2 > 0)            OL(4, "HR %d SpO2 %d.%d%%", last_bpm, last_spo2 / 10, last_spo2 % 10);
+        else                               OL(4, "HR %d bpm", last_bpm);
+
+        if (tmp117_addr == 0)              OL(5, "Skin: SENSOR FAULT");
+        else if (!tmp_have)                OL(5, "Skin: waiting");
+        else                               OL(5, "Skin %s%ld.%02ld C", (tmp_mc < 0) ? "-" : "",
+                                              labs(tmp_mc) / 1000, (labs(tmp_mc) % 1000) / 10);
+
+        if (!dht_have_good)                OL(6, "Amb: %s", dht_fault ? "SENSOR FAULT" : "waiting");
+        else                               OL(6, "Amb %d.%dC RH%u%% W%d.%d", dht_last_good.temp_x10 / 10,
+                                              abs(dht_last_good.temp_x10) % 10,
+                                              (unsigned)(dht_last_good.rh_x10 / 10),
+                                              amb_wb_x10 / 10, abs(amb_wb_x10) % 10);
+
+        if (alarm_latched && !alarm_silenced) OL(7, "PRESS ACK (PB8)");
+        else if (alarm_latched)               OL(7, "ACKED, waiting clear");
+        else if (bio_overall_level() >= 1U)   OL(7, "BIO %s:%s%s%s", mq_level_text(bio_overall_level()),
+                                                 hr_lvl ? "HR " : "", skin_lvl ? "SK " : "", amb_lvl ? "WB" : "");
+        else if (gas_chain_fault)             OL(7, "GAS SENSOR FAULT");
+        else if (!max_ok || tmp117_addr == 0 || dht_fault)
+                                              OL(7, "FAULT:%s%s%s", !max_ok ? "HR " : "",
+                                                 (tmp117_addr == 0) ? "SK " : "", dht_fault ? "AM" : "");
+        else                                  OL(7, "all sensors ok");
+    } else if (oled_page == 1U) {
+        OL(0, "DIAG (PAGE=PB9)");
+        OL(1, "Vdd %lu mV", (unsigned long)mq_vdd);
+        OL(2, "Up %lu s", (unsigned long)(now / 1000UL));
+        OL(3, "Warmup left %lu s", (unsigned long)mq_warmup_left_s());
+        if (last_latency_ms >= 0) OL(4, "Last latency %ld ms", (long)last_latency_ms);
+        else                      OL(4, "Last latency: none");
+        OL(5, "Base %lu/%lu/%lu", (unsigned long)mq_base[0],
+           (unsigned long)mq_base[1], (unsigned long)mq_base[2]);
+        OL(6, "Baseline %s", mq_cap_active ? "capturing" :
+                             !mq_base_ok ? "NOT SET" :
+                             (MQ_BASELINE_MODE == 1U) ? "fixed" :
+                             mq_base_drift ? "auto DRIFT" : "auto SET");
+        OL(7, "Boot: %s", boot_iwdg ? "WATCHDOG" : "power/pin");
+    } else {
+        OL(0, "NIRVA Vitals   %lus", (unsigned long)(now / 1000UL));
+        OL(1, "---------------------");
+
+        if (!max_ok) {
+            OL(2, "HR  : SENSOR FAULT");
+            OL(3, "SpO2: --");
+        } else if (!finger_on) {
+            OL(2, "HR  : NO FINGER");
+            OL(3, "IR  : %lu", (unsigned long)last_ir);
+        } else if (last_bpm <= 0) {
+            OL(2, "HR  : MEASURING...");
+            OL(3, "SpO2: HOLD STILL");
+        } else {
+            OL(2, "HR  : %d bpm %s", last_bpm, hr_lvl ? mq_level_text(hr_lvl) : "");
+            if (last_spo2 > 0)
+                OL(3, "SpO2: %d.%d%% (uncal)", last_spo2 / 10, last_spo2 % 10);
+            else
+                OL(3, "SpO2: --");
+        }
+
+        if (tmp117_addr == 0) {
+            OL(5, "Skin: SENSOR FAULT");
+        } else if (!tmp_have) {
+            OL(5, "Skin: WAITING...");
+        } else {
+            long t = labs(tmp_mc);
+            const char *sign = (tmp_mc < 0) ? "-" : "";
+            const char *st = skin_lvl ? mq_level_text(skin_lvl)
+                           : ((hist_count < HIST_LEN || tmp_range_mc > STABLE_BAND_MC) ? "SET" : "OK");
+            OL(5, "Skin: %s%ld.%02ldC [%s]", sign, t / 1000, (t % 1000) / 10, st);
+        }
+
+        if (!dht_have_good) {
+            OL(6, "Amb : %s", dht_fault ? "FAULT" : "WAITING");
+            OL(7, "WB  : --");
+        } else {
+            int t = dht_last_good.temp_x10;
+            int a = (t < 0) ? -t : t;
+            const char *sign = (t < 0) ? "-" : "";
+            unsigned rh = dht_last_good.rh_x10;
+            OL(6, "Amb:%s%d.%dC RH:%u.%u%%", sign, a / 10, a % 10, rh / 10, rh % 10);
+            OL(7, "WB  : %d.%d C [%s]", amb_wb_x10 / 10, abs(amb_wb_x10) % 10,
+               mq_level_text(amb_lvl));
+        }
+    }
+}
+
+static void oled_task(uint32_t now)
+{
+    if (!oled_ok) {
+        if (now - oled_retry_ms >= OLED_RETRY_MS) {
+            oled_retry_ms = now;
+            if (oled_start()) { oled_ok = 1; log_str("OLED OK again\r\n"); }
+            else              oled_i2c_recover();
+        }
+        return;
+    }
+
+    if (oled_splash_active) {
+        if (alarm_latched || (int32_t)(now - oled_splash_until_ms) >= 0) {
+            oled_splash_active = 0U;
+            memset(oled_shown, 0, sizeof oled_shown);
+        } else {
+            return;
+        }
+    }
+
+    if ((int32_t)(now - oled_next_ms) < 0) return;
+    oled_next_ms = now + OLED_PERIOD_MS;
+
+    oled_build();
+    for (uint8_t p = 0; p < 8; p++) {
+        if (strcmp(oled_line[p], oled_shown[p]) != 0) {
+            if (oled_write_line(p, oled_line[p]) != HAL_OK) { oled_fail("write failed"); return; }
+            memcpy(oled_shown[p], oled_line[p], sizeof oled_shown[p]);
+        }
+    }
+}
+
+/* ===================== Software ON/OFF button (PA5) ======================== */
+static void pwr_btn_init(void)
+{
+    GPIO_InitTypeDef g = {0};
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    g.Pin   = PWR_BTN_PIN;
+    g.Mode  = GPIO_MODE_INPUT;
+    g.Pull  = GPIO_PULLUP;
+    g.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(PWR_BTN_PORT, &g);
+    pwr_btn_last_raw = pwr_btn_stable = (HAL_GPIO_ReadPin(PWR_BTN_PORT, PWR_BTN_PIN) == GPIO_PIN_SET) ? 1U : 0U;
+    pwr_btn_change_ms = HAL_GetTick();
+}
+
+static void pwr_set_state(uint8_t on)
+{
+    uint32_t now = HAL_GetTick();
+    sys_on = on;
+
+    if (sys_on) {
+        log_str("POWER: ON\r\n");
+        max_clear_reading();
+        hr_lvl = skin_lvl = amb_lvl = 0;
+        hr_cnt_w = hr_cnt_a = skin_cnt_w = skin_cnt_a = amb_cnt_w = amb_cnt_a = 0;
+        max_last_sample_ms = now;
+        tmp_last_good_ms   = now;
+        dht_next_ms        = now + 500U;
+        mq_next_ms         = now + 1000U;
+        bio_next_ms        = now + 1000U;
+        display_next_ms    = now + DISPLAY_PERIOD_MS;
+        oled_next_ms       = now + OLED_PERIOD_MS;
+
+        if (oled_ok) {
+            uint8_t cmd_on = 0xAFU;
+            (void)oled_cmds(&cmd_on, 1);
+            (void)oled_show_splash(now);
+        }
+    } else {
+        log_str("POWER: OFF (standby)\r\n");
+        max_clear_reading();
+        if (oled_ok) {
+            for (uint8_t p = 0; p < 8U; p++) (void)oled_write_line(p, "");
+            uint8_t cmd_off = 0xAEU;
+            (void)oled_cmds(&cmd_off, 1);
+        }
+        oled_splash_active = 0U;
+        HAL_GPIO_WritePin(Buzzer_GPIO_Port, Buzzer_Pin, GPIO_PIN_SET);
+        HAL_GPIO_WritePin(Alarm_GPIO_Port,  Alarm_Pin,  GPIO_PIN_RESET);
+        HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
+    }
+}
+
+static void pwr_btn_task(uint32_t now)
+{
+    uint8_t raw = (HAL_GPIO_ReadPin(PWR_BTN_PORT, PWR_BTN_PIN) == GPIO_PIN_SET) ? 1U : 0U;
+
+    if (raw != pwr_btn_last_raw) {
+        pwr_btn_last_raw = raw;
+        pwr_btn_change_ms = now;
+    }
+
+    if ((now - pwr_btn_change_ms) >= PWR_BTN_DEBOUNCE_MS && raw != pwr_btn_stable) {
+        pwr_btn_stable = raw;
+        if (pwr_btn_stable == 0U) {
+            pwr_set_state(sys_on ? 0U : 1U);
+        }
+    }
+}
+
+static void ui_init(void)
+{
+    buttons_init();
+    pwr_btn_init();
+    oled_i2c_init();
+    oled_retry_ms = HAL_GetTick();
+    if (oled_start()) {
+        oled_ok = 1;
+        if (sys_on) {
+            (void)oled_show_splash(HAL_GetTick());
+        } else {
+            uint8_t cmd_off = 0xAEU;
+            (void)oled_cmds(&cmd_off, 1);
+        }
+        log_printf("OLED OK at 0x%02X on I2C2 (PB10 SCL, PB11 SDA)\r\n", (unsigned)OLED_I2C_ADDR);
+    } else {
+        oled_ok = 0;
+        log_printf("OLED not found at 0x%02X on I2C2 (PB10/PB11). Carrying on without it.\r\n",
+                   (unsigned)OLED_I2C_ADDR);
+    }
+    log_str("Buttons: ACK=PB8 PAGE=PB9 TEST=PA4 ON/OFF=PA5 (to GND, pressed = LOW)\r\n");
 }
 
 /* ===================== combined display ==================================== */
@@ -997,88 +2155,63 @@ static void display_task(void)
     if ((int32_t)(HAL_GetTick() - display_next_ms) < 0) return;
     display_next_ms += DISPLAY_PERIOD_MS;
 
-    char heart[80], temp[64], amb[72];
+    char heart[80], temp[64], amb[76];
     format_heart(heart, sizeof heart);
     format_temp(temp, sizeof temp);
     format_ambient(amb, sizeof amb);
 
-#if DISPLAY_COMPACT
+#if MQ_IN_LINE
+    char gas[130];
+    format_gas(gas, sizeof gas);
+    if (mq_inj_active()) strncat(gas, " [FAKE]", sizeof gas - strlen(gas) - 1);
+  #if DISPLAY_COMPACT
+    log_printf("t=%lu s | %s | %s | %s | %s\r\n",
+               (unsigned long)(HAL_GetTick() / 1000), heart, temp, amb, gas);
+  #else
+    log_printf("t=%lu s | %s | %s | %s | %s | resync=%lu\r\n",
+               (unsigned long)(HAL_GetTick() / 1000), heart, temp, amb, gas,
+               (unsigned long)fifo_resyncs);
+  #endif
+#else
+  #if DISPLAY_COMPACT
     log_printf("t=%lu s | %s | %s | %s\r\n",
                (unsigned long)(HAL_GetTick() / 1000), heart, temp, amb);
-#else
+  #else
     log_printf("t=%lu s | %s | %s | %s | resync=%lu\r\n",
                (unsigned long)(HAL_GetTick() / 1000), heart, temp, amb,
                (unsigned long)fifo_resyncs);
+  #endif
 #endif
-
-    /* PC13: blinking = both sensors OK, solid ON = a sensor fault */
 }
-
-/* ---- gas-sensor helpers, disabled for now ---- */
-//static uint16_t adc_read_once(uint32_t channel)
-//{
-//    ADC_ChannelConfTypeDef s = {0};
-//    s.Channel      = channel;
-//    s.Rank         = ADC_REGULAR_RANK_1;
-//    s.SamplingTime = ADC_SAMPLETIME_239CYCLES_5;
-//    HAL_ADC_ConfigChannel(&hadc1, &s);
-//    HAL_ADC_Start(&hadc1);
-//    HAL_ADC_PollForConversion(&hadc1, 10);
-//    uint16_t v = (uint16_t)HAL_ADC_GetValue(&hadc1);
-//    HAL_ADC_Stop(&hadc1);
-//    return v;
-//}
-//
-//static uint16_t adc_read_avg(uint32_t channel, uint8_t n)
-//{
-//    uint32_t sum = 0;
-//    for (uint8_t i = 0; i < n; i++) sum += adc_read_once(channel);
-//    return (uint16_t)(sum / n);
-//}
-//
-//static uint32_t read_vdd_mv(void)
-//{
-//    uint16_t v = adc_read_avg(ADC_CHANNEL_VREFINT, N_AVG);
-//    if (v == 0) return 0;
-//    return (VREFINT_NOM_MV * 4096UL) / v;
-//}
 /* USER CODE END 0 */
 
-/**
-  * @brief  The application entry point.
-  * @retval int
-  */
 int main(void)
 {
-
   /* USER CODE BEGIN 1 */
 
   /* USER CODE END 1 */
 
-  /* MCU Configuration--------------------------------------------------------*/
-
-  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
   HAL_Init();
 
   /* USER CODE BEGIN Init */
 
   /* USER CODE END Init */
 
-  /* Configure the system clock */
   SystemClock_Config();
 
   /* USER CODE BEGIN SysInit */
 
   /* USER CODE END SysInit */
 
-  /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_USART1_UART_Init();
   MX_ADC1_Init();
   MX_I2C1_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-  log_str("\r\n--- NIRVA: MAX30102 + TMP117 + DHT11 ---\r\n");
+  log_str("\r\n--- NIRVA v2.2+: MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2 + Bio/WB Alarms ---\r\n");
+  boot_iwdg = (__HAL_RCC_GET_FLAG(RCC_FLAG_IWDGRST) != 0) ? 1U : 0U;
+  if (boot_iwdg) log_str("*** THIS RESET WAS CAUSED BY THE WATCHDOG ***\r\n");
   log_printf("Reset flags: POR=%d PIN=%d SW=%d IWDG=%d WWDG=%d\r\n",
              __HAL_RCC_GET_FLAG(RCC_FLAG_PORRST) != 0,
              __HAL_RCC_GET_FLAG(RCC_FLAG_PINRST) != 0,
@@ -1086,16 +2219,19 @@ int main(void)
              __HAL_RCC_GET_FLAG(RCC_FLAG_IWDGRST) != 0,
              __HAL_RCC_GET_FLAG(RCC_FLAG_WWDGRST) != 0);
   __HAL_RCC_CLEAR_RESET_FLAGS();
-  HAL_Delay(10);                 /* sensor power-up time */
+  HAL_Delay(10);
   i2c_scan();
   ppg_init();
   tmp117_start();
   max_start();
   reg_dump();
   dht_start();
-  log_str("Entering main loop\r\n");
+  mq_init();
+  ui_init();
+  log_str("Entering main loop. Keys: m = mark, b = baseline, a = ack, s = self-test, x = watchdog test, 1-6 = FAKE gas, 0 = clear\r\n");
+  bio_next_ms     = HAL_GetTick() + 1000U;
   display_next_ms = HAL_GetTick() + DISPLAY_PERIOD_MS;
-//  HAL_ADCEx_Calibration_Start(&hadc1);
+  wdg_start();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -1105,52 +2241,32 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    max_task();
-    tmp117_task();
-    display_task();
-    dht_task();
+    uint32_t now = HAL_GetTick();
+    wdg_feed();
+    pwr_btn_task(now);
+    if (sys_on) {
+        max_task();
+        tmp117_task();
+        mq_task();
+        bio_alarm_task(now);
+        buttons_task(now);
+        cmd_task(now);
+        display_task();
+        outputs_task(now);
+        oled_task(now);
+        dht_task();
+    }
     HAL_Delay(10);
-
-    /* ---- old MQ-2 loop, disabled for now (comes back at integration) ----
-//	  {
-//	      char buf[110];
-//	      uint32_t vdd    = read_vdd_mv();
-//	      uint16_t raw    = adc_read_avg(GAS_ADC_CHANNEL, N_AVG);
-//	      uint32_t pin_mv = ((uint32_t)raw * vdd) / 4096UL;
-//	      uint32_t ao_mv  = (pin_mv * DIV_DEN) / DIV_NUM;
-//
-//	      if (!alarm_on && ao_mv >= GAS_ON_MV)       alarm_on = 1;
-//	      else if (alarm_on && ao_mv <= GAS_OFF_MV)  alarm_on = 0;
-//
-//	      HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, alarm_on ? GPIO_PIN_RESET : GPIO_PIN_SET);
-//	      HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, alarm_on ? GPIO_PIN_SET   : GPIO_PIN_RESET);
-//
-//	      snprintf(buf, sizeof(buf),
-//	               "%s t=%lu ms vdd=%lu mV raw=%u ao=%lu mV alarm=%u\r\n",
-//	               GAS_SENSOR_NAME, (unsigned long)HAL_GetTick(),
-//	               (unsigned long)vdd, raw, (unsigned long)ao_mv, alarm_on);
-//	      HAL_UART_Transmit(&huart1, (uint8_t*)buf, strlen(buf), 100);
-//
-//	      HAL_Delay(500);
-//	  }
-    ---- end of old MQ-2 loop ---- */
   }
   /* USER CODE END 3 */
 }
 
-/**
-  * @brief System Clock Configuration
-  * @retval None
-  */
 void SystemClock_Config(void)
 {
   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
   RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
 
-  /** Initializes the RCC Oscillators according to the specified parameters
-  * in the RCC_OscInitTypeDef structure.
-  */
   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
   RCC_OscInitStruct.HSEState = RCC_HSE_ON;
   RCC_OscInitStruct.HSEPredivValue = RCC_HSE_PREDIV_DIV1;
@@ -1163,8 +2279,6 @@ void SystemClock_Config(void)
     Error_Handler();
   }
 
-  /** Initializes the CPU, AHB and APB buses clocks
-  */
   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
@@ -1184,14 +2298,8 @@ void SystemClock_Config(void)
   }
 }
 
-/**
-  * @brief ADC1 Initialization Function
-  * @param None
-  * @retval None
-  */
 static void MX_ADC1_Init(void)
 {
-
   /* USER CODE BEGIN ADC1_Init 0 */
 
   /* USER CODE END ADC1_Init 0 */
@@ -1202,8 +2310,6 @@ static void MX_ADC1_Init(void)
 
   /* USER CODE END ADC1_Init 1 */
 
-  /** Common config
-  */
   hadc1.Instance = ADC1;
   hadc1.Init.ScanConvMode = ADC_SCAN_DISABLE;
   hadc1.Init.ContinuousConvMode = DISABLE;
@@ -1216,8 +2322,6 @@ static void MX_ADC1_Init(void)
     Error_Handler();
   }
 
-  /** Configure Regular Channel
-  */
   sConfig.Channel = ADC_CHANNEL_0;
   sConfig.Rank = ADC_REGULAR_RANK_1;
   sConfig.SamplingTime = ADC_SAMPLETIME_71CYCLES_5;
@@ -1228,17 +2332,10 @@ static void MX_ADC1_Init(void)
   /* USER CODE BEGIN ADC1_Init 2 */
 
   /* USER CODE END ADC1_Init 2 */
-
 }
 
-/**
-  * @brief I2C1 Initialization Function
-  * @param None
-  * @retval None
-  */
 static void MX_I2C1_Init(void)
 {
-
   /* USER CODE BEGIN I2C1_Init 0 */
 
   /* USER CODE END I2C1_Init 0 */
@@ -1262,17 +2359,10 @@ static void MX_I2C1_Init(void)
   /* USER CODE BEGIN I2C1_Init 2 */
 
   /* USER CODE END I2C1_Init 2 */
-
 }
 
-/**
-  * @brief TIM2 Initialization Function
-  * @param None
-  * @retval None
-  */
 static void MX_TIM2_Init(void)
 {
-
   /* USER CODE BEGIN TIM2_Init 0 */
 
   /* USER CODE END TIM2_Init 0 */
@@ -1307,17 +2397,10 @@ static void MX_TIM2_Init(void)
   /* USER CODE BEGIN TIM2_Init 2 */
 
   /* USER CODE END TIM2_Init 2 */
-
 }
 
-/**
-  * @brief USART1 Initialization Function
-  * @param None
-  * @retval None
-  */
 static void MX_USART1_UART_Init(void)
 {
-
   /* USER CODE BEGIN USART1_Init 0 */
 
   /* USER CODE END USART1_Init 0 */
@@ -1340,14 +2423,8 @@ static void MX_USART1_UART_Init(void)
   /* USER CODE BEGIN USART1_Init 2 */
 
   /* USER CODE END USART1_Init 2 */
-
 }
 
-/**
-  * @brief GPIO Initialization Function
-  * @param None
-  * @retval None
-  */
 static void MX_GPIO_Init(void)
 {
   GPIO_InitTypeDef GPIO_InitStruct = {0};
@@ -1355,28 +2432,20 @@ static void MX_GPIO_Init(void)
 
   /* USER CODE END MX_GPIO_Init_1 */
 
-  /* GPIO Ports Clock Enable */
   __HAL_RCC_GPIOD_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
-  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(Buzzer_GPIO_Port, Buzzer_Pin, GPIO_PIN_SET);
-
-  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(Alarm_GPIO_Port, Alarm_Pin, GPIO_PIN_RESET);
-
-  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : Buzzer_Pin Alarm_Pin */
   GPIO_InitStruct.Pin = Buzzer_Pin|Alarm_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : PA8 */
   GPIO_InitStruct.Pin = GPIO_PIN_8;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
@@ -1384,7 +2453,6 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
-  /* PC13 on-board LED (active-low), set up here so the .ioc needs no change */
   __HAL_RCC_GPIOC_CLK_ENABLE();
   HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
   GPIO_InitStruct.Pin = GPIO_PIN_13;
@@ -1399,27 +2467,18 @@ static void MX_GPIO_Init(void)
 
 /* USER CODE END 4 */
 
-/**
-  * @brief  This function is executed in case of error occurrence.
-  * @retval None
-  */
 void Error_Handler(void)
 {
   /* USER CODE BEGIN Error_Handler_Debug */
-  __disable_irq();
-  while (1)
-  {
-  }
+  __HAL_RCC_GPIOC_CLK_ENABLE();
+  GPIOC->CRH = (GPIOC->CRH & ~(0xFUL << 20)) | (0x2UL << 20);
+  GPIOC->BSRR = (1UL << (13 + 16));
+  for (volatile uint32_t i = 0; i < 1000000UL; i++) { __NOP(); }
+  NVIC_SystemReset();
   /* USER CODE END Error_Handler_Debug */
 }
+
 #ifdef USE_FULL_ASSERT
-/**
-  * @brief  Reports the name of the source file and the source line number
-  *         where the assert_param error has occurred.
-  * @param  file: pointer to the source file name
-  * @param  line: assert_param error line source number
-  * @retval None
-  */
 void assert_failed(uint8_t *file, uint32_t line)
 {
   /* USER CODE BEGIN 6 */
