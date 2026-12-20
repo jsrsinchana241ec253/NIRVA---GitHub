@@ -2,13 +2,13 @@
 /**
   ******************************************************************************
   * @file           : main.c
-  * @brief          : NIRVA main v2.2+: MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2
+  * @brief          : NIRVA firmware freeze 1b: MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2
   *                     + N-of-M gas levels + HR/Skin/Wet-Bulb alarms + latching
   *                     alarm with ACK, fault outputs, watchdog, latency stamps,
   *                     OLED (I2C2, 5s NIRVA splash, 3 pages) & 4 buttons
   *
   * PIN MAP
-  *   MQ-4 PA0 (IN0)   MQ-7 PA1 (IN1)   MQ-2 PA3 (IN3)   PA2 kept for MQ-135
+  *   MQ-4 PA0 (IN0)   MQ-7 PA1 (IN1)   MQ-2 PA3 (IN3)   PA2 kept for MQ-135 (future)
   *   Buzzer PB0 (active-LOW)   Alarm LED PB1   PA8 output (as in CubeMX)
   *   I2C1 PB6/PB7: MAX30102 0x57 + TMP117 0x49     DHT11 PB5 (TIM2 = 1 us)
   *   I2C2 PB10/PB11: OLED 0x3C                      UART1 PA9/PA10   SWD PA13/PA14
@@ -68,24 +68,24 @@ typedef struct {
 
 /* ==========================================================================
  *  GAS SENSORS + BODY/AMBIENT ALARMS + HARDWARE CHOICES  START
- *  Restore the 4 "TEMP" constants before tomorrow's 30-min soak & gas runs.
+ *  Freezev: normal 15-min warm-up + 1-min auto-baseline capture.
  * ======================================================================== */
 
 #define MQ_N_CH             3
 #define MQ_N_AVG            16U
 #define MQ_VREFINT_NOM_MV   1200UL
-#define MQ_VDD_MIN_MV       2000UL    /* TEMP for 2.54 V board -> restore to 3000UL tomorrow */
+#define MQ_VDD_MIN_MV       3000UL    /* below this the gas readings are not trusted (SUPPLY LOW) */
 #define MQ_CSV_EVERY_S      5U
 #define MQ_SUM_EVERY_S      60U
 #define MQ_FAULT_CONFIRM    3U
 #define MQ_RAW_FAULT_LOW    3U
 
-/* [EDIT 1] BASELINE MODE (0 off / 1 fixed / 2 auto). */
+/*BASELINE MODE (0 off / 1 fixed / 2 auto). */
 #define MQ_BASELINE_MODE    2U
-#define MQ_BASE_CAPTURE_S   10U       /* TEMP for bench test -> restore to 60U tomorrow */
+#define MQ_BASE_CAPTURE_S   60U       /* 1-minute auto-baseline capture length, seconds */
 #define MQ_BASE_DRIFT_MV    10U
 
-/* [EDIT 2] DIVIDER RATIO of each channel = num / den. */
+/*DIVIDER RATIO of each channel = num / den. */
 #define MQ4_DIV_NUM         6U
 #define MQ4_DIV_DEN         10U
 #define MQ7_DIV_NUM         6U
@@ -93,12 +93,12 @@ typedef struct {
 #define MQ2_DIV_NUM         6U
 #define MQ2_DIV_DEN         10U
 
-/* [EDIT 3] FIXED BASELINE (used ONLY when MQ_BASELINE_MODE is 1). */
+/* FIXED BASELINE (used ONLY when MQ_BASELINE_MODE is 1). */
 #define MQ4_BASE_MV         175U
 #define MQ7_BASE_MV         1350U
 #define MQ2_BASE_MV         190U
 
-/* [EDIT 4] GAS THRESHOLDS: mV ABOVE session baseline (provisional). */
+/* GAS THRESHOLDS: mV ABOVE session baseline (provisional). */
 #define MQ4_WARN_MV         90U
 #define MQ4_ALARM_MV        200U
 #define MQ7_WARN_MV         450U
@@ -106,13 +106,13 @@ typedef struct {
 #define MQ2_WARN_MV         100U
 #define MQ2_ALARM_MV        220U
 
-/* [EDIT 5] GAS FILTERING & WARM-UP. */
+/* GAS FILTERING & WARM-UP. */
 #define MQ_N_ON             3U
 #define MQ_M_WIN            5U
 #define MQ_HYST_MV          30U
-#define MQ_WARMUP_S         5UL       /* TEMP for bench test -> restore to 900UL tomorrow */
+#define MQ_WARMUP_S         900UL     /* 15-minute gas warm-up lockout, seconds */
 
-/* [EDIT 6] OUTPUTS (PB0 buzzer active-LOW, PB1 LED active-HIGH). */
+/*OUTPUTS (PB0 buzzer active-LOW, PB1 LED active-HIGH). */
 #define MQ_DRIVE_OUTPUTS    1U
 #define ALARM_BEEP_ON_MS    600UL
 #define ALARM_BEEP_OFF_MS   300UL
@@ -121,16 +121,23 @@ typedef struct {
 #define FAULT_CHIRP_EVERY_S 10U
 #define SELFTEST_MS         1500UL
 
-/* [EDIT 7] LOGGING AND TEST COMMANDS. */
-#define MQ_LOG_CSV          1U
-#define MQ_IN_LINE          1U
-#define MQ_TEST_COMMANDS    1U        /* TEMP for bench test -> set 0U for real gas runs */
 
-/* [EDIT 8] WATCHDOG (independent hardware watchdog). */
+#define NIRVA_WRIST_ENABLE  1U
+#define NIRVA_GAS_ENABLE    1U
+#define FW_NAME             "firmware freeze 1b"
+#define BOOT_TRACE          1U      /* 1 = print BOOT: lines so a hang shows where it stopped */
+#define BOOT_STEP(x)        do { if (BOOT_TRACE) log_str("BOOT: " x "\r\n"); } while (0)
+
+/*LOGGING AND TEST COMMANDS. */
+#define MQ_LOG_CSV          1U
+#define MQ_IN_LINE          NIRVA_GAS_ENABLE
+#define MQ_TEST_COMMANDS    1U        /* 1U enables keys 0-9, a, s, x -> */
+
+/* WATCHDOG (independent hardware watchdog). */
 #define WDG_ENABLE          1U
 #define WDG_TIMEOUT_MS      4000UL
 
-/* [EDIT 9] HARDWARE CHOICES: buttons, OLED on I2C2. */
+/*HARDWARE CHOICES: buttons, OLED on I2C2. */
 #define BTN_ACK_PORT        GPIOB
 #define BTN_ACK_PIN         GPIO_PIN_8
 #define BTN_PAGE_PORT       GPIOB
@@ -161,6 +168,22 @@ typedef struct {
 #define WB_WARN_X10         305       /* 30.5 C wet-bulb (CMR 2017 Reg 153(2)(d)) */
 #define WB_ALARM_X10        335       /* 33.5 C wet-bulb (CMR 2017 Reg 153(2)(d)) */
 #define BIO_CONFIRM_S       3U        /* consecutive seconds required before triggering */
+
+/* ---- v3 additions ---- */
+#define HR_HYST_BPM         2         /* release margins, so alarms do not chatter at a threshold */
+#define SKIN_HYST_MC        200L
+#define WB_HYST_X10         3
+#define SKIN_CONTACT_ON_MC  30500L    /* TMP117 reads ITS OWN temperature: "contact" = it has warmed to skin */
+#define SKIN_CONTACT_OFF_MC 29500L
+#define SKIN_DROP_MC         200L     /* contact is lost when the reading falls 0.20 C ...                       */
+#define SKIN_DROP_WIN        8U       /* ... below the highest of the last 8 readings (about 8 s)                */
+#define SKIN_RISE_MC         300L     /* after a release, contact returns when the reading rises 0.30 C from its lowest */
+#define SKIN_LINK_FINGER     1U       /* 1 = if MAX30102 and TMP117 are under the same finger, losing the finger ends contact */
+#define SKIN_FINGER_LOST_MS  800UL    /* the finger must stay missing this long (the MAX30102 already needs 0.2 s) */
+#define SKIN_REQUIRE_FINGER 0U        /* 1 on the real wrist module: skin alarm also needs MAX30102 finger_on */
+#define TMP117_RETRY_MS     500UL     /* retry a missing TMP117 every 0.5 s (was 2 s) */
+#define TMP117_GRACE_MS     10000UL   /* show STARTING, not FAULT, for this long after boot */
+#define PWR_OFF_HOLD_MS     2000UL    /* unused in single-press mode */
 
 #if (MQ_N_ON > MQ_M_WIN) || (MQ_M_WIN > 16)
   #error "MQ_N_ON must be <= MQ_M_WIN and MQ_M_WIN must be <= 16"
@@ -269,6 +292,16 @@ static uint8_t  hist_count = 0;
 static uint32_t tmp_last_poll_ms = 0;
 static uint32_t tmp_last_good_ms = 0;
 static uint32_t tmp_last_retry_ms = 0;
+
+/* v3 additions */
+static uint8_t  skin_contact = 0;       /* 1 = TMP117 is warm enough to be on skin */
+static uint8_t  skin_rel = 0;            /* 1 = contact was just released; wait for a real warm-up before contact again */
+static uint8_t  skin_finger_seen = 0;    /* 1 = the MAX30102 saw a finger while the TMP117 was in contact */
+static int32_t  skin_rel_min = 0;        /* lowest reading since the release */
+static uint32_t skin_finger_gone_ms = 0; /* when the finger signal went missing */
+static uint32_t tmp_fail_streak = 0;    /* consecutive failed TMP117 starts */
+static uint32_t board_vdd = 0;          /* supply in mV, measured here when the gas code is off */
+static uint8_t  bio_inj_hr = 0, bio_inj_skin = 0, bio_inj_wb = 0;   /* FAKE body/ambient values (test keys 7,8,9) */
 
 static uint32_t display_next_ms = 0;
 
@@ -402,22 +435,45 @@ static void i2c_scan(void)
     if (!found) log_str("  nothing found\r\n");
 }
 
-/* Reset I2C1 only if the bus stays genuinely stuck "busy" for > 5 ms. */
+static void i2c_pause(void) { for (volatile uint32_t k = 0; k < 60U; k++) { __NOP(); } }
+
+/* Full I2C1 bus clear (PB6 = SCL, PB7 = SDA): a sensor interrupted mid-byte (reset, USB unplug)
+ * can hold SDA low for ever. Clock SCL up to 9 times, send STOP, reset the peripheral, restart it. */
+static void i2c1_bus_clear(void)
+{
+    GPIO_InitTypeDef g = {0};
+    HAL_I2C_DeInit(&hi2c1);
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    g.Pin   = GPIO_PIN_6 | GPIO_PIN_7;
+    g.Mode  = GPIO_MODE_OUTPUT_OD;
+    g.Pull  = GPIO_NOPULL;
+    g.Speed = GPIO_SPEED_FREQ_HIGH;
+    HAL_GPIO_Init(GPIOB, &g);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6 | GPIO_PIN_7, GPIO_PIN_SET);
+    i2c_pause();
+    for (int i = 0; i < 9 && HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_7) == GPIO_PIN_RESET; i++) {
+        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, GPIO_PIN_RESET); i2c_pause();
+        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, GPIO_PIN_SET);   i2c_pause();
+    }
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_7, GPIO_PIN_RESET); i2c_pause();   /* STOP: SDA low ... */
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, GPIO_PIN_SET);   i2c_pause();   /* ... SCL high ...  */
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_7, GPIO_PIN_SET);   i2c_pause();   /* ... SDA high      */
+    __HAL_RCC_I2C1_FORCE_RESET();
+    HAL_Delay(2);
+    __HAL_RCC_I2C1_RELEASE_RESET();
+    MX_I2C1_Init();                                                      /* pins back to I2C  */
+}
+
+/* Clear the bus if it stays "busy" for more than 5 ms, or a device holds SDA low. */
 static void i2c_recover_if_stuck(void)
 {
     uint32_t t0 = HAL_GetTick();
-    while (__HAL_I2C_GET_FLAG(&hi2c1, I2C_FLAG_BUSY) != RESET) {
-        if ((HAL_GetTick() - t0) >= 5U) {
-            log_str("I2C bus busy, resetting I2C1\r\n");
-            HAL_I2C_DeInit(&hi2c1);
-            __HAL_RCC_I2C1_FORCE_RESET();
-            HAL_Delay(2);
-            __HAL_RCC_I2C1_RELEASE_RESET();
-            MX_I2C1_Init();
-            HAL_Delay(5);
-            return;
-        }
-    }
+    while (__HAL_I2C_GET_FLAG(&hi2c1, I2C_FLAG_BUSY) != RESET && (HAL_GetTick() - t0) < 5U) { }
+    if (__HAL_I2C_GET_FLAG(&hi2c1, I2C_FLAG_BUSY) == RESET &&
+        HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_7) != GPIO_PIN_RESET) return;
+    log_str("I2C bus busy, clearing it\r\n");
+    i2c1_bus_clear();
+    HAL_Delay(5);
 }
 
 /* ===================== MAX30102 driver ===================================== */
@@ -519,8 +575,8 @@ static int max30102_read_burst(uint32_t *red, uint32_t *ir, int maxn)
 #define PPG_WIN        261
 #define PPG_MA         13
 #define PPG_WARM       78
-#define PPG_NBINS      106
-#define PPG_BPM_MIN    45
+#define PPG_BPM_MIN    40
+#define PPG_NBINS      141
 #define PPG_DC_MIN     30000.0f
 #define PPG_OK         1
 #define PPG_WARMUP     0
@@ -792,8 +848,10 @@ static HAL_StatusTypeDef tmp117_write16(uint8_t reg, uint16_t value)
 
 static void tmp117_fault(const char *why)
 {
-    log_printf("FAULT TMP117: %s (i2c error=0x%02lX)\r\n",
-               why, (unsigned long)HAL_I2C_GetError(&hi2c1));
+    tmp_fail_streak++;
+    if (tmp_fail_streak == 1UL || (tmp_fail_streak % 10UL) == 0UL)      /* do not flood the log */
+        log_printf("FAULT TMP117: %s (try %lu, i2c error=0x%02lX)\r\n",
+                   why, (unsigned long)tmp_fail_streak, (unsigned long)HAL_I2C_GetError(&hi2c1));
     tmp117_addr = 0;
     tmp_have = 0;
     tmp_last_retry_ms = HAL_GetTick();
@@ -830,6 +888,9 @@ static void tmp117_start(void)
         tmp_have = 0;
         hist_index = 0;
         hist_count = 0;
+        tmp_fail_streak = 0;
+        skin_contact = 0;
+        skin_rel = 0; skin_finger_seen = 0;
         tmp_last_good_ms = HAL_GetTick();
         return;
     }
@@ -860,7 +921,7 @@ static void tmp117_task(void)
     tmp_last_poll_ms = now;
 
     if (tmp117_addr == 0) {
-        if (now - tmp_last_retry_ms >= RETRY_PERIOD_MS) {
+        if (now - tmp_last_retry_ms >= TMP117_RETRY_MS) {
             i2c_recover_if_stuck();
             tmp117_start();
         }
@@ -880,6 +941,61 @@ static void tmp117_task(void)
     } else if (now - tmp_last_good_ms > STALE_LIMIT_MS) {
         tmp117_fault("no new data for 3 s");
     }
+}
+
+/* ---- skin contact: when does the TMP117 count as "on skin"?  Called on every main-loop pass. ----
+ * ON  : the sensor has warmed to SKIN_CONTACT_ON_MC and is not in the "released" state.
+ * OFF : any ONE of three cues, whichever comes first
+ *       1. quick   : the reading has fallen SKIN_DROP_MC below the highest of the last SKIN_DROP_WIN readings
+ *       2. finger  : the MAX30102 has lost its finger for SKIN_FINGER_LOST_MS (only if both sensors share a finger)
+ *       3. slow    : the reading is at or below SKIN_CONTACT_OFF_MC (the old rule, kept as a safety net)
+ * After a release the sensor is still warm, so contact only returns when the reading rises again. */
+static void skin_contact_task(uint32_t now)
+{
+    if (!tmp_have || hist_count == 0U) { skin_contact = 0; return; }
+
+    int32_t newest = hist_mc[(uint8_t)((hist_index + HIST_LEN - 1U) % HIST_LEN)];
+    int32_t recent_max = newest;
+    uint8_t n = (hist_count < SKIN_DROP_WIN) ? hist_count : (uint8_t)SKIN_DROP_WIN;
+    for (uint8_t i = 1U; i <= n; i++) {
+        int32_t v = hist_mc[(uint8_t)((hist_index + HIST_LEN - i) % HIST_LEN)];
+        if (v > recent_max) recent_max = v;
+    }
+
+    if (skin_contact) {
+        const char *why = 0;
+        uint8_t finger_lost = (SKIN_LINK_FINGER && skin_finger_seen && max_ok && !finger_on) ? 1U : 0U;
+
+        if (!finger_lost) skin_finger_gone_ms = 0U;
+        if (newest <= SKIN_CONTACT_OFF_MC)                  why = "cooled";
+        else if ((recent_max - newest) >= SKIN_DROP_MC)     why = "fast fall";
+        else if (finger_lost) {
+            if (skin_finger_gone_ms == 0U) skin_finger_gone_ms = (now != 0U) ? now : 1U;
+            if ((now - skin_finger_gone_ms) >= SKIN_FINGER_LOST_MS) why = "finger lost";
+        }
+        if (why) {
+            skin_contact = 0;
+            skin_rel = 1U;
+            skin_rel_min = newest;
+            skin_finger_seen = 0U;
+            skin_finger_gone_ms = 0U;
+            log_printf("SKIN: contact lost (%s), t_ms=%lu, sensor=%ld mC\r\n",
+                       why, (unsigned long)now, (long)newest);
+        }
+    } else {
+        if (skin_rel) {
+            if (newest < skin_rel_min) skin_rel_min = newest;
+            if (newest <= SKIN_CONTACT_OFF_MC)                       skin_rel = 0U;   /* fully cooled: normal rule again */
+            else if ((newest - skin_rel_min) >= SKIN_RISE_MC)        skin_rel = 0U;   /* warming again: finger is back   */
+        }
+        if (!skin_rel && newest >= SKIN_CONTACT_ON_MC) {
+            skin_contact = 1;
+            skin_finger_seen = 0U;
+            skin_finger_gone_ms = 0U;
+            log_printf("SKIN: contact, t_ms=%lu, sensor=%ld mC\r\n", (unsigned long)now, (long)newest);
+        }
+    }
+    if (skin_contact && finger_on) skin_finger_seen = 1U;   /* both sensors are under the same finger */
 }
 
 /* ===================== DHT11 ambient temperature and humidity ============== */
@@ -1166,18 +1282,24 @@ static void alarm_logic(uint32_t now)
     }
 }
 
-/* 1 Hz check for HR, Skin Temp, and Ambient Wet-Bulb alarms (3 s confirm) */
+/* 1 Hz check for HR, Skin Temp, and Ambient Wet-Bulb alarms (3 s confirm + hysteresis) */
 static void bio_update_ch(const char *tag, uint8_t cond_w, uint8_t cond_a,
+                          uint8_t hold_w, uint8_t hold_a,
                           uint8_t *cnt_w, uint8_t *cnt_a, uint8_t *lvl,
                           long val, uint32_t now)
 {
-    if (cond_a) { if (*cnt_a < BIO_CONFIRM_S) (*cnt_a)++; } else { *cnt_a = 0; }
-    if (cond_w) { if (*cnt_w < BIO_CONFIRM_S) (*cnt_w)++; } else { *cnt_w = 0; }
+    /* hysteresis: a level that is already active stays until its looser "hold" condition ends */
+    uint8_t w = (*lvl >= 1U) ? hold_w : cond_w;
+    uint8_t a = (*lvl >= 2U) ? hold_a : cond_a;
+
+    if (a) { if (*cnt_a < BIO_CONFIRM_S) (*cnt_a)++; } else { *cnt_a = 0; }
+    if (w) { if (*cnt_w < BIO_CONFIRM_S) (*cnt_w)++; } else { *cnt_w = 0; }
 
     uint8_t nl = (*cnt_a >= BIO_CONFIRM_S) ? 2U : ((*cnt_w >= BIO_CONFIRM_S) ? 1U : 0U);
     if (nl != *lvl) {
-        log_printf("EVT,t_ms=%lu,%s,%s->%s,val=%ld\r\n",
-                   (unsigned long)now, tag, mq_level_text(*lvl), mq_level_text(nl), val);
+        log_printf("EVT,t_ms=%lu,%s,%s->%s,val=%ld%s\r\n",
+                   (unsigned long)now, tag, mq_level_text(*lvl), mq_level_text(nl), val,
+                   (bio_inj_hr || bio_inj_skin || bio_inj_wb) ? ",FAKE" : "");
         *lvl = nl;
     }
 }
@@ -1187,26 +1309,45 @@ static void bio_alarm_task(uint32_t now)
     if ((int32_t)(now - bio_next_ms) < 0) return;
     bio_next_ms = now + 1000U;
 
-    uint8_t hr_w = 0, hr_a = 0;
-    if (max_ok && finger_on && last_bpm > 0) {
-        if (last_bpm < HR_ALARM_LOW_BPM || last_bpm > HR_ALARM_HIGH_BPM) hr_a = 1;
-        if (last_bpm < HR_WARN_LOW_BPM  || last_bpm > HR_WARN_HIGH_BPM)  hr_w = 1;
+    /* ---- heart rate ---- */
+    int     bpm = last_bpm;
+    uint8_t hr_valid = (max_ok && finger_on && last_bpm > 0) ? 1U : 0U;
+    if (bio_inj_hr) { bpm = 155; hr_valid = 1U; }
+    uint8_t hr_w = 0, hr_a = 0, hr_hw = 0, hr_ha = 0;
+    if (hr_valid) {
+        hr_a  = (bpm < HR_ALARM_LOW_BPM || bpm > HR_ALARM_HIGH_BPM) ? 1U : 0U;
+        hr_w  = (bpm < HR_WARN_LOW_BPM  || bpm > HR_WARN_HIGH_BPM)  ? 1U : 0U;
+        hr_ha = (bpm < HR_ALARM_LOW_BPM + HR_HYST_BPM || bpm > HR_ALARM_HIGH_BPM - HR_HYST_BPM) ? 1U : 0U;
+        hr_hw = (bpm < HR_WARN_LOW_BPM  + HR_HYST_BPM || bpm > HR_WARN_HIGH_BPM  - HR_HYST_BPM) ? 1U : 0U;
     }
-    bio_update_ch("HR", hr_w, hr_a, &hr_cnt_w, &hr_cnt_a, &hr_lvl, (long)last_bpm, now);
+    bio_update_ch("HR", hr_w, hr_a, hr_hw, hr_ha, &hr_cnt_w, &hr_cnt_a, &hr_lvl, (long)bpm, now);
 
-    uint8_t sk_w = 0, sk_a = 0;
-    if (tmp117_addr != 0 && tmp_have) {
-        if (tmp_mc >= SKIN_ALARM_MC) sk_a = 1;
-        if (tmp_mc >= SKIN_WARN_MC)  sk_w = 1;
+    /* ---- skin temperature: only when the sensor is really on skin ---- */
+    long    sk = tmp_mc;
+    uint8_t sk_valid = (tmp117_addr != 0 && tmp_have && skin_contact &&
+                        (!SKIN_REQUIRE_FINGER || finger_on)) ? 1U : 0U;
+    if (bio_inj_skin) { sk = 37800L; sk_valid = 1U; }
+    uint8_t sk_w = 0, sk_a = 0, sk_hw = 0, sk_ha = 0;
+    if (sk_valid) {
+        sk_a  = (sk >= SKIN_ALARM_MC) ? 1U : 0U;
+        sk_w  = (sk >= SKIN_WARN_MC)  ? 1U : 0U;
+        sk_ha = (sk >= SKIN_ALARM_MC - SKIN_HYST_MC) ? 1U : 0U;
+        sk_hw = (sk >= SKIN_WARN_MC  - SKIN_HYST_MC) ? 1U : 0U;
     }
-    bio_update_ch("SKIN", sk_w, sk_a, &skin_cnt_w, &skin_cnt_a, &skin_lvl, (long)tmp_mc, now);
+    bio_update_ch("SKIN", sk_w, sk_a, sk_hw, sk_ha, &skin_cnt_w, &skin_cnt_a, &skin_lvl, sk, now);
 
-    uint8_t wb_w = 0, wb_a = 0;
-    if (dht_have_good && !dht_fault) {
-        if (amb_wb_x10 >= WB_ALARM_X10) wb_a = 1;
-        if (amb_wb_x10 >= WB_WARN_X10)  wb_w = 1;
+    /* ---- ambient wet-bulb ---- */
+    int     wb = amb_wb_x10;
+    uint8_t wb_valid = (dht_have_good && !dht_fault) ? 1U : 0U;
+    if (bio_inj_wb) { wb = 340; wb_valid = 1U; }
+    uint8_t wb_w = 0, wb_a = 0, wb_hw = 0, wb_ha = 0;
+    if (wb_valid) {
+        wb_a  = (wb >= WB_ALARM_X10) ? 1U : 0U;
+        wb_w  = (wb >= WB_WARN_X10)  ? 1U : 0U;
+        wb_ha = (wb >= WB_ALARM_X10 - WB_HYST_X10) ? 1U : 0U;
+        wb_hw = (wb >= WB_WARN_X10  - WB_HYST_X10) ? 1U : 0U;
     }
-    bio_update_ch("WETBULB", wb_w, wb_a, &amb_cnt_w, &amb_cnt_a, &amb_lvl, (long)amb_wb_x10, now);
+    bio_update_ch("WETBULB", wb_w, wb_a, wb_hw, wb_ha, &amb_cnt_w, &amb_cnt_a, &amb_lvl, (long)wb, now);
 
     alarm_logic(now);
 }
@@ -1248,19 +1389,70 @@ static void test_inject_key(char c, uint32_t now)
 {
     if (c == '0') {
         memset(mq_inj, 0, sizeof mq_inj);
+        memset(mq_hr, 0, sizeof mq_hr);
+        memset(mq_hh, 0, sizeof mq_hh);
+        bio_inj_hr = bio_inj_skin = bio_inj_wb = 0U;
+        mq_next_ms   = now;
+        bio_next_ms  = now;
+        oled_next_ms = now + 20U;
         log_printf("INJECT,t_ms=%lu,all FAKE rises removed\r\n", (unsigned long)now);
         return;
     }
+    if (c >= '7' && c <= '9') {                       /* FAKE body / ambient alarm-sized values */
+        uint8_t *f = (c == '7') ? &bio_inj_hr : (c == '8') ? &bio_inj_skin : &bio_inj_wb;
+        *f = (uint8_t)((*f) ? 0U : 1U);
+        if (*f == 0U) {
+            bio_next_ms  = now;
+            oled_next_ms = now + 20U;
+        }
+        log_printf("INJECT,t_ms=%lu,%s %s (FAKE, not real)\r\n", (unsigned long)now,
+                   (c == '7') ? "HR 155 bpm" : (c == '8') ? "SKIN 37.8 C" : "WETBULB 34.0 C",
+                   (*f) ? "ON" : "OFF");
+        return;
+    }
+#if !NIRVA_GAS_ENABLE
+    log_str("INJECT_REFUSED,no gas sensors on this board\r\n");
+    return;
+#else
     if (mq_cap_active) {
         log_str("INJECT_REFUSED,a baseline capture is running\r\n");
         return;
     }
     int ch = (c - '1') % MQ_N_CH;
-    int32_t val = (c <= '3') ? (int32_t)(mq_cfg[ch].alarm_mv + 50U)
-                             : (int32_t)(mq_cfg[ch].warn_mv + 20U);
-    mq_inj[ch] = (mq_inj[ch] == val) ? 0 : val;
+    int32_t val = (c <= '3')
+        ? (int32_t)(mq_cfg[ch].alarm_mv + ((mq_cfg[ch].alarm_mv >= 500U) ? 450U : 200U))
+        : (int32_t)((mq_cfg[ch].warn_mv + mq_cfg[ch].alarm_mv) / 2U);
+    int32_t prev = mq_inj[ch];
+    mq_inj[ch] = (prev == val) ? 0 : val;
+
+    /* Instant < 1 s clear when toggling a fake gas key OFF or stepping ALARM down to WARN */
+    if (mq_inj[ch] == 0) {
+        mq_hr[ch][0] = 0U; mq_hr[ch][1] = 0U;
+        mq_hh[ch][0] = 0U; mq_hh[ch][1] = 0U;
+        mq_next_ms   = now;
+        oled_next_ms = now + 20U;
+    } else if (mq_inj[ch] < prev) {
+        mq_hr[ch][1] = 0U;
+        mq_hh[ch][1] = 0U;
+        mq_next_ms   = now;
+        oled_next_ms = now + 20U;
+    }
+
     log_printf("INJECT,t_ms=%lu,%s,%+ld mV (FAKE, not gas)\r\n",
                (unsigned long)now, mq_cfg[ch].name, (long)mq_inj[ch]);
+    if (mq_inj[ch] != 0) {
+        if (mq_warmup_left_s() > 0UL)
+            log_printf("INJECT_NOTE,warmup active (%lu s left) - gas alarm waits until BASELINE_SET\r\n",
+                       (unsigned long)mq_warmup_left_s());
+        else if (!mq_base_ok)
+            log_str("INJECT_NOTE,no baseline yet - wait for BASELINE_SET or press b\r\n");
+        if (mq_vdd < MQ_VDD_MIN_MV)
+            log_printf("INJECT_NOTE,Vdd=%lu mV below MQ_VDD_MIN_MV (%lu mV) - gas alarm paused\r\n",
+                       (unsigned long)mq_vdd, (unsigned long)MQ_VDD_MIN_MV);
+        if (gas_chain_fault)
+            log_printf("INJECT_NOTE,gas fault 0x%02X active - check MQ wiring/ADC\r\n", (unsigned)mq_fault);
+    }
+#endif
 }
 #endif
 
@@ -1397,6 +1589,10 @@ static void mq_update_levels(uint32_t now)
 static void outputs_task(uint32_t now)
 {
     uint8_t buz = 0, led = 0;
+    uint8_t sys_fault = gas_chain_fault;
+#if NIRVA_WRIST_ENABLE
+    if (now > (TMP117_GRACE_MS + 5000UL) && (!max_ok || tmp117_addr == 0 || dht_fault)) sys_fault = 1U;
+#endif
 
     if ((int32_t)(selftest_until_ms - now) > 0) {
         led = 1;
@@ -1412,7 +1608,7 @@ static void outputs_task(uint32_t now)
             log_printf("BUZZER_ON,t_ms=%lu,after_level_ms=%lu\r\n",
                        (unsigned long)now, (unsigned long)(now - alarm_raised_ms));
         }
-    } else if (gas_chain_fault) {
+    } else if (sys_fault) {
         led = ((now % FAULT_LED_PERIOD_MS) < (FAULT_LED_PERIOD_MS / 2UL)) ? 1U : 0U;
         if (FAULT_CHIRP_EVERY_S > 0U)
             buz = (((now / 1000UL) % FAULT_CHIRP_EVERY_S) == 0UL && (now % 1000UL) < 100UL) ? 1U : 0U;
@@ -1621,12 +1817,16 @@ static void cmd_task(uint32_t now)
         log_printf("MARK,t_ms=%lu\r\n", (unsigned long)now);
     }
     else if (c == 'b' || c == 'B') {
+#if NIRVA_GAS_ENABLE
         mq_base_request = 1U;
+#else
+        log_str("BASELINE_REFUSED,no gas sensors on this board\r\n");
+#endif
     }
 #if MQ_TEST_COMMANDS
     else if (c == 'a' || c == 'A') ack_press(now, "uart");
     else if (c == 's' || c == 'S') selftest_start(now, "uart");
-    else if (c >= '0' && c <= '6') test_inject_key((char)c, now);
+    else if (c >= '0' && c <= '9') test_inject_key((char)c, now);
     else if (c == 'x' || c == 'X') {
         log_str("HANG TEST: loop stops now, the watchdog should reset the chip\r\n");
         for (;;) { }
@@ -1635,6 +1835,22 @@ static void cmd_task(uint32_t now)
 }
 
 /* ===================== independent watchdog (IWDG) ========================= */
+/* Start the watchdog at the very first line of main() with a LONG timeout (about 8 s), so a hang
+ * anywhere in start-up also ends in a reset. wdg_start() later shortens it to WDG_TIMEOUT_MS. */
+static void wdg_early_start(void)
+{
+#if WDG_ENABLE
+    DBGMCU->CR |= DBGMCU_CR_DBG_IWDG_STOP;
+    IWDG->KR  = 0xCCCCU;
+    IWDG->KR  = 0x5555U;
+    IWDG->PR  = 5U;                            /* divide by 128: about 312 Hz */
+    IWDG->RLR = 2500U;                         /* about 8 s */
+    uint32_t guard = 200000UL;
+    while ((IWDG->SR & (IWDG_SR_PVU | IWDG_SR_RVU)) != 0U && guard-- > 0U) { }
+    IWDG->KR  = 0xAAAAU;
+#endif
+}
+
 static void wdg_start(void)
 {
 #if WDG_ENABLE
@@ -1841,12 +2057,22 @@ static uint8_t oled_start(void)
 
 #define OL(n, ...) snprintf(oled_line[n], sizeof oled_line[n], __VA_ARGS__)
 
+static void oled_mark_dirty(void)
+{
+    for (uint8_t p = 0; p < 8U; p++) {
+        oled_shown[p][0] = '\x01';
+        oled_shown[p][1] = '\0';
+    }
+}
+
 static void oled_build(void)
 {
     uint32_t now = HAL_GetTick();
     memset(oled_line, 0, sizeof oled_line);
 
     if (oled_page == 0U) {
+        /* ---- Page 1 [1/3]: Pod Unit (Gas & Air) ---- */
+#if NIRVA_GAS_ENABLE
         const char *st;
         if (alarm_latched)                 st = alarm_silenced ? "ALARM-ACK" : "ALARM!";
         else if (gas_chain_fault)          st = "FAULT";
@@ -1855,60 +2081,90 @@ static void oled_build(void)
         else if (mq_cap_active)            st = "BASELINE";
         else if (!mq_base_ok)              st = "NOBASE";
         else                               st = mq_level_text(mq_overall_level());
-        OL(0, "GAS:%s%s", st, mq_inj_active() ? " *FAKE*" : "");
 
-        for (int i = 0; i < MQ_N_CH; i++) {
-            if (mq_base_ok && mq_warmup_left_s() == 0UL)
-                OL(1 + i, "%s %4lu mV %+ld", mq_cfg[i].name, (unsigned long)mq_ao[i],
-                   (long)((int32_t)mq_ao[i] - (int32_t)mq_base[i]));
+        if (mq_inj_active()) OL(0, "NIRVA:*FAKE*    [1/3]");
+        else                 OL(0, "NIRVA:%-9s [1/3]", st);
+
+        if (mq_base_ok && mq_warmup_left_s() == 0UL && !mq_cap_active) {
+            OL(1, "GAS   mV    dV   %%ALM");
+            for (int i = 0; i < MQ_N_CH; i++) {
+                long d = (long)((int32_t)mq_ao[i] - (int32_t)mq_base[i]);
+                long pct = (d <= 0) ? 0L : (d * 100L) / (long)mq_cfg[i].alarm_mv;
+                if (pct > 999L) pct = 999L;
+                OL(2 + i, "%s %4lu %+5ld   %3ld%%", mq_cfg[i].name, (unsigned long)mq_ao[i], d, pct);
+            }
+        } else {
+            OL(1, "---------------------");
+            for (int i = 0; i < MQ_N_CH; i++) {
+                OL(2 + i, "%s : %4lu mV", mq_cfg[i].name, (unsigned long)mq_ao[i]);
+            }
+        }
+#else
+        OL(0, "NIRVA:NO GAS    [1/3]");
+        OL(1, "---------------------");
+        OL(2, "Gas sensors disabled");
+        OL(3, "on this build");
+#endif
+
+#if NIRVA_WRIST_ENABLE
+        if (!dht_have_good) {
+            OL(5, "Amb : %s", dht_fault ? "SENSOR FAULT" : "WAITING...");
+            OL(6, "WB  : --");
+        } else {
+            int t = dht_last_good.temp_x10;
+            int a = (t < 0) ? -t : t;
+            const char *sign = (t < 0) ? "-" : "";
+            int wb = amb_wb_x10;
+            int wba = (wb < 0) ? -wb : wb;
+            const char *wbs = (wb < 0) ? "-" : "";
+            OL(5, "Amb : %s%d.%dC RH:%u%%", sign, a / 10, a % 10,
+               (unsigned)(dht_last_good.rh_x10 / 10));
+            OL(6, "WB  : %s%d.%dC [%s]", wbs, wba / 10, wba % 10,
+               dht_fault ? "FAULT" : mq_level_text(amb_lvl));
+        }
+#else
+        OL(5, "Amb : other board");
+        OL(6, "WB  : --");
+#endif
+
+        if (alarm_latched && !alarm_silenced) {
+            if ((hr_lvl >= 2U || skin_lvl >= 2U) && mq_overall_level() < 2U && amb_lvl < 2U)
+                OL(7, "!! BIO ALARM (PB8) !!");
             else
-                OL(1 + i, "%s %4lu mV", mq_cfg[i].name, (unsigned long)mq_ao[i]);
+                OL(7, ">> PRESS ACK (PB8) <<");
+        } else if (alarm_latched) {
+            OL(7, "[ACKED: WAIT CLEAR]");
+        } else if (mq_overall_level() == 1U) {
+            OL(7, "[ GAS WARN ACTIVE ]");
+        } else if (amb_lvl >= 1U) {
+            OL(7, "[ WET-BULB %s ]", mq_level_text(amb_lvl));
+        } else if (hr_lvl >= 1U || skin_lvl >= 1U) {
+            OL(7, "[VITALS %s: P2]", mq_level_text(bio_overall_level()));
+        } else if (gas_chain_fault) {
+            OL(7, "[ GAS SENSOR FAULT ]");
+        }
+#if NIRVA_WRIST_ENABLE
+        else if (dht_fault) {
+            OL(7, "[ DHT11 FAULT ]");
+        }
+#endif
+#if NIRVA_GAS_ENABLE
+        else if (mq_warmup_left_s() > 0UL) {
+            OL(7, "WARMUP: %lu s left", (unsigned long)mq_warmup_left_s());
+        } else if (mq_cap_active) {
+            OL(7, "BASELINE: %u s left", (unsigned)(MQ_BASE_CAPTURE_S - mq_cap_n));
+        }
+#endif
+        else {
+            OL(7, "[ NO ACTIVE ALARMS ]");
         }
 
-        if (!max_ok)                       OL(4, "HR: SENSOR FAULT");
-        else if (!finger_on)               OL(4, "HR: no finger");
-        else if (last_bpm <= 0)            OL(4, "HR: measuring");
-        else if (last_spo2 > 0)            OL(4, "HR %d SpO2 %d.%d%%", last_bpm, last_spo2 / 10, last_spo2 % 10);
-        else                               OL(4, "HR %d bpm", last_bpm);
-
-        if (tmp117_addr == 0)              OL(5, "Skin: SENSOR FAULT");
-        else if (!tmp_have)                OL(5, "Skin: waiting");
-        else                               OL(5, "Skin %s%ld.%02ld C", (tmp_mc < 0) ? "-" : "",
-                                              labs(tmp_mc) / 1000, (labs(tmp_mc) % 1000) / 10);
-
-        if (!dht_have_good)                OL(6, "Amb: %s", dht_fault ? "SENSOR FAULT" : "waiting");
-        else                               OL(6, "Amb %d.%dC RH%u%% W%d.%d", dht_last_good.temp_x10 / 10,
-                                              abs(dht_last_good.temp_x10) % 10,
-                                              (unsigned)(dht_last_good.rh_x10 / 10),
-                                              amb_wb_x10 / 10, abs(amb_wb_x10) % 10);
-
-        if (alarm_latched && !alarm_silenced) OL(7, "PRESS ACK (PB8)");
-        else if (alarm_latched)               OL(7, "ACKED, waiting clear");
-        else if (bio_overall_level() >= 1U)   OL(7, "BIO %s:%s%s%s", mq_level_text(bio_overall_level()),
-                                                 hr_lvl ? "HR " : "", skin_lvl ? "SK " : "", amb_lvl ? "WB" : "");
-        else if (gas_chain_fault)             OL(7, "GAS SENSOR FAULT");
-        else if (!max_ok || tmp117_addr == 0 || dht_fault)
-                                              OL(7, "FAULT:%s%s%s", !max_ok ? "HR " : "",
-                                                 (tmp117_addr == 0) ? "SK " : "", dht_fault ? "AM" : "");
-        else                                  OL(7, "all sensors ok");
     } else if (oled_page == 1U) {
-        OL(0, "DIAG (PAGE=PB9)");
-        OL(1, "Vdd %lu mV", (unsigned long)mq_vdd);
-        OL(2, "Up %lu s", (unsigned long)(now / 1000UL));
-        OL(3, "Warmup left %lu s", (unsigned long)mq_warmup_left_s());
-        if (last_latency_ms >= 0) OL(4, "Last latency %ld ms", (long)last_latency_ms);
-        else                      OL(4, "Last latency: none");
-        OL(5, "Base %lu/%lu/%lu", (unsigned long)mq_base[0],
-           (unsigned long)mq_base[1], (unsigned long)mq_base[2]);
-        OL(6, "Baseline %s", mq_cap_active ? "capturing" :
-                             !mq_base_ok ? "NOT SET" :
-                             (MQ_BASELINE_MODE == 1U) ? "fixed" :
-                             mq_base_drift ? "auto DRIFT" : "auto SET");
-        OL(7, "Boot: %s", boot_iwdg ? "WATCHDOG" : "power/pin");
-    } else {
-        OL(0, "NIRVA Vitals   %lus", (unsigned long)(now / 1000UL));
+        /* ---- Page 2 [2/3]: Wrist Unit (Vitals) ---- */
+        OL(0, "NIRVA Vitals    [2/3]");
         OL(1, "---------------------");
 
+#if NIRVA_WRIST_ENABLE
         if (!max_ok) {
             OL(2, "HR  : SENSOR FAULT");
             OL(3, "SpO2: --");
@@ -1919,17 +2175,20 @@ static void oled_build(void)
             OL(2, "HR  : MEASURING...");
             OL(3, "SpO2: HOLD STILL");
         } else {
-            OL(2, "HR  : %d bpm %s", last_bpm, hr_lvl ? mq_level_text(hr_lvl) : "");
+            OL(2, "HR  : %3d bpm [%s]", last_bpm, mq_level_text(hr_lvl));
             if (last_spo2 > 0)
-                OL(3, "SpO2: %d.%d%% (uncal)", last_spo2 / 10, last_spo2 % 10);
+                OL(3, "SpO2: %d.%d%% (cal)", last_spo2 / 10, last_spo2 % 10);
             else
                 OL(3, "SpO2: --");
         }
 
         if (tmp117_addr == 0) {
-            OL(5, "Skin: SENSOR FAULT");
+            if (now < TMP117_GRACE_MS) OL(5, "Skin: STARTING...");
+            else                       OL(5, "Skin: SENSOR FAULT");
         } else if (!tmp_have) {
             OL(5, "Skin: WAITING...");
+        } else if (!skin_contact) {
+            OL(5, "Skin: NO CONTACT");
         } else {
             long t = labs(tmp_mc);
             const char *sign = (tmp_mc < 0) ? "-" : "";
@@ -1937,40 +2196,128 @@ static void oled_build(void)
                            : ((hist_count < HIST_LEN || tmp_range_mc > STABLE_BAND_MC) ? "SET" : "OK");
             OL(5, "Skin: %s%ld.%02ldC [%s]", sign, t / 1000, (t % 1000) / 10, st);
         }
+#else
+        OL(2, "Wrist sensors are");
+        OL(3, "on the other board");
+#endif
 
-        if (!dht_have_good) {
-            OL(6, "Amb : %s", dht_fault ? "FAULT" : "WAITING");
-            OL(7, "WB  : --");
-        } else {
-            int t = dht_last_good.temp_x10;
-            int a = (t < 0) ? -t : t;
-            const char *sign = (t < 0) ? "-" : "";
-            unsigned rh = dht_last_good.rh_x10;
-            OL(6, "Amb:%s%d.%dC RH:%u.%u%%", sign, a / 10, a % 10, rh / 10, rh % 10);
-            OL(7, "WB  : %d.%d C [%s]", amb_wb_x10 / 10, abs(amb_wb_x10) % 10,
-               mq_level_text(amb_lvl));
+        if (alarm_latched && !alarm_silenced) {
+            if ((mq_overall_level() >= 2U || amb_lvl >= 2U) && hr_lvl < 2U && skin_lvl < 2U)
+                OL(7, "!! GAS/WB ALM (PB8)!");
+            else
+                OL(7, ">> PRESS ACK (PB8) <<");
+        } else if (alarm_latched) {
+            OL(7, "[ACKED: WAIT CLEAR]");
+        } else if (hr_lvl >= 1U || skin_lvl >= 1U) {
+            OL(7, "[VITALS %s:%s%s]",
+               mq_level_text((hr_lvl > skin_lvl) ? hr_lvl : skin_lvl),
+               hr_lvl ? " HR" : "", skin_lvl ? " SK" : "");
         }
+#if NIRVA_WRIST_ENABLE
+        else if (!max_ok || (tmp117_addr == 0 && now >= TMP117_GRACE_MS)) {
+            OL(7, "[FAULT:%s%s]", !max_ok ? " HR" : "",
+               (tmp117_addr == 0 && now >= TMP117_GRACE_MS) ? " SKIN" : "");
+        }
+#endif
+        else {
+            OL(7, "[ WRIST VITALS OK ]");
+        }
+
+    } else {
+        /* ---- Page 3 [3/3]: System Diagnostics ---- */
+        uint32_t vv = NIRVA_GAS_ENABLE ? mq_vdd : board_vdd;
+#if NIRVA_GAS_ENABLE
+        const char *gst = gas_chain_fault ? "FLT"
+                        : (mq_warmup_left_s() > 0UL) ? "WUP"
+                        : (mq_cap_active ? "CAP" : "OK");
+#else
+        const char *gst = "OFF";
+#endif
+#if NIRVA_WRIST_ENABLE
+        const char *mst = max_ok ? "OK" : "FLT";
+        const char *tst = (tmp117_addr != 0) ? "OK" : ((now < TMP117_GRACE_MS) ? "STRT" : "FLT");
+        const char *dst = dht_fault ? "FLT" : (dht_have_good ? "OK" : "WAIT");
+#else
+        const char *mst = "OFF";
+        const char *tst = "OFF";
+        const char *dst = "OFF";
+#endif
+        const char *bst = mq_cap_active ? "CAP"
+                        : !mq_base_ok ? "NONE"
+                        : (MQ_BASELINE_MODE == 1U) ? "FIX"
+                        : mq_base_drift ? "DRFT" : "AUTO";
+
+        OL(0, "NIRVA System    [3/3]");
+        OL(1, "---------------------");
+        if (vv != 0U && vv < MQ_VDD_MIN_MV)
+            OL(2, "Vdd:%lu LOW Up:%lus", (unsigned long)vv, (unsigned long)(now / 1000UL));
+        else
+            OL(2, "Vdd:%lumV  Up:%lus", (unsigned long)vv, (unsigned long)(now / 1000UL));
+        OL(3, "GAS:%-4s    MAX:%-4s", gst, mst);
+        OL(4, "TMP:%-4s    DHT:%-4s", tst, dst);
+        OL(5, "Base:%-4s   W:%lus", bst, (unsigned long)mq_warmup_left_s());
+        OL(6, "B:%lu/%lu/%lu mV", (unsigned long)mq_base[0],
+           (unsigned long)mq_base[1], (unsigned long)mq_base[2]);
+
+        if (alarm_latched && !alarm_silenced)
+            OL(7, ">> PRESS ACK (PB8) <<");
+        else if (last_latency_ms >= 0)
+            OL(7, "Lat:%ldms Boot:%s", (long)last_latency_ms, boot_iwdg ? "WDG!" : "OK");
+        else
+            OL(7, "Lat:--     Boot:%s", boot_iwdg ? "WDG!" : "OK");
     }
 }
 
 static void oled_task(uint32_t now)
 {
+    static uint8_t oled_last_page = 0xFFU;
+    static uint8_t alarm_jumped = 0U;
+
     if (!oled_ok) {
         if (now - oled_retry_ms >= OLED_RETRY_MS) {
             oled_retry_ms = now;
-            if (oled_start()) { oled_ok = 1; log_str("OLED OK again\r\n"); }
-            else              oled_i2c_recover();
+            if (oled_start()) {
+                oled_ok = 1;
+                oled_last_page = 0xFFU;
+                oled_mark_dirty();
+                log_str("OLED OK again\r\n");
+            } else {
+                oled_i2c_recover();
+            }
         }
         return;
+    }
+
+    /* Emergency auto-jump once per new unacknowledged alarm */
+    if (alarm_latched && !alarm_silenced) {
+        if (!alarm_jumped) {
+            alarm_jumped = 1U;
+            oled_splash_active = 0U;
+            if (mq_overall_level() >= 2U || amb_lvl >= 2U) oled_page = 0U;
+            else if (hr_lvl >= 2U || skin_lvl >= 2U)       oled_page = 1U;
+            oled_mark_dirty();
+            oled_next_ms = now;
+        }
+    } else {
+        alarm_jumped = 0U;
     }
 
     if (oled_splash_active) {
         if (alarm_latched || (int32_t)(now - oled_splash_until_ms) >= 0) {
             oled_splash_active = 0U;
-            memset(oled_shown, 0, sizeof oled_shown);
+            oled_last_page = 0xFFU;
+            oled_mark_dirty();
+            oled_next_ms = now;
         } else {
             return;
         }
+    }
+
+    /* Force full redraw immediately on any page switch (prevents blank-line ghosting) */
+    if (oled_page != oled_last_page) {
+        oled_last_page = oled_page;
+        oled_mark_dirty();
+        oled_next_ms = now;
     }
 
     if ((int32_t)(now - oled_next_ms) < 0) return;
@@ -2006,6 +2353,7 @@ static void pwr_set_state(uint8_t on)
 
     if (sys_on) {
         log_str("POWER: ON\r\n");
+        alarm_latched = 0U; alarm_silenced = 0U; alarm_acked = 0U; selftest_until_ms = 0U;
         max_clear_reading();
         hr_lvl = skin_lvl = amb_lvl = 0;
         hr_cnt_w = hr_cnt_a = skin_cnt_w = skin_cnt_a = amb_cnt_w = amb_cnt_a = 0;
@@ -2045,10 +2393,9 @@ static void pwr_btn_task(uint32_t now)
         pwr_btn_last_raw = raw;
         pwr_btn_change_ms = now;
     }
-
     if ((now - pwr_btn_change_ms) >= PWR_BTN_DEBOUNCE_MS && raw != pwr_btn_stable) {
         pwr_btn_stable = raw;
-        if (pwr_btn_stable == 0U) {
+        if (pwr_btn_stable == 0U) {    /* single press toggles ON / OFF */
             pwr_set_state(sys_on ? 0U : 1U);
         }
     }
@@ -2107,13 +2454,13 @@ static void format_heart(char *s, size_t n)
 
 #if DISPLAY_COMPACT
     if (last_spo2 > 0)
-        snprintf(s, n, "HR=%d bpm SpO2(uncal)=%d.%d%%",
+        snprintf(s, n, "HR=%d bpm SpO2(cal)=%d.%d%%",
                  last_bpm, last_spo2 / 10, last_spo2 % 10);
     else
         snprintf(s, n, "HR=%d bpm SpO2=--", last_bpm);
 #else
     if (last_spo2 > 0)
-        snprintf(s, n, "HR=%d bpm SpO2(uncal)=%d.%d%% IR=%lu",
+        snprintf(s, n, "HR=%d bpm SpO2(cal)=%d.%d%% IR=%lu",
                  last_bpm, last_spo2 / 10, last_spo2 % 10, (unsigned long)last_ir);
     else
         snprintf(s, n, "HR=%d bpm SpO2=-- IR=%lu", last_bpm, (unsigned long)last_ir);
@@ -2123,7 +2470,8 @@ static void format_heart(char *s, size_t n)
 static void format_temp(char *s, size_t n)
 {
     if (tmp117_addr == 0) {
-        snprintf(s, n, "Skin: SENSOR FAULT");
+        if (HAL_GetTick() < TMP117_GRACE_MS) snprintf(s, n, "Skin: STARTING");
+        else                                 snprintf(s, n, "Skin: SENSOR FAULT");
         return;
     }
     if (!tmp_have) {
@@ -2133,6 +2481,10 @@ static void format_temp(char *s, size_t n)
 
     long t = labs(tmp_mc);
     const char *sign = (tmp_mc < 0) ? "-" : "";
+    if (!skin_contact) {
+        snprintf(s, n, "Skin: NO CONTACT", sign, t / 1000, (t % 1000) / 10);
+        return;
+    }
 
 #if DISPLAY_COMPACT
     snprintf(s, n, "Skin=%s%ld.%02ld C %s",
@@ -2155,6 +2507,21 @@ static void display_task(void)
     if ((int32_t)(HAL_GetTick() - display_next_ms) < 0) return;
     display_next_ms += DISPLAY_PERIOD_MS;
 
+#if !NIRVA_GAS_ENABLE
+    board_vdd = mq_vdd_mv();
+#endif
+    uint32_t vv = NIRVA_GAS_ENABLE ? mq_vdd : board_vdd;
+    (void)vv;
+
+#if !NIRVA_WRIST_ENABLE
+    {   /* gas board: no wrist sensors, the line carries the gas block only */
+        char gasline[130];
+        format_gas(gasline, sizeof gasline);
+        if (mq_inj_active()) strncat(gasline, " [FAKE]", sizeof gasline - strlen(gasline) - 1);
+        log_printf("t=%lu s | wrist: other board | %s\r\n", (unsigned long)(HAL_GetTick() / 1000), gasline);
+        return;
+    }
+#endif
     char heart[80], temp[64], amb[76];
     format_heart(heart, sizeof heart);
     format_temp(temp, sizeof temp);
@@ -2164,23 +2531,12 @@ static void display_task(void)
     char gas[130];
     format_gas(gas, sizeof gas);
     if (mq_inj_active()) strncat(gas, " [FAKE]", sizeof gas - strlen(gas) - 1);
-  #if DISPLAY_COMPACT
     log_printf("t=%lu s | %s | %s | %s | %s\r\n",
                (unsigned long)(HAL_GetTick() / 1000), heart, temp, amb, gas);
-  #else
-    log_printf("t=%lu s | %s | %s | %s | %s | resync=%lu\r\n",
-               (unsigned long)(HAL_GetTick() / 1000), heart, temp, amb, gas,
-               (unsigned long)fifo_resyncs);
-  #endif
 #else
-  #if DISPLAY_COMPACT
-    log_printf("t=%lu s | %s | %s | %s\r\n",
-               (unsigned long)(HAL_GetTick() / 1000), heart, temp, amb);
-  #else
-    log_printf("t=%lu s | %s | %s | %s | resync=%lu\r\n",
+    log_printf("t=%lu s | %s | %s | %s | Vdd=%lu mV%s\r\n",
                (unsigned long)(HAL_GetTick() / 1000), heart, temp, amb,
-               (unsigned long)fifo_resyncs);
-  #endif
+               (unsigned long)vv, (vv != 0U && vv < 3000U) ? " LOW" : "");
 #endif
 }
 /* USER CODE END 0 */
@@ -2188,7 +2544,7 @@ static void display_task(void)
 int main(void)
 {
   /* USER CODE BEGIN 1 */
-
+  wdg_early_start();             /* covers hangs during start-up too */
   /* USER CODE END 1 */
 
   HAL_Init();
@@ -2209,7 +2565,7 @@ int main(void)
   MX_I2C1_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-  log_str("\r\n--- NIRVA v2.2+: MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2 + Bio/WB Alarms ---\r\n");
+  log_str("\r\n--- NIRVA " FW_NAME ": MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2 + Bio/WB Alarms ---\r\n");
   boot_iwdg = (__HAL_RCC_GET_FLAG(RCC_FLAG_IWDGRST) != 0) ? 1U : 0U;
   if (boot_iwdg) log_str("*** THIS RESET WAS CAUSED BY THE WATCHDOG ***\r\n");
   log_printf("Reset flags: POR=%d PIN=%d SW=%d IWDG=%d WWDG=%d\r\n",
@@ -2219,18 +2575,44 @@ int main(void)
              __HAL_RCC_GET_FLAG(RCC_FLAG_IWDGRST) != 0,
              __HAL_RCC_GET_FLAG(RCC_FLAG_WWDGRST) != 0);
   __HAL_RCC_CLEAR_RESET_FLAGS();
-  HAL_Delay(10);
+  log_printf("Build: WRIST=%u GAS=%u (this board)\r\n", (unsigned)NIRVA_WRIST_ENABLE, (unsigned)NIRVA_GAS_ENABLE);
+  wdg_feed();
+  HAL_Delay(100);                /* sensor power-up time (was 10 ms) */
+#if NIRVA_WRIST_ENABLE
+  BOOT_STEP("i2c bus clear + scan");
+  i2c1_bus_clear();
   i2c_scan();
+  wdg_feed();
+  BOOT_STEP("ppg init");
   ppg_init();
-  tmp117_start();
+  BOOT_STEP("tmp117");
+  for (uint8_t tries = 0; tries < 3U && tmp117_addr == 0U; tries++) {
+      if (tries > 0U) { i2c1_bus_clear(); HAL_Delay(100); }
+      tmp117_start();
+      wdg_feed();
+  }
+  BOOT_STEP("max30102");
   max_start();
+  wdg_feed();
   reg_dump();
+  BOOT_STEP("dht11");
   dht_start();
+  wdg_feed();
+#endif
+#if NIRVA_GAS_ENABLE
+  BOOT_STEP("gas");
   mq_init();
+#else
+  HAL_ADCEx_Calibration_Start(&hadc1);   /* ADC only measures Vdd on this board */
+#endif
+  wdg_feed();
+  BOOT_STEP("buttons + oled");
   ui_init();
-  log_str("Entering main loop. Keys: m = mark, b = baseline, a = ack, s = self-test, x = watchdog test, 1-6 = FAKE gas, 0 = clear\r\n");
+  wdg_feed();
+  log_str("Entering main loop. Keys: m = mark, b = baseline, a = ack, s = self-test, x = watchdog test, 1-6 = FAKE gas, 7 = FAKE HR, 8 = FAKE skin, 9 = FAKE wet-bulb, 0 = clear\r\n");
   bio_next_ms     = HAL_GetTick() + 1000U;
   display_next_ms = HAL_GetTick() + DISPLAY_PERIOD_MS;
+  selftest_start(HAL_GetTick(), "boot");   /* LED + beep at power-up proves the outputs (delete if you do not want it) */
   wdg_start();
   /* USER CODE END 2 */
 
@@ -2245,16 +2627,23 @@ int main(void)
     wdg_feed();
     pwr_btn_task(now);
     if (sys_on) {
+#if NIRVA_WRIST_ENABLE
         max_task();
         tmp117_task();
+        skin_contact_task(now);
+#endif
+#if NIRVA_GAS_ENABLE
         mq_task();
+#endif
         bio_alarm_task(now);
         buttons_task(now);
         cmd_task(now);
         display_task();
         outputs_task(now);
         oled_task(now);
+#if NIRVA_WRIST_ENABLE
         dht_task();
+#endif
     }
     HAL_Delay(10);
   }
@@ -2479,7 +2868,7 @@ void Error_Handler(void)
 }
 
 #ifdef USE_FULL_ASSERT
-void assert_failed(uint8_t *file, uint32_t line)
+void assert_failed(uint8_t *file, uint8_t *line)
 {
   /* USER CODE BEGIN 6 */
   /* USER CODE END 6 */
