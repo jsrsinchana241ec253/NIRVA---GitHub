@@ -1,0 +1,1015 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.16 22:46:12 =~=~=~=~=~=~=~=~=~=~=~=
+T'U9M=IÅFAULT | Gas=OK MQ4=613(+19) MQ7=380(+9) MQ2=723(+2) mV
+t=19 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=613(+19) MQ7=380(+9) MQ2=721(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=20 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=596(+2) MQ7=378(+7) MQ2=723(+2) mV
+t=21 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=7 ok=0 fail=7 ** DHT11 FAULT **
+t=21 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=596(+2) MQ7=371(+0) MQ2=725(+4) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=22 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=603(+9) MQ7=376(+5) MQ2=726(+5) mV
+MQ,23,3276,427,568,284,378,543,723
+t=23 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=8 ok=0 fail=8 ** DHT11 FAULT **
+t=23 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=568(-26) MQ7=378(+7) MQ2=723(+2) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=24 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=576(-18) MQ7=370(-1) MQ2=723(+2) mV
+
+--- NIRVA v2.2+: MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2 + Bio/WB Alarms ---
+Reset flags: POR=0 PIN=1 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  nothing found
+FAULT TMP117: not found or config failed (i2c error=0x220)
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x220)
+Register dump:
+  reg 0x00 = READ FAIL
+  reg 0x04 = READ FAIL
+  reg 0x05 = READ FAIL
+  reg 0x06 = READ FAIL
+  reg 0x08 = READ FAIL
+  reg 0x09 = READ FAIL
+  reg 0x0A = READ FAIL
+  reg 0x0C = READ FAIL
+  reg 0x0D = READ FAIL
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10051 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+MQ ready: PA0=MQ4 PA1=MQ7 PA3=MQ2, baseline AUTO (captured after warm-up, key b = again), outputs ON, warm-up 5 s, N-of-M 3 of 5
+MQ_HDR,t_s,vdd_mv,mq4_raw,mq4_ao_mv,mq7_raw,mq7_ao_mv,mq2_raw,mq2_ao_mv
+OLED not found at 0x3C on I2C2 (PB10/PB11). Carrying on without it.
+Buttons: ACK=PB8 PAGE=PB9 TEST=PA4 ON/OFF=PA5 (to GND, pressed = LOW)
+Entering main loop. Keys: m = mark, b = baseline, a = ack, s = self-test, x = watchdog test, 1-6 = FAKE gas, 0 = clear
+Watchdog ON, timeout about 4000 ms
+t=4 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=WARMUP 1s MQ4=625 MQ7=370 MQ2=721 mV
+I2C bus busy, resetting I2C1
+FAULT TMP117: not found or config failed (i2c error=0x20)
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+BASELINE_START,src=auto,t_ms=5748,seconds=10,levels paused
+t=5 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 9s MQ4=615 MQ7=383 MQ2=721 mV
+t=6 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=1 ok=0 fail=1
+t=6 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 8s MQ4=593 MQ7=371 MQ2=723 mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=7 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 7s MQ4=605 MQ7=376 MQ2=718 mV
+MQ,8,3274,432,575,284,378,543,723
+t=8 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=2 ok=0 fail=2
+t=8 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 6s MQ4=575 MQ7=378 MQ2=723 mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=9 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 5s MQ4=595 MQ7=371 MQ2=723 mV
+I2C bus busy, resetting I2C1
+
+--- NIRVA v2.2+: MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2 + Bio/WB Alarms ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  nothing found
+FAULT TMP117: not found or config failed (i2c error=0x220)
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x220)
+Register dump:
+  reg 0x00 = READ FAIL
+  reg 0x04 = READ FAIL
+  reg 0x05 = READ FAIL
+  reg 0x06 = READ FAIL
+  reg 0x08 = READ FAIL
+  reg 0x09 = READ FAIL
+  reg 0x0A = READ FAIL
+  reg 0x0C = READ FAIL
+  reg 0x0D = READ FAIL
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10045 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+MQ ready: PA0=MQ4 PA1=MQ7 PA3=MQ2, baseline AUTO (captured after warm-up, key b = again), outputs ON, warm-up 5 s, N-of-M 3 of 5
+MQ_HDR,t_s,vdd_mv,mq4_raw,mq4_ao_mv,mq7_raw,mq7_ao_mv,mq2_raw,mq2_ao_mv
+OLED not found at 0x3C on I2C2 (PB10/PB11). Carrying on without it.
+Buttons: ACK=PB8 PAGE=PB9 TEST=PA4 ON/OFF=PA5 (to GND, pressed = LOW)
+Entering main loop. Keys: m = mark, b = baseline, a = ack, s = self-test, x = watchdog test, 1-6 = FAKE gas, 0 = clear
+Watchdog ON, timeout about 4000 ms
+t=4 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=WARMUP 1s MQ4=591 MQ7=370 MQ2=741 mV
+I2C bus busy, resetting I2C1
+FAULT TMP117: not found or config failed (i2c error=0x20)
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+BASELINE_START,src=auto,t_ms=5741,seconds=10,levels paused
+t=5 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 9s MQ4=610 MQ7=375 MQ2=736 mV
+t=6 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=1 ok=0 fail=1
+t=6 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 8s MQ4=578 MQ7=370 MQ2=726 mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=7 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 7s MQ4=595 MQ7=371 MQ2=738 mV
+MQ,8,3276,451,600,280,371,543,723
+t=8 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=2 ok=0 fail=2
+t=8 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 6s MQ4=600 MQ7=371 MQ2=723 mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=9 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 5s MQ4=573 MQ7=371 MQ2=716 mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=10 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 4s MQ4=616 MQ7=371 MQ2=710 mV
+t=11 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=3 ok=0 fail=3 ** DHT11 FAULT **
+t=11 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=BASELINE 3s MQ4=595 MQ7=370 MQ2=723 mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=12 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=BASELINE 2s MQ4=621 MQ7=371 MQ2=715 mV
+MQ,13,3276,435,578,278,370,546,726
+t=13 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=4 ok=0 fail=4 ** DHT11 FAULT **
+t=13 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=BASELINE 1s MQ4=578 MQ7=370 MQ2=726 mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+BASELINE_SET,src=auto,t_ms=14737,n=10,MQ4=595(573-621,half2-half1=+9),MQ7=370(366-375,-2),MQ2=723(710-738,-8)
+t=14 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=593(-2) MQ7=366(-4) MQ2=721(-2) mV
+t=15 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=628(+33) MQ7=385(+15) MQ2=720(-3) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=16 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=5 ok=0 fail=5 ** DHT11 FAULT **
+t=16 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=631(+36) MQ7=380(+10) MQ2=725(+2) mV
+t=17 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=615(+20) MQ7=370(+0) MQ2=726(+3) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+POWER: OFF (standby)
+POWER: ON
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=19 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=6 ok=0 fail=6 ** DHT11 FAULT **
+MQ,20,3276,454,605,279,371,544,725
+t=20 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+10) MQ7=371(+1) MQ2=725(+2) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=21 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=643(+48) MQ7=370(+0) MQ2=723(+0) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=22 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=620(+25) MQ7=368(-2) MQ2=728(+5) mV
+t=22 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=7 ok=0 fail=7 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=23 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=598(+3) MQ7=371(+1) MQ2=725(+2) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=24 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=611(+16) MQ7=376(+6) MQ2=723(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=24 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=8 ok=0 fail=8 ** DHT11 FAULT **
+MQ,25,3276,455,605,280,371,546,726
+t=25 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+10) MQ7=371(+1) MQ2=726(+3) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=26 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=603(+8) MQ7=370(+0) MQ2=718(-5) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=27 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=610(+15) MQ7=371(+1) MQ2=725(+2) mV
+t=27 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=9 ok=0 fail=9 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=28 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=616(+21) MQ7=371(+1) MQ2=726(+3) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=29 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=618(+23) MQ7=371(+1) MQ2=723(+0) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=29 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=10 ok=0 fail=10 ** DHT11 FAULT **
+MQ,30,3276,454,605,279,371,536,713
+t=30 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+10) MQ7=371(+1) MQ2=713(-10) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=31 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=610(+15) MQ7=371(+1) MQ2=723(+0) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=32 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=596(+1) MQ7=385(+15) MQ2=723(+0) mV
+t=32 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=11 ok=0 fail=11 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=33 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=608(+13) MQ7=371(+1) MQ2=713(-10) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=34 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=610(+15) MQ7=371(+1) MQ2=728(+5) mV
+t=34 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=12 ok=0 fail=12 ** DHT11 FAULT **
+MQ,35,3276,433,576,278,370,543,723
+t=35 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=576(-19) MQ7=370(+0) MQ2=723(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=36 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=613(+18) MQ7=371(+1) MQ2=728(+5) mV
+t=37 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=585(-10) MQ7=373(+3) MQ2=723(+0) mV
+t=37 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=13 ok=0 fail=13 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=38 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=621(+26) MQ7=380(+10) MQ2=723(+0) mV
+t=39 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=601(+6) MQ7=371(+1) MQ2=715(-8) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=39 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=14 ok=0 fail=14 ** DHT11 FAULT **
+MQ,40,3276,453,603,285,378,545,725
+t=40 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=603(+8) MQ7=378(+8) MQ2=725(+2) mV
+t=41 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=608(+13) MQ7=370(+0) MQ2=723(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=42 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=585(-10) MQ7=368(-2) MQ2=728(+5) mV
+t=42 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=15 ok=0 fail=15 ** DHT11 FAULT **
+t=43 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=608(+13) MQ7=371(+1) MQ2=723(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=44 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=620(+25) MQ7=380(+10) MQ2=723(+0) mV
+t=44 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=16 ok=0 fail=16 ** DHT11 FAULT **
+MQ,45,3276,451,600,278,370,542,721
+t=45 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=600(+5) MQ7=370(+0) MQ2=721(-2) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=46 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=618(+23) MQ7=371(+1) MQ2=725(+2) mV
+t=47 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=600(+5) MQ7=376(+6) MQ2=728(+5) mV
+t=47 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=17 ok=0 fail=17 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=48 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=585(-10) MQ7=370(+0) MQ2=725(+2) mV
+t=49 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=611(+16) MQ7=383(+13) MQ2=710(-13) mV
+t=49 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=18 ok=0 fail=18 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+MQ,50,3276,458,610,282,375,542,721
+t=50 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=610(+15) MQ7=375(+5) MQ2=721(-2) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=51 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=606(+11) MQ7=375(+5) MQ2=726(+3) mV
+t=52 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=608(+13) MQ7=371(+1) MQ2=723(+0) mV
+t=52 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=19 ok=0 fail=19 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=53 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=603(+8) MQ7=375(+5) MQ2=720(-3) mV
+t=54 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=585(-10) MQ7=371(+1) MQ2=723(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=54 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=20 ok=0 fail=20 ** DHT11 FAULT **
+MQ,55,3276,463,616,282,375,544,725
+t=55 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=616(+21) MQ7=375(+5) MQ2=725(+2) mV
+t=56 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=596(+1) MQ7=371(+1) MQ2=723(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=57 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=596(+1) MQ7=375(+5) MQ2=725(+2) mV
+t=57 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=21 ok=0 fail=21 ** DHT11 FAULT **
+t=58 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=606(+11) MQ7=376(+6) MQ2=726(+3) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=59 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=638(+43) MQ7=373(+3) MQ2=723(+0) mV
+t=59 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=22 ok=0 fail=22 ** DHT11 FAULT **
+MQ,60,3276,460,611,281,373,542,721
+t=60 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=611(+16) MQ7=373(+3) MQ2=721(-2) mV
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=61 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=610(+15) MQ7=375(+5) MQ2=705(-18) mV
+t=62 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=628(+33) MQ7=380(+10) MQ2=725(+2) mV
+t=62 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=23 ok=0 fail=23 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=63 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=598(+3) MQ7=371(+1) MQ2=723(+0) mV
+t=64 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=611(+16) MQ7=371(+1) MQ2=723(+0) mV
+t=64 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=24 ok=0 fail=24 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+MQ,65,3276,448,596,279,371,543,723
+MQ1M,min=1,vdd=3276 | MQ4 mean=605 min=573 max=643 | MQ7 mean=372 min=366 max=385 | MQ2 mean=723 min=705 max=741
+t=65 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=596(+1) MQ7=371(+1) MQ2=723(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=66 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=623(+28) MQ7=380(+10) MQ2=718(-5) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=67 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=610(+15) MQ7=381(+11) MQ2=713(-10) mV
+t=67 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=25 ok=0 fail=25 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=68 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=591(-4) MQ7=371(+1) MQ2=723(+0) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=69 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=608(+13) MQ7=383(+13) MQ2=723(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=69 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=26 ok=0 fail=26 ** DHT11 FAULT **
+MQ,70,3274,464,616,280,371,533,710
+t=70 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=616(+21) MQ7=371(+1) MQ2=710(-13) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=71 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=638(+43) MQ7=378(+8) MQ2=723(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=72 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=603(+8) MQ7=371(+1) MQ2=725(+2) mV
+t=72 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=27 ok=0 fail=27 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=73 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=590(-5) MQ7=370(+0) MQ2=720(-3) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=74 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=601(+6) MQ7=380(+10) MQ2=713(-10) mV
+t=74 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=28 ok=0 fail=28 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+MQ,75,3274,459,610,286,380,543,723
+t=75 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=610(+15) MQ7=380(+10) MQ2=723(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=76 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=615(+20) MQ7=375(+5) MQ2=708(-15) mV
+t=77 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=623(+28) MQ7=383(+13) MQ2=706(-17) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=77 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=29 ok=0 fail=29 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=78 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=606(+11) MQ7=370(+0) MQ2=705(-18) mV
+t=79 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=630(+35) MQ7=376(+6) MQ2=708(-15) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=79 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=30 ok=0 fail=30 ** DHT11 FAULT **
+MQ,80,3276,455,605,282,375,540,718
+t=80 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+10) MQ7=375(+5) MQ2=718(-5) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=81 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=613(+18) MQ7=371(+1) MQ2=721(-2) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=82 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=571(-24) MQ7=371(+1) MQ2=725(+2) mV
+t=82 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=31 ok=0 fail=31 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=83 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=615(+20) MQ7=370(+0) MQ2=723(+0) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=84 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=608(+13) MQ7=376(+6) MQ2=723(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=84 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=32 ok=0 fail=32 ** DHT11 FAULT **
+MQ,85,3276,435,578,279,371,543,723
+t=85 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=578(-17) MQ7=371(+1) MQ2=723(+0) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=86 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=623(+28) MQ7=380(+10) MQ2=706(-17) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=87 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=606(+11) MQ7=371(+1) MQ2=708(-15) mV
+t=87 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=33 ok=0 fail=33 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=88 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=610(+15) MQ7=371(+1) MQ2=726(+3) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=89 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+10) MQ7=371(+1) MQ2=716(-7) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=89 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=34 ok=0 fail=34 ** DHT11 FAULT **
+MQ,90,3278,457,608,282,375,543,723
+t=90 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=608(+13) MQ7=375(+5) MQ2=723(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=91 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=611(+16) MQ7=371(+1) MQ2=711(-12) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=92 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=606(+11) MQ7=375(+5) MQ2=723(+0) mV
+t=92 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=35 ok=0 fail=35 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=93 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=603(+8) MQ7=371(+1) MQ2=711(-12) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=94 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=620(+25) MQ7=375(+5) MQ2=713(-10) mV
+t=94 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=36 ok=0 fail=36 ** DHT11 FAULT **
+MQ,95,3276,435,578,280,371,532,708
+t=95 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=578(-17) MQ7=371(+1) MQ2=708(-15) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=96 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=613(+18) MQ7=380(+10) MQ2=721(-2) mV
+t=97 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=615(+20) MQ7=371(+1) MQ2=715(-8) mV
+t=97 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=37 ok=0 fail=37 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=98 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+10) MQ7=378(+8) MQ2=718(-5) mV
+t=99 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=593(-2) MQ7=371(+1) MQ2=718(-5) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=99 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=38 ok=0 fail=38 ** DHT11 FAULT **
+MQ,100,3274,453,603,281,373,530,705
+t=100 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=603(+8) MQ7=373(+3) MQ2=705(-18) mV
+t=101 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=608(+13) MQ7=381(+11) MQ2=706(-17) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=102 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=623(+28) MQ7=375(+5) MQ2=713(-10) mV
+t=102 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=39 ok=0 fail=39 ** DHT11 FAULT **
+t=103 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=598(+3) MQ7=370(+0) MQ2=705(-18) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=104 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=610(+15) MQ7=376(+6) MQ2=710(-13) mV
+t=104 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=40 ok=0 fail=40 ** DHT11 FAULT **
+MQ,105,3276,471,626,282,375,530,705
+t=105 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=626(+31) MQ7=375(+5) MQ2=705(-18) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=106 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=593(-2) MQ7=380(+10) MQ2=718(-5) mV
+t=107 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=598(+3) MQ7=371(+1) MQ2=711(-12) mV
+t=107 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=41 ok=0 fail=41 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x200)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=108 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+10) MQ7=376(+6) MQ2=711(-12) mV
+t=109 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=611(+16) MQ7=380(+10) MQ2=708(-15) mV
+t=109 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=42 ok=0 fail=42 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x200)
+MQ,110,3274,450,598,279,371,541,720
+t=110 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=598(+3) MQ7=371(+1) MQ2=720(-3) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=111 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=611(+16) MQ7=375(+5) MQ2=708(-15) mV
+t=112 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=568(-27) MQ7=370(+0) MQ2=720(-3) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=112 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=43 ok=0 fail=43 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=113 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=595(+0) MQ7=371(+1) MQ2=706(-17) mV
+t=114 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=633(+38) MQ7=380(+10) MQ2=721(-2) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=114 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=44 ok=0 fail=44 ** DHT11 FAULT **
+MQ,115,3276,443,590,283,376,530,705
+t=115 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=590(-5) MQ7=376(+6) MQ2=705(-18) mV
+t=116 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=620(+25) MQ7=371(+1) MQ2=703(-20) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=117 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=625(+30) MQ7=375(+5) MQ2=705(-18) mV
+t=117 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=45 ok=0 fail=45 ** DHT11 FAULT **
+t=118 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=610(+15) MQ7=375(+5) MQ2=705(-18) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=119 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=593(-2) MQ7=375(+5) MQ2=705(-18) mV
+t=120 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=46 ok=0 fail=46 ** DHT11 FAULT **
+MQ,120,3276,432,575,285,378,530,705
+t=120 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=575(-20) MQ7=378(+8) MQ2=705(-18) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=121 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=591(-4) MQ7=371(+1) MQ2=718(-5) mV
+t=122 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=583(-12) MQ7=366(-4) MQ2=711(-12) mV
+t=122 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=47 ok=0 fail=47 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=123 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=591(-4) MQ7=370(+0) MQ2=713(-10) mV
+t=124 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=593(-2) MQ7=370(+0) MQ2=713(-10) mV
+t=125 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=48 ok=0 fail=48 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+MQ,125,3276,457,608,279,371,543,723
+MQ1M,min=2,vdd=3276 | MQ4 mean=605 min=568 max=638 | MQ7 mean=374 min=366 max=383 | MQ2 mean=714 min=703 max=726
+t=125 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=608(+13) MQ7=371(+1) MQ2=723(+0) mV
+t=126 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=601(+6) MQ7=371(+1) MQ2=710(-13) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=127 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=630(+35) MQ7=371(+1) MQ2=710(-13) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=127 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=49 ok=0 fail=49 ** DHT11 FAULT **
+t=128 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+10) MQ7=371(+1) MQ2=710(-13) mV
+t=129 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=616(+21) MQ7=380(+10) MQ2=713(-10) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=130 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=50 ok=0 fail=50 ** DHT11 FAULT **
+MQ,130,3276,453,603,281,373,541,720
+t=130 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=603(+8) MQ7=373(+3) MQ2=720(-3) mV
+t=131 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=571(-24) MQ7=370(+0) MQ2=711(-12) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=132 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+10) MQ7=375(+5) MQ2=713(-10) mV
+t=132 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=51 ok=0 fail=51 ** DHT11 FAULT **
+t=133 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=606(+11) MQ7=370(+0) MQ2=710(-13) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=134 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=593(-2) MQ7=368(-2) MQ2=710(-13) mV
+t=135 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=52 ok=0 fail=52 ** DHT11 FAULT **
+MQ,135,3276,444,591,280,371,539,718
+t=135 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=591(-4) MQ7=371(+1) MQ2=718(-5) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=136 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=591(-4) MQ7=370(+0) MQ2=721(-2) mV
+t=137 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=598(+3) MQ7=371(+1) MQ2=723(+0) mV
+t=137 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=53 ok=0 fail=53 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x200)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=138 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=603(+8) MQ7=371(+1) MQ2=706(-17) mV
+t=139 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=611(+16) MQ7=370(+0) MQ2=710(-13) mV
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=140 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=54 ok=0 fail=54 ** DHT11 FAULT **
+MQ,140,3276,456,606,280,371,532,708
+t=140 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=606(+11) MQ7=371(+1) MQ2=708(-15) mV
+t=141 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=616(+21) MQ7=380(+10) MQ2=723(+0) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=142 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=585(-10) MQ7=371(+1) MQ2=705(-18) mV
+t=142 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=55 ok=0 fail=55 ** DHT11 FAULT **
+t=143 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=618(+23) MQ7=376(+6) MQ2=721(-2) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=144 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=630(+35) MQ7=378(+8) MQ2=705(-18) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+
+--- NIRVA v2.2+: MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2 + Bio/WB Alarms ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  nothing found
+FAULT TMP117: not found or config failed (i2c error=0x220)
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x220)
+Register dump:
+  reg 0x00 = READ FAIL
+  reg 0x04 = READ FAIL
+  reg 0x05 = READ FAIL
+  reg 0x06 = READ FAIL
+  reg 0x08 = READ FAIL
+  reg 0x09 = READ FAIL
+  reg 0x0A = READ FAIL
+  reg 0x0C = READ FAIL
+  reg 0x0D = READ FAIL
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10051 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+MQ ready: PA0=MQ4 PA1=MQ7 PA3=MQ2, baseline AUTO (captured after warm-up, key b = again), outputs ON, warm-up 5 s, N-of-M 3 of 5
+MQ_HDR,t_s,vdd_mv,mq4_raw,mq4_ao_mv,mq7_raw,mq7_ao_mv,mq2_raw,mq2_ao_mv
+OLED not found at 0x3C on I2C2 (PB10/PB11). Carrying on without it.
+Buttons: ACK=PB8 PAGE=PB9 TEST=PA4 ON/OFF=PA5 (to GND, pressed = LOW)
+Entering main loop. Keys: m = mark, b = baseline, a = ack, s = self-test, x = watchdog test, 1-6 = FAKE gas, 0 = clear
+Watchdog ON, timeout about 4000 ms
+t=4 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=WARMUP 1s MQ4=615 MQ7=371 MQ2=756 mV
+I2C bus busy, resetting I2C1
+FAULT TMP117: not found or config failed (i2c error=0x20)
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+BASELINE_START,src=auto,t_ms=5733,seconds=10,levels paused
+t=5 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 9s MQ4=610 MQ7=376 MQ2=743 mV
+t=6 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=1 ok=0 fail=1
+t=6 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 8s MQ4=608 MQ7=380 MQ2=740 mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=7 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 7s MQ4=571 MQ7=378 MQ2=740 mV
+MQ,8,3276,432,575,281,373,558,743
+t=8 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=2 ok=0 fail=2
+t=8 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 6s MQ4=575 MQ7=373 MQ2=743 mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=9 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 5s MQ4=641 MQ7=380 MQ2=720 mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=10 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 4s MQ4=576 MQ7=371 MQ2=741 mV
+t=11 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=3 ok=0 fail=3 ** DHT11 FAULT **
+t=11 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=BASELINE 3s MQ4=603 MQ7=370 MQ2=716 mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=12 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=BASELINE 2s MQ4=603 MQ7=378 MQ2=710 mV
+MQ,13,3272,456,606,286,380,544,723
+t=13 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=4 ok=0 fail=4 ** DHT11 FAULT **
+t=13 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=BASELINE 1s MQ4=606 MQ7=380 MQ2=723 mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+BASELINE_SET,src=auto,t_ms=14734,n=10,MQ4=602(571-641,half2-half1=+2),MQ7=375(370-380,-3),MQ2=731(710-743,-11),DRIFTING (readings still moving, press b again later)
+t=14 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=631(+29) MQ7=373(-2) MQ2=740(+9) mV
+t=15 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=626(+24) MQ7=383(+8) MQ2=723(-8) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=16 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=5 ok=0 fail=5 ** DHT11 FAULT **
+t=16 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=573(-29) MQ7=373(-2) MQ2=723(-8) mV
+t=17 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=595(-7) MQ7=371(-4) MQ2=740(+9) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+MQ,18,3272,454,603,279,370,556,740
+t=18 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=6 ok=0 fail=6 ** DHT11 FAULT **
+t=18 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=603(+1) MQ7=370(-5) MQ2=740(+9) mV
+t=19 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=596(-6) MQ7=380(+5) MQ2=721(-10) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=20 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=591(-11) MQ7=370(-5) MQ2=723(-8) mV
+t=21 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=7 ok=0 fail=7 ** DHT11 FAULT **
+t=21 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=548(-54) MQ7=370(-5) MQ2=718(-13) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=22 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=576(-26) MQ7=373(-2) MQ2=721(-10) mV
+MQ,23,3276,471,626,284,378,543,723
+t=23 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=8 ok=0 fail=8 ** DHT11 FAULT **
+t=23 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=626(+24) MQ7=378(+3) MQ2=723(-8) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=24 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=573(-29) MQ7=371(-4) MQ2=721(-10) mV
+t=25 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=573(-29) MQ7=370(-5) MQ2=723(-8) mV
+t=26 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=9 ok=0 fail=9 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=26 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+3) MQ7=371(-4) MQ2=723(-8) mV
+t=27 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=583(-19) MQ7=371(-4) MQ2=723(-8) mV
+MQ,28,3272,451,600,281,373,546,726
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=28 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=600(-2) MQ7=373(-2) MQ2=726(-5) mV
+t=28 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=10 ok=0 fail=10 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=29 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=580(-22) MQ7=371(-4) MQ2=723(-8) mV
+t=30 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=590(-12) MQ7=371(-4) MQ2=725(-6) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=31 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=11 ok=0 fail=11 ** DHT11 FAULT **
+t=31 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=606(+4) MQ7=378(+3) MQ2=723(-8) mV
+t=32 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=628(+26) MQ7=376(+1) MQ2=723(-8) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+MQ,33,3274,460,611,285,378,544,723
+t=33 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=611(+9) MQ7=378(+3) MQ2=723(-8) mV
+t=33 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=12 ok=0 fail=12 ** DHT11 FAULT **
+t=34 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=568(-34) MQ7=371(-4) MQ2=713(-18) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=35 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=615(+13) MQ7=380(+5) MQ2=723(-8) mV
+t=36 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=13 ok=0 fail=13 ** DHT11 FAULT **
+t=36 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=603(+1) MQ7=371(-4) MQ2=723(-8) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=37 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=611(+9) MQ7=380(+5) MQ2=725(-6) mV
+MQ,38,3276,441,586,286,380,541,720
+t=38 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=586(-16) MQ7=380(+5) MQ2=720(-11) mV
+t=38 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=14 ok=0 fail=14 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=39 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=596(-6) MQ7=375(+0) MQ2=723(-8) mV
+t=40 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=595(-7) MQ7=378(+3) MQ2=725(-6) mV
+t=41 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=15 ok=0 fail=15 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=41 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=603(+1) MQ7=383(+8) MQ2=723(-8) mV
+t=42 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=616(+14) MQ7=371(-4) MQ2=718(-13) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+MQ,43,3274,456,606,281,373,543,723
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=43 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=606(+4) MQ7=373(-2) MQ2=723(-8) mV
+t=43 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=16 ok=0 fail=16 ** DHT11 FAULT **
+t=44 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=593(-9) MQ7=373(-2) MQ2=723(-8) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=45 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=600(-2) MQ7=371(-4) MQ2=721(-10) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=46 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=17 ok=0 fail=17 ** DHT11 FAULT **
+t=46 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=623(+21) MQ7=383(+8) MQ2=723(-8) mV
+t=47 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=590(-12) MQ7=371(-4) MQ2=723(-8) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+MQ,48,3276,456,606,283,376,542,721
+t=48 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=606(+4) MQ7=376(+1) MQ2=721(-10) mV
+t=48 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=18 ok=0 fail=18 ** DHT11 FAULT **
+t=49 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+3) MQ7=371(-4) MQ2=723(-8) mV
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=50 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=608(+6) MQ7=371(-4) MQ2=725(-6) mV
+t=51 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=19 ok=0 fail=19 ** DHT11 FAULT **
+t=51 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=611(+9) MQ7=371(-4) MQ2=723(-8) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=52 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=588(-14) MQ7=380(+5) MQ2=706(-25) mV
+MQ,53,3276,424,565,279,371,534,711
+t=53 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=565(-37) MQ7=371(-4) MQ2=711(-20) mV
+t=53 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=20 ok=0 fail=20 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=54 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=576(-26) MQ7=370(-5) MQ2=725(-6) mV
+t=55 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=571(-31) MQ7=370(-5) MQ2=723(-8) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=56 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=21 ok=0 fail=21 ** DHT11 FAULT **
+POWER: OFF (standby)
+
+--- NIRVA v2.2+: MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2 + Bio/WB Alarms ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  nothing found
+FAULT TMP117: not found or config failed (i2c error=0x220)
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x220)
+Register dump:
+  reg 0x00 = READ FAIL
+  reg 0x04 = READ FAIL
+  reg 0x05 = READ FAIL
+  reg 0x06 = READ FAIL
+  reg 0x08 = READ FAIL
+  reg 0x09 = READ FAIL
+  reg 0x0A = READ FAIL
+  reg 0x0C = READ FAIL
+  reg 0x0D = READ FAIL
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10051 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+MQ ready: PA0=MQ4 PA1=MQ7 PA3=MQ2, baseline AUTO (captured after warm-up, key b = again), outputs ON, warm-up 5 s, N-of-M 3 of 5
+MQ_HDR,t_s,vdd_mv,mq4_raw,mq4_ao_mv,mq7_raw,mq7_ao_mv,mq2_raw,mq2_ao_mv
+OLED not found at 0x3C on I2C2 (PB10/PB11). Carrying on without it.
+Buttons: ACK=PB8 PAGE=PB9 TEST=PA4 ON/OFF=PA5 (to GND, pressed = LOW)
+Entering main loop. Keys: m = mark, b = baseline, a = ack, s = self-test, x = watchdog test, 1-6 = FAKE gas, 0 = clear
+Watchdog ON, timeout about 4000 ms
+t=4 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=WARMUP 1s MQ4=648 MQ7=370 MQ2=756 mV
+I2C bus busy, resetting I2C1
+FAULT TMP117: not found or config failed (i2c error=0x20)
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+BASELINE_START,src=auto,t_ms=5740,seconds=10,levels paused
+t=5 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 9s MQ4=593 MQ7=378 MQ2=721 mV
+t=6 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=1 ok=0 fail=1
+t=6 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 8s MQ4=596 MQ7=370 MQ2=713 mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=7 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 7s MQ4=628 MQ7=371 MQ2=721 mV
+MQ,8,3276,452,601,279,371,541,720
+t=8 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=2 ok=0 fail=2
+t=8 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 6s MQ4=601 MQ7=371 MQ2=720 mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=9 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 5s MQ4=611 MQ7=371 MQ2=723 mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=10 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: WAITING | Gas=BASELINE 4s MQ4=601 MQ7=370 MQ2=725 mV
+t=11 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=3 ok=0 fail=3 ** DHT11 FAULT **
+t=11 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=BASELINE 3s MQ4=595 MQ7=368 MQ2=725 mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=12 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=BASELINE 2s MQ4=591 MQ7=371 MQ2=725 mV
+MQ,13,3278,438,583,279,371,543,723
+t=13 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=4 ok=0 fail=4 ** DHT11 FAULT **
+t=13 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=BASELINE 1s MQ4=583 MQ7=371 MQ2=723 mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+BASELINE_SET,src=auto,t_ms=14732,n=10,MQ4=601(583-628,half2-half1=-9),MQ7=371(368-378,-1),MQ2=721(713-725,+5)
+t=14 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=611(+10) MQ7=378(+7) MQ2=723(+2) mV
+t=15 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=615(+14) MQ7=378(+7) MQ2=718(-3) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=16 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=5 ok=0 fail=5 ** DHT11 FAULT **
+t=16 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=600(-1) MQ7=381(+10) MQ2=726(+5) mV
+t=17 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=590(-11) MQ7=373(+2) MQ2=713(-8) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+MQ,18,3272,462,615,284,376,545,725
+t=18 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=6 ok=0 fail=6 ** DHT11 FAULT **
+t=18 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=615(+14) MQ7=376(+5) MQ2=725(+4) mV
+t=19 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=626(+25) MQ7=380(+9) MQ2=721(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=20 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+4) MQ7=371(+0) MQ2=715(-6) mV
+t=21 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=7 ok=0 fail=7 ** DHT11 FAULT **
+t=21 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=598(-3) MQ7=371(+0) MQ2=710(-11) mV
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=22 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=601(+0) MQ7=373(+2) MQ2=711(-10) mV
+MQ,23,3276,466,620,284,378,544,725
+t=23 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=8 ok=0 fail=8 ** DHT11 FAULT **
+t=23 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=620(+19) MQ7=378(+7) MQ2=725(+4) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=24 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=600(-1) MQ7=370(-1) MQ2=710(-11) mV
+t=25 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=600(-1) MQ7=380(+9) MQ2=708(-13) mV
+t=26 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=9 ok=0 fail=9 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=26 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=621(+20) MQ7=380(+9) MQ2=725(+4) mV
+t=27 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=621(+20) MQ7=378(+7) MQ2=708(-13) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+MQ,28,3272,458,608,283,376,544,723
+t=28 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=10 ok=0 fail=10 ** DHT11 FAULT **
+t=28 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=608(+7) MQ7=376(+5) MQ2=723(+2) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=29 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+4) MQ7=371(+0) MQ2=710(-11) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=30 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=600(-1) MQ7=370(-1) MQ2=726(+5) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=31 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=11 ok=0 fail=11 ** DHT11 FAULT **
+t=31 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=613(+12) MQ7=371(+0) MQ2=708(-13) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=32 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=606(+5) MQ7=370(-1) MQ2=725(+4) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+MQ,33,3274,447,595,283,376,543,723
+t=33 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=12 ok=0 fail=12 ** DHT11 FAULT **
+t=33 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=595(-6) MQ7=376(+5) MQ2=723(+2) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=34 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+4) MQ7=373(+2) MQ2=708(-13) mV
+FAULT TMP117: not found or config failed (i2c error=0x200)
+t=35 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=615(+14) MQ7=371(+0) MQ2=723(+2) mV
+t=36 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=13 ok=0 fail=13 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=36 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=613(+12) MQ7=375(+4) MQ2=706(-15) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=37 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=630(+29) MQ7=371(+0) MQ2=710(-11) mV
+MQ,38,3276,474,631,285,378,537,715
+t=38 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=631(+30) MQ7=378(+7) MQ2=715(-6) mV
+t=38 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=14 ok=0 fail=14 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=39 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=623(+22) MQ7=373(+2) MQ2=718(-3) mV
+t=40 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=615(+14) MQ7=370(-1) MQ2=711(-10) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=41 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=15 ok=0 fail=15 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=41 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=605(+4) MQ7=371(+0) MQ2=726(+5) mV
+t=42 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=598(-3) MQ7=376(+5) MQ2=706(-15) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+POWER: OFF (standby)
+POWER: ON
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=45 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=16 ok=0 fail=16 ** DHT11 FAULT **
+MQ,46,3274,454,603,282,375,529,703
+t=46 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=603(+2) MQ7=375(+4) MQ2=703(-18) mV
+t=47 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=566(-35) MQ7=370(-1) MQ2=700(-21) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=48 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=608(+7) MQ7=376(+5) MQ2=723(+2) mV
+t=48 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=17 ok=0 fail=17 ** DHT11 FAULT **
+t=49 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=610(+9) MQ7=371(+0) MQ2=725(+4) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=50 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=618(+17) MQ7=371(+0) MQ2=720(-1) mV
+t=50 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=18 ok=0 fail=18 ** DHT11 FAULT **
+MQ,51,3274,467,621,278,370,547,728
+t=51 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=621(+20) MQ7=370(-1) MQ2=728(+7) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=52 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=610(+9) MQ7=375(+4) MQ2=725(+4) mV
+t=53 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=608(+7) MQ7=380(+9) MQ2=741(+20) mV
+t=53 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=19 ok=0 fail=19 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=54 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=611(+10) MQ7=375(+4) MQ2=706(-15) mV
+t=55 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=608(+7) MQ7=370(-1) MQ2=725(+4) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=55 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=20 ok=0 fail=20 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+MQ,56,3274,421,560,279,371,544,723
+t=56 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=560(-41) MQ7=371(+0) MQ2=723(+2) mV
+t=57 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=611(+10) MQ7=371(+0) MQ2=716(-5) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=58 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=610(+9) MQ7=370(-1) MQ2=723(+2) mV
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=58 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=21 ok=0 fail=21 ** DHT11 FAULT **

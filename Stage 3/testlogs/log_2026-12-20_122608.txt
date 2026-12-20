@@ -1,0 +1,137 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.20 12:26:08 =~=~=~=~=~=~=~=~=~=~=~=
+t=22 s | HR: NO FINGER IR=708 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=67.0% WB=23.0 C | Gas=WARMUP 878s MQ4=3076 MQ7=2068 MQ2=1881 mV
+t=23 s | HR: NO FINGER IR=835 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.9% WB=23.0 C | Gas=WARMUP 877s MQ4=3106 MQ7=2093 MQ2=1896 mV
+t=24 s | HR: NO FINGER IR=746 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.9% WB=23.0 C | Gas=WARMUP 876s MQ4=3108 MQ7=2091 MQ2=1898 mV
+
+--- NIRVA firmware freeze 1b: MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2 + Bio/WB Alarms ---
+Reset flags: POR=0 PIN=1 SW=0 IWDG=0 WWDG=0
+Build: WRIST=1 GAS=1 (this board)
+BOOT: i2c bus clear + scan
+I2C scan...
+  found 0x49 (HAL 0x92)
+  found 0x57 (HAL 0xAE)
+BOOT: ppg init
+BOOT: tmp117
+TMP117 OK at 0x49, ID=0x0117, config=0x0220
+BOOT: max30102
+Part ID = 0x15 (expect 0x15)
+MAX30102 OK
+Register dump:
+  reg 0x00 = 0x00
+  reg 0x04 = 0x00
+  reg 0x05 = 0x00
+  reg 0x06 = 0x00
+  reg 0x08 = 0x5F
+  reg 0x09 = 0x03
+  reg 0x0A = 0x27
+  reg 0x0C = 0x24
+  reg 0x0D = 0x24
+BOOT: dht11
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10034 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+BOOT: gas
+MQ ready: PA0=MQ4 PA1=MQ7 PA3=MQ2, baseline AUTO (captured after warm-up, key b = again), outputs ON, warm-up 900 s, N-of-M 3 of 5
+MQ_HDR,t_s,vdd_mv,mq4_raw,mq4_ao_mv,mq7_raw,mq7_ao_mv,mq2_raw,mq2_ao_mv
+BOOT: buttons + oled
+OLED OK at 0x3C on I2C2 (PB10 SCL, PB11 SDA)
+Buttons: ACK=PB8 PAGE=PB9 TEST=PA4 ON/OFF=PA5 (to GND, pressed = LOW)
+Entering main loop. Keys: m = mark, b = baseline, a = ack, s = self-test, x = watchdog test, 1-6 = FAKE gas, 7 = FAKE HR, 8 = FAKE skin, 9 = FAKE wet-bulb, 0 = clear
+SELFTEST,t_ms=323,src=boot,vdd=0,raw=0/0/0,gasfault=0x00,max=1,tmp117=1,dht=0,oled=1,latched=0
+Watchdog ON, timeout about 4000 ms
+t=1 s | HR: NO FINGER IR=752 | Skin: NO CONTACT (sensor=28.89 C) | Ambient: WAITING | Gas=WARMUP 899s MQ4=3053 MQ7=2053 MQ2=1860 mV
+t=2 s | HR: NO FINGER IR=831 | Skin: NO CONTACT (sensor=28.90 C) | Ambient: WAITING | Gas=WARMUP 898s MQ4=3075 MQ7=2058 MQ2=1871 mV
+t=3 s | HR: NO FINGER IR=720 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.7 C RH=66.8% WB=23.0 C | Gas=WARMUP 897s MQ4=3078 MQ7=2068 MQ2=1880 mV
+t=4 s | HR: NO FINGER IR=897 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.8% WB=23.0 C | Gas=WARMUP 896s MQ4=3096 MQ7=2078 MQ2=1891 mV
+MQ,5,2960,2562,3085,1728,2080,1570,1890
+t=5 s | HR: NO FINGER IR=751 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.7 C RH=66.7% WB=23.0 C | Gas=WARMUP 895s MQ4=3085 MQ7=2080 MQ2=1890 mV
+t=6 s | HR: NO FINGER IR=940 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.7 C RH=66.7% WB=23.0 C | Gas=WARMUP 894s MQ4=3095 MQ7=2081 MQ2=1893 mV
+t=7 s | HR: NO FINGER IR=704 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.7 C RH=66.7% WB=23.0 C | Gas=WARMUP 893s MQ4=3086 MQ7=2076 MQ2=1890 mV
+t=8 s | HR: NO FINGER IR=941 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.7 C RH=66.6% WB=22.9 C | Gas=WARMUP 892s MQ4=3086 MQ7=2081 MQ2=1893 mV
+t=9 s | HR: NO FINGER IR=693 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.7 C RH=66.6% WB=22.9 C | Gas=WARMUP 891s MQ4=3086 MQ7=2075 MQ2=1890 mV
+MQ,10,2968,2568,3100,1730,2088,1577,1903
+t=10 s | HR: NO FINGER IR=937 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.8 C RH=66.4% WB=23.0 C | Gas=WARMUP 890s MQ4=3100 MQ7=2088 MQ2=1903 mV
+t=11 s | HR: NO FINGER IR=701 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.8 C RH=66.4% WB=23.0 C | Gas=WARMUP 889s MQ4=3091 MQ7=2076 MQ2=1886 mV
+t=12 s | HR: NO FINGER IR=942 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.8 C RH=66.4% WB=23.0 C | Gas=WARMUP 888s MQ4=3086 MQ7=2075 MQ2=1890 mV
+t=13 s | HR: NO FINGER IR=694 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.7 C RH=66.5% WB=22.9 C | Gas=WARMUP 887s MQ4=3073 MQ7=2063 MQ2=1875 mV
+t=14 s | HR: NO FINGER IR=876 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.7 C RH=66.5% WB=22.9 C | Gas=WARMUP 886s MQ4=3065 MQ7=2061 MQ2=1878 mV
+MQ,15,2960,2565,3088,1727,2080,1572,1893
+t=15 s | HR: NO FINGER IR=700 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.3% WB=22.9 C | Gas=WARMUP 885s MQ4=3088 MQ7=2080 MQ2=1893 mV
+t=16 s | HR: NO FINGER IR=932 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.7 C RH=66.3% WB=22.9 C | Gas=WARMUP 884s MQ4=3103 MQ7=2090 MQ2=1903 mV
+t=17 s | HR: NO FINGER IR=736 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.7 C RH=66.3% WB=22.9 C | Gas=WARMUP 883s MQ4=3093 MQ7=2085 MQ2=1895 mV
+t=18 s | HR: NO FINGER IR=955 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.3% WB=22.9 C | Gas=WARMUP 882s MQ4=3111 MQ7=2105 MQ2=1918 mV
+t=19 s | HR: NO FINGER IR=700 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.3% WB=22.9 C | Gas=WARMUP 881s MQ4=3090 MQ7=2086 MQ2=1900 mV
+MQ,20,2966,2579,3111,1743,2103,1585,1911
+t=20 s | HR: NO FINGER IR=890 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.3% WB=22.9 C | Gas=WARMUP 880s MQ4=3111 MQ7=2103 MQ2=1911 mV
+t=21 s | HR: NO FINGER IR=696 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.3% WB=22.9 C | Gas=WARMUP 879s MQ4=3121 MQ7=2100 MQ2=1913 mV
+t=22 s | HR: NO FINGER IR=841 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.3% WB=22.9 C | Gas=WARMUP 878s MQ4=3101 MQ7=2088 MQ2=1900 mV
+t=23 s | HR: NO FINGER IR=765 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.3% WB=22.9 C | Gas=WARMUP 877s MQ4=3105 MQ7=2095 MQ2=1906 mV
+t=24 s | HR: NO FINGER IR=943 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.7 C RH=66.3% WB=22.9 C | Gas=WARMUP 876s MQ4=3113 MQ7=2103 MQ2=1915 mV
+MQ,25,2959,2580,3105,1741,2095,1586,1908
+t=25 s | HR: NO FINGER IR=759 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.8 C RH=66.1% WB=23.0 C | Gas=WARMUP 875s MQ4=3105 MQ7=2095 MQ2=1908 mV
+t=26 s | HR: NO FINGER IR=909 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.8 C RH=66.1% WB=23.0 C | Gas=WARMUP 874s MQ4=3105 MQ7=2095 MQ2=1915 mV
+t=27 s | HR: NO FINGER IR=695 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.8 C RH=66.1% WB=23.0 C | Gas=WARMUP 873s MQ4=3115 MQ7=2100 MQ2=1915 mV
+t=28 s | HR: NO FINGER IR=856 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.8 C RH=66.1% WB=23.0 C | Gas=WARMUP 872s MQ4=3101 MQ7=2091 MQ2=1905 mV
+t=29 s | HR: NO FINGER IR=716 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.8 C RH=66.1% WB=23.0 C | Gas=WARMUP 871s MQ4=3085 MQ7=2083 MQ2=1898 mV
+MQ,30,2964,2562,3088,1728,2083,1574,1896
+t=30 s | HR: NO FINGER IR=811 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.2% WB=22.9 C | Gas=WARMUP 870s MQ4=3088 MQ7=2083 MQ2=1896 mV
+t=31 s | HR: NO FINGER IR=769 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.2% WB=22.9 C | Gas=WARMUP 869s MQ4=3101 MQ7=2090 MQ2=1900 mV
+t=32 s | HR: NO FINGER IR=883 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.2% WB=22.9 C | Gas=WARMUP 868s MQ4=2955 MQ7=1926 MQ2=1736 mV
+t=33 s | HR: NO FINGER IR=693 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.2% WB=22.9 C | Gas=WARMUP 867s MQ4=2938 MQ7=1895 MQ2=1708 mV
+t=34 s | HR: NO FINGER IR=1409 | Skin: NO CONTACT (sensor=28.89 C) | Ambient=27.7 C RH=66.2% WB=22.9 C | Gas=WARMUP 866s MQ4=2935 MQ7=1903 MQ2=1713 mV
+MQ,35,2964,2634,3176,1807,2178,1656,1996
+t=35 s | HR: NO FINGER IR=1597 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.7 C RH=66.2% WB=22.9 C | Gas=WARMUP 865s MQ4=3176 MQ7=2178 MQ2=1996 mV
+t=36 s | HR: NO FINGER IR=1376 | Skin: NO CONTACT (sensor=28.90 C) | Ambient=27.7 C RH=66.2% WB=22.9 C | Gas=WARMUP 864s MQ4=3191 MQ7=2170 MQ2=1986 mV
+t=37 s | HR: NO FINGER IR=1388 | Skin: NO CONTACT (sensor=28.91 C) | Ambient=27.7 C RH=66.2% WB=22.9 C | Gas=WARMUP 863s MQ4=3280 MQ7=2265 MQ2=2086 mV
+t=38 s | HR: NO FINGER IR=1515 | Skin: NO CONTACT (sensor=28.91 C) | Ambient=27.7 C RH=66.3% WB=22.9 C | Gas=WARMUP 862s MQ4=3225 MQ7=2211 MQ2=2033 mV
+
+--- NIRVA firmware freeze 1b: MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2 + Bio/WB Alarms ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+Build: WRIST=1 GAS=1 (this board)
+BOOT: i2c bus clear + scan
+I2C scan...
+  found 0x49 (HAL 0x92)
+  found 0x57 (HAL 0xAE)
+BOOT: ppg init
+BOOT: tmp117
+TMP117 OK at 0x49, ID=0x0117, config=0x0220
+BOOT: max30102
+Part ID = 0x15 (expect 0x15)
+MAX30102 OK
+Register dump:
+  reg 0x00 = 0x00
+  reg 0x04 = 0x00
+  reg 0x05 = 0x00
+  reg 0x06 = 0x00
+  reg 0x08 = 0x5F
+  reg 0x09 = 0x03
+  reg 0x0A = 0x27
+  reg 0x0C = 0x24
+  reg 0x0D = 0x24
+BOOT: dht11
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10034 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+BOOT: gas
+MQ ready: PA0=MQ4 PA1=MQ7 PA3=MQ2, baseline AUTO (captured after warm-up, key b = again), outputs ON, warm-up 900 s, N-of-M 3 of 5
+MQ_HDR,t_s,vdd_mv,mq4_raw,mq4_ao_mv,mq7_raw,mq7_ao_mv,mq2_raw,mq2_ao_mv
+BOOT: buttons + oled
+OLED OK at 0x3C on I2C2 (PB10 SCL, PB11 SDA)
+Buttons: ACK=PB8 PAGE=PB9 TEST=PA4 ON/OFF=PA5 (to GND, pressed = LOW)
+Entering main loop. Keys: m = mark, b = baseline, a = ack, s = self-test, x = watchdog test, 1-6 = FAKE gas, 7 = FAKE HR, 8 = FAKE skin, 9 = FAKE wet-bulb, 0 = clear
+SELFTEST,t_ms=323,src=boot,vdd=0,raw=0/0/0,gasfault=0x00,max=1,tmp117=1,dht=0,oled=1,latched=0
+Watchdog ON, timeout about 4000 ms
+t=1 s | HR: NO FINGER IR=1331 | Skin: NO CONTACT (sensor=28.92 C) | Ambient: WAITING | Gas=WARMUP 899s MQ4=3208 MQ7=2213 MQ2=2036 mV
+t=2 s | HR: NO FINGER IR=1119 | Skin: NO CONTACT (sensor=28.93 C) | Ambient: WAITING | Gas=WARMUP 898s MQ4=3221 MQ7=2223 MQ2=2045 mV
+t=3 s | HR: NO FINGER IR=1075 | Skin: NO CONTACT (sensor=28.93 C) | Ambient=27.7 C RH=66.5% WB=22.9 C | Gas=WARMUP 897s MQ4=3203 MQ7=2196 MQ2=2016 mV
+t=4 s | HR: NO FINGER IR=859 | Skin: NO CONTACT (sensor=28.93 C) | Ambient=27.7 C RH=66.5% WB=22.9 C | Gas=WARMUP 896s MQ4=3201 MQ7=2195 MQ2=2018 mV
+MQ,5,2953,2664,3200,1828,2195,1682,2020
+t=5 s | HR: NO FINGER IR=1040 | Skin: NO CONTACT (sensor=28.93 C) | Ambient=27.7 C RH=67.3% WB=23.0 C | Gas=WARMUP 895s MQ4=3200 MQ7=2195 MQ2=2020 mV
+t=6 s | HR: NO FINGER IR=873 | Skin: NO CONTACT (sensor=28.93 C) | Ambient=27.7 C RH=67.3% WB=23.0 C | Gas=WARMUP 894s MQ4=3208 MQ7=2203 MQ2=2030 mV
+t=7 s | HR: NO FINGER IR=1089 | Skin: NO CONTACT (sensor=28.93 C) | Ambient=27.7 C RH=67.3% WB=23.0 C | Gas=WARMUP 893s MQ4=3195 MQ7=2195 MQ2=2023 mV
+t=8 s | HR: NO FINGER IR=894 | Skin: NO CONTACT (sensor=28.93 C) | Ambient=27.7 C RH=67.4% WB=23.1 C | Gas=WARMUP 892s MQ4=3205 MQ7=2203 MQ2=2030 mV
+t=9 s | HR: NO FINGER IR=1068 | Skin: NO CONTACT (sensor=28.94 C) | Ambient=27.7 C RH=67.4% WB=23.1 C | Gas=WARMUP 891s MQ4=3186 MQ7=2191 MQ2=2020 mV
+MQ,10,2966,2658,3206,1824,2200,1682,2028
+t=10 s | HR: NO FINGER IR=853 | Skin: NO CONTACT (sensor=28.94 C) | Ambient=27.8 C RH=67.4% WB=23.2 C | Gas=WARMUP 890s MQ4=3206 MQ7=2200 MQ2=2028 mV
+t=11 s | HR: NO FINGER IR=1040 | Skin: NO CONTACT (sensor=28.94 C) | Ambient=27.8 C RH=67.4% WB=23.2 C | Gas=WARMUP 889s MQ4=3201 MQ7=2193 MQ2=2023 mV
+t

@@ -1,0 +1,2199 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.19 18:24:37 =~=~=~=~=~=~=~=~=~=~=~=
+MQ,45,3259,283,375
+t=45 s | Gas=WARMUP 855s MQ7=375 mV (raw=283, Vdd=3259)
+t=46 s | Gas=WARMUP 854s MQ7=376 mV (raw=285, Vdd=3261)
+t=47 s | Gas=WARMUP 853s MQ7=378 mV (raw=286, Vdd=3259)
+t=48 s | Gas=WARMUP 852s MQ7=381 mV (raw=289, Vdd=3259)
+t=49 s | Gas=WARMUP 851s MQ7=375 mV (raw=283, Vdd=3259)
+MQ,50,3261,284,376
+t=50 s | Gas=WARMUP 850s MQ7=376 mV (raw=284, Vdd=3261)
+
+--- NIRVA MQ7-ONLY lab test: PA1=MQ7 ONLY (MQ4/MQ2/MAX30102/TMP117/DHT11 disabled) ---
+Reset flags: POR=0 PIN=1 SW=0 IWDG=0 WWDG=0
+BOOT: mq7 init
+MQ7-ONLY ready: PA1=MQ7 (div 6/10), baseline AUTO (captured after warm-up, key b = again), outputs ON, warm-up 900 s, N-of-M 3 of 5
+MQ_HDR,t_s,vdd_mv,mq7_raw,mq7_ao_mv
+BOOT: buttons + oled
+OLED OK at 0x3C on I2C2 (PB10 SCL, PB11 SDA)
+Buttons: ACK=PB8 PAGE=PB9 TEST=PA4 ON/OFF=PA5 (to GND, pressed = LOW)
+Entering main loop. Keys: m = MARK exposure, b = re-capture 60 s clean-air baseline
+SELFTEST,t_ms=201,src=boot,vdd=0,mq7_raw=0,mq7_ao=0,gasfault=0x00,oled=1,latched=0
+Watchdog ON, timeout about 4000 ms
+t=1 s | Gas=WARMUP 899s MQ7=381 mV (raw=288, Vdd=3261)
+t=2 s | Gas=WARMUP 898s MQ7=376 mV (raw=285, Vdd=3261)
+t=3 s | Gas=WARMUP 897s MQ7=380 mV (raw=287, Vdd=3261)
+t=4 s | Gas=WARMUP 896s MQ7=378 mV (raw=286, Vdd=3261)
+MQ,5,3259,282,373
+t=5 s | Gas=WARMUP 895s MQ7=373 mV (raw=282, Vdd=3259)
+t=6 s | Gas=WARMUP 894s MQ7=370 mV (raw=279, Vdd=3265)
+t=7 s | Gas=WARMUP 893s MQ7=380 mV (raw=287, Vdd=3261)
+t=8 s | Gas=WARMUP 892s MQ7=381 mV (raw=288, Vdd=3263)
+t=9 s | Gas=WARMUP 891s MQ7=383 mV (raw=289, Vdd=3263)
+MQ,10,3261,287,380
+t=10 s | Gas=WARMUP 890s MQ7=380 mV (raw=287, Vdd=3261)
+t=11 s | Gas=WARMUP 889s MQ7=380 mV (raw=287, Vdd=3261)
+t=12 s | Gas=WARMUP 888s MQ7=381 mV (raw=288, Vdd=3261)
+t=13 s | Gas=WARMUP 887s MQ7=383 mV (raw=289, Vdd=3261)
+t=14 s | Gas=WARMUP 886s MQ7=381 mV (raw=289, Vdd=3259)
+MQ,15,3263,286,378
+t=15 s | Gas=WARMUP 885s MQ7=378 mV (raw=286, Vdd=3263)
+t=16 s | Gas=WARMUP 884s MQ7=383 mV (raw=290, Vdd=3261)
+t=17 s | Gas=WARMUP 883s MQ7=371 mV (raw=280, Vdd=3263)
+t=18 s | Gas=WARMUP 882s MQ7=383 mV (raw=289, Vdd=3261)
+t=19 s | Gas=WARMUP 881s MQ7=395 mV (raw=298, Vdd=3263)
+MQ,20,3259,292,386
+t=20 s | Gas=WARMUP 880s MQ7=386 mV (raw=292, Vdd=3259)
+t=21 s | Gas=WARMUP 879s MQ7=376 mV (raw=284, Vdd=3261)
+t=22 s | Gas=WARMUP 878s MQ7=385 mV (raw=291, Vdd=3263)
+t=23 s | Gas=WARMUP 877s MQ7=385 mV (raw=290, Vdd=3263)
+t=24 s | Gas=WARMUP 876s MQ7=386 mV (raw=292, Vdd=3261)
+MQ,25,3259,290,383
+t=25 s | Gas=WARMUP 875s MQ7=383 mV (raw=290, Vdd=3259)
+t=26 s | Gas=WARMUP 874s MQ7=386 mV (raw=292, Vdd=3261)
+t=27 s | Gas=WARMUP 873s MQ7=385 mV (raw=291, Vdd=3261)
+t=28 s | Gas=WARMUP 872s MQ7=385 mV (raw=290, Vdd=3263)
+t=29 s | Gas=WARMUP 871s MQ7=388 mV (raw=293, Vdd=3263)
+MQ,30,3261,290,383
+t=30 s | Gas=WARMUP 870s MQ7=383 mV (raw=290, Vdd=3261)
+t=31 s | Gas=WARMUP 869s MQ7=383 mV (raw=289, Vdd=3261)
+t=32 s | Gas=WARMUP 868s MQ7=385 mV (raw=290, Vdd=3263)
+t=33 s | Gas=WARMUP 867s MQ7=378 mV (raw=286, Vdd=3263)
+t=34 s | Gas=WARMUP 866s MQ7=386 mV (raw=292, Vdd=3259)
+MQ,35,3263,289,383
+t=35 s | Gas=WARMUP 865s MQ7=383 mV (raw=289, Vdd=3263)
+t=36 s | Gas=WARMUP 864s MQ7=380 mV (raw=287, Vdd=3263)
+t=37 s | Gas=WARMUP 863s MQ7=383 mV (raw=289, Vdd=3261)
+t=38 s | Gas=WARMUP 862s MQ7=385 mV (raw=291, Vdd=3261)
+t=39 s | Gas=WARMUP 861s MQ7=383 mV (raw=289, Vdd=3261)
+MQ,40,3261,289,383
+t=40 s | Gas=WARMUP 860s MQ7=383 mV (raw=289, Vdd=3261)
+t=41 s | Gas=WARMUP 859s MQ7=383 mV (raw=290, Vdd=3261)
+t=42 s | Gas=WARMUP 858s MQ7=386 mV (raw=292, Vdd=3261)
+t=43 s | Gas=WARMUP 857s MQ7=391 mV (raw=296, Vdd=3261)
+t=44 s | Gas=WARMUP 856s MQ7=385 mV (raw=291, Vdd=3261)
+MQ,45,3268,288,381
+t=45 s | Gas=WARMUP 855s MQ7=381 mV (raw=288, Vdd=3268)
+t=46 s | Gas=WARMUP 854s MQ7=383 mV (raw=290, Vdd=3261)
+t=47 s | Gas=WARMUP 853s MQ7=388 mV (raw=293, Vdd=3261)
+t=48 s | Gas=WARMUP 852s MQ7=391 mV (raw=296, Vdd=3261)
+t=49 s | Gas=WARMUP 851s MQ7=396 mV (raw=300, Vdd=3261)
+MQ,50,3261,292,386
+t=50 s | Gas=WARMUP 850s MQ7=386 mV (raw=292, Vdd=3261)
+t=51 s | Gas=WARMUP 849s MQ7=390 mV (raw=295, Vdd=3261)
+t=52 s | Gas=WARMUP 848s MQ7=386 mV (raw=292, Vdd=3265)
+t=53 s | Gas=WARMUP 847s MQ7=385 mV (raw=290, Vdd=3263)
+t=54 s | Gas=WARMUP 846s MQ7=383 mV (raw=290, Vdd=3261)
+MQ,55,3261,292,386
+t=55 s | Gas=WARMUP 845s MQ7=386 mV (raw=292, Vdd=3261)
+t=56 s | Gas=WARMUP 844s MQ7=390 mV (raw=295, Vdd=3261)
+t=57 s | Gas=WARMUP 843s MQ7=388 mV (raw=294, Vdd=3259)
+t=58 s | Gas=WARMUP 842s MQ7=388 mV (raw=293, Vdd=3265)
+t=59 s | Gas=WARMUP 841s MQ7=386 mV (raw=292, Vdd=3259)
+MQ,60,3261,295,390
+MQ1M,min=1,vdd=3261 | MQ7 mean=383 min=370 max=396
+t=60 s | Gas=WARMUP 840s MQ7=390 mV (raw=295, Vdd=3261)
+t=61 s | Gas=WARMUP 839s MQ7=373 mV (raw=282, Vdd=3261)
+t=62 s | Gas=WARMUP 838s MQ7=386 mV (raw=292, Vdd=3261)
+t=63 s | Gas=WARMUP 837s MQ7=386 mV (raw=292, Vdd=3263)
+t=64 s | Gas=WARMUP 836s MQ7=388 mV (raw=293, Vdd=3261)
+MQ,65,3261,293,388
+t=65 s | Gas=WARMUP 835s MQ7=388 mV (raw=293, Vdd=3261)
+t=66 s | Gas=WARMUP 834s MQ7=388 mV (raw=294, Vdd=3259)
+t=67 s | Gas=WARMUP 833s MQ7=383 mV (raw=289, Vdd=3265)
+t=68 s | Gas=WARMUP 832s MQ7=388 mV (raw=293, Vdd=3263)
+t=69 s | Gas=WARMUP 831s MQ7=393 mV (raw=297, Vdd=3261)
+MQ,70,3259,296,391
+t=70 s | Gas=WARMUP 830s MQ7=391 mV (raw=296, Vdd=3259)
+t=71 s | Gas=WARMUP 829s MQ7=386 mV (raw=292, Vdd=3261)
+t=72 s | Gas=WARMUP 828s MQ7=390 mV (raw=294, Vdd=3261)
+t=73 s | Gas=WARMUP 827s MQ7=381 mV (raw=289, Vdd=3259)
+t=74 s | Gas=WARMUP 826s MQ7=383 mV (raw=290, Vdd=3261)
+MQ,75,3261,289,383
+t=75 s | Gas=WARMUP 825s MQ7=383 mV (raw=289, Vdd=3261)
+t=76 s | Gas=WARMUP 824s MQ7=381 mV (raw=289, Vdd=3259)
+t=77 s | Gas=WARMUP 823s MQ7=391 mV (raw=295, Vdd=3263)
+t=78 s | Gas=WARMUP 822s MQ7=381 mV (raw=288, Vdd=3263)
+t=79 s | Gas=WARMUP 821s MQ7=381 mV (raw=288, Vdd=3263)
+MQ,80,3261,280,370
+t=80 s | Gas=WARMUP 820s MQ7=370 mV (raw=280, Vdd=3261)
+t=81 s | Gas=WARMUP 819s MQ7=381 mV (raw=288, Vdd=3261)
+t=82 s | Gas=WARMUP 818s MQ7=378 mV (raw=286, Vdd=3259)
+t=83 s | Gas=WARMUP 817s MQ7=383 mV (raw=289, Vdd=3261)
+t=84 s | Gas=WARMUP 816s MQ7=380 mV (raw=287, Vdd=3259)
+MQ,85,3261,285,376
+t=85 s | Gas=WARMUP 815s MQ7=376 mV (raw=285, Vdd=3261)
+t=86 s | Gas=WARMUP 814s MQ7=386 mV (raw=292, Vdd=3259)
+t=87 s | Gas=WARMUP 813s MQ7=391 mV (raw=296, Vdd=3259)
+t=88 s | Gas=WARMUP 812s MQ7=383 mV (raw=289, Vdd=3261)
+t=89 s | Gas=WARMUP 811s MQ7=375 mV (raw=283, Vdd=3261)
+MQ,90,3261,290,383
+t=90 s | Gas=WARMUP 810s MQ7=383 mV (raw=290, Vdd=3261)
+t=91 s | Gas=WARMUP 809s MQ7=381 mV (raw=288, Vdd=3261)
+t=92 s | Gas=WARMUP 808s MQ7=383 mV (raw=289, Vdd=3263)
+t=93 s | Gas=WARMUP 807s MQ7=383 mV (raw=289, Vdd=3261)
+t=94 s | Gas=WARMUP 806s MQ7=376 mV (raw=284, Vdd=3263)
+MQ,95,3259,292,386
+t=95 s | Gas=WARMUP 805s MQ7=386 mV (raw=292, Vdd=3259)
+t=96 s | Gas=WARMUP 804s MQ7=383 mV (raw=289, Vdd=3263)
+t=97 s | Gas=WARMUP 803s MQ7=385 mV (raw=291, Vdd=3259)
+t=98 s | Gas=WARMUP 802s MQ7=383 mV (raw=289, Vdd=3261)
+t=99 s | Gas=WARMUP 801s MQ7=380 mV (raw=287, Vdd=3263)
+MQ,100,3263,283,375
+t=100 s | Gas=WARMUP 800s MQ7=375 mV (raw=283, Vdd=3263)
+t=101 s | Gas=WARMUP 799s MQ7=380 mV (raw=287, Vdd=3261)
+t=102 s | Gas=WARMUP 798s MQ7=390 mV (raw=294, Vdd=3261)
+t=103 s | Gas=WARMUP 797s MQ7=383 mV (raw=290, Vdd=3259)
+t=104 s | Gas=WARMUP 796s MQ7=378 mV (raw=286, Vdd=3263)
+MQ,105,3261,289,383
+t=105 s | Gas=WARMUP 795s MQ7=383 mV (raw=289, Vdd=3261)
+t=106 s | Gas=WARMUP 794s MQ7=380 mV (raw=287, Vdd=3259)
+t=107 s | Gas=WARMUP 793s MQ7=390 mV (raw=294, Vdd=3261)
+t=108 s | Gas=WARMUP 792s MQ7=378 mV (raw=286, Vdd=3261)
+t=109 s | Gas=WARMUP 791s MQ7=373 mV (raw=282, Vdd=3263)
+MQ,110,3261,285,376
+t=110 s | Gas=WARMUP 790s MQ7=376 mV (raw=285, Vdd=3261)
+t=111 s | Gas=WARMUP 789s MQ7=381 mV (raw=288, Vdd=3263)
+t=112 s | Gas=WARMUP 788s MQ7=378 mV (raw=286, Vdd=3261)
+t=113 s | Gas=WARMUP 787s MQ7=371 mV (raw=280, Vdd=3263)
+t=114 s | Gas=WARMUP 786s MQ7=381 mV (raw=288, Vdd=3263)
+MQ,115,3261,294,390
+t=115 s | Gas=WARMUP 785s MQ7=390 mV (raw=294, Vdd=3261)
+t=116 s | Gas=WARMUP 784s MQ7=375 mV (raw=283, Vdd=3261)
+t=117 s | Gas=WARMUP 783s MQ7=383 mV (raw=289, Vdd=3261)
+t=118 s | Gas=WARMUP 782s MQ7=383 mV (raw=290, Vdd=3261)
+t=119 s | Gas=WARMUP 781s MQ7=380 mV (raw=287, Vdd=3261)
+MQ,120,3263,285,378
+MQ1M,min=2,vdd=3263 | MQ7 mean=382 min=370 max=393
+t=120 s | Gas=WARMUP 780s MQ7=378 mV (raw=285, Vdd=3263)
+t=121 s | Gas=WARMUP 779s MQ7=383 mV (raw=289, Vdd=3261)
+t=122 s | Gas=WARMUP 778s MQ7=381 mV (raw=288, Vdd=3261)
+t=123 s | Gas=WARMUP 777s MQ7=380 mV (raw=287, Vdd=3263)
+t=124 s | Gas=WARMUP 776s MQ7=388 mV (raw=293, Vdd=3261)
+MQ,125,3261,287,380
+t=125 s | Gas=WARMUP 775s MQ7=380 mV (raw=287, Vdd=3261)
+t=126 s | Gas=WARMUP 774s MQ7=373 mV (raw=282, Vdd=3263)
+t=127 s | Gas=WARMUP 773s MQ7=380 mV (raw=287, Vdd=3263)
+t=128 s | Gas=WARMUP 772s MQ7=371 mV (raw=281, Vdd=3259)
+t=129 s | Gas=WARMUP 771s MQ7=378 mV (raw=286, Vdd=3261)
+MQ,130,3263,285,378
+t=130 s | Gas=WARMUP 770s MQ7=378 mV (raw=285, Vdd=3263)
+t=131 s | Gas=WARMUP 769s MQ7=373 mV (raw=282, Vdd=3261)
+t=132 s | Gas=WARMUP 768s MQ7=378 mV (raw=286, Vdd=3261)
+t=133 s | Gas=WARMUP 767s MQ7=376 mV (raw=284, Vdd=3265)
+t=134 s | Gas=WARMUP 766s MQ7=376 mV (raw=285, Vdd=3261)
+MQ,135,3263,286,378
+t=135 s | Gas=WARMUP 765s MQ7=378 mV (raw=286, Vdd=3263)
+t=136 s | Gas=WARMUP 764s MQ7=391 mV (raw=296, Vdd=3261)
+t=137 s | Gas=WARMUP 763s MQ7=378 mV (raw=286, Vdd=3261)
+t=138 s | Gas=WARMUP 762s MQ7=376 mV (raw=284, Vdd=3261)
+t=139 s | Gas=WARMUP 761s MQ7=380 mV (raw=287, Vdd=3261)
+MQ,140,3261,287,380
+t=140 s | Gas=WARMUP 760s MQ7=380 mV (raw=287, Vdd=3261)
+t=141 s | Gas=WARMUP 759s MQ7=380 mV (raw=287, Vdd=3261)
+t=142 s | Gas=WARMUP 758s MQ7=378 mV (raw=286, Vdd=3263)
+t=143 s | Gas=WARMUP 757s MQ7=378 mV (raw=286, Vdd=3263)
+t=144 s | Gas=WARMUP 756s MQ7=378 mV (raw=286, Vdd=3263)
+MQ,145,3259,287,380
+t=145 s | Gas=WARMUP 755s MQ7=380 mV (raw=287, Vdd=3259)
+t=146 s | Gas=WARMUP 754s MQ7=378 mV (raw=286, Vdd=3263)
+t=147 s | Gas=WARMUP 753s MQ7=378 mV (raw=285, Vdd=3263)
+t=148 s | Gas=WARMUP 752s MQ7=378 mV (raw=286, Vdd=3261)
+t=149 s | Gas=WARMUP 751s MQ7=376 mV (raw=284, Vdd=3265)
+MQ,150,3261,286,378
+t=150 s | Gas=WARMUP 750s MQ7=378 mV (raw=286, Vdd=3261)
+t=151 s | Gas=WARMUP 749s MQ7=376 mV (raw=285, Vdd=3261)
+t=152 s | Gas=WARMUP 748s MQ7=373 mV (raw=282, Vdd=3261)
+t=153 s | Gas=WARMUP 747s MQ7=380 mV (raw=287, Vdd=3263)
+t=154 s | Gas=WARMUP 746s MQ7=380 mV (raw=287, Vdd=3261)
+MQ,155,3261,289,383
+t=155 s | Gas=WARMUP 745s MQ7=383 mV (raw=289, Vdd=3261)
+t=156 s | Gas=WARMUP 744s MQ7=380 mV (raw=287, Vdd=3263)
+t=157 s | Gas=WARMUP 743s MQ7=373 mV (raw=282, Vdd=3265)
+t=158 s | Gas=WARMUP 742s MQ7=386 mV (raw=292, Vdd=3261)
+t=159 s | Gas=WARMUP 741s MQ7=378 mV (raw=286, Vdd=3259)
+MQ,160,3263,283,375
+t=160 s | Gas=WARMUP 740s MQ7=375 mV (raw=283, Vdd=3263)
+t=161 s | Gas=WARMUP 739s MQ7=380 mV (raw=287, Vdd=3261)
+t=162 s | Gas=WARMUP 738s MQ7=375 mV (raw=284, Vdd=3259)
+t=163 s | Gas=WARMUP 737s MQ7=381 mV (raw=288, Vdd=3261)
+t=164 s | Gas=WARMUP 736s MQ7=390 mV (raw=294, Vdd=3263)
+MQ,165,3259,286,378
+t=165 s | Gas=WARMUP 735s MQ7=378 mV (raw=286, Vdd=3259)
+t=166 s | Gas=WARMUP 734s MQ7=378 mV (raw=285, Vdd=3263)
+t=167 s | Gas=WARMUP 733s MQ7=388 mV (raw=294, Vdd=3259)
+t=168 s | Gas=WARMUP 732s MQ7=375 mV (raw=283, Vdd=3261)
+t=169 s | Gas=WARMUP 731s MQ7=383 mV (raw=289, Vdd=3261)
+MQ,170,3263,287,380
+t=170 s | Gas=WARMUP 730s MQ7=380 mV (raw=287, Vdd=3263)
+t=171 s | Gas=WARMUP 729s MQ7=373 mV (raw=282, Vdd=3259)
+t=172 s | Gas=WARMUP 728s MQ7=385 mV (raw=290, Vdd=3263)
+t=173 s | Gas=WARMUP 727s MQ7=371 mV (raw=281, Vdd=3263)
+t=174 s | Gas=WARMUP 726s MQ7=378 mV (raw=285, Vdd=3263)
+MQ,175,3263,286,378
+t=175 s | Gas=WARMUP 725s MQ7=378 mV (raw=286, Vdd=3263)
+t=176 s | Gas=WARMUP 724s MQ7=376 mV (raw=285, Vdd=3261)
+t=177 s | Gas=WARMUP 723s MQ7=383 mV (raw=290, Vdd=3261)
+t=178 s | Gas=WARMUP 722s MQ7=381 mV (raw=288, Vdd=3261)
+t=179 s | Gas=WARMUP 721s MQ7=376 mV (raw=284, Vdd=3261)
+MQ,180,3263,289,383
+MQ1M,min=3,vdd=3263 | MQ7 mean=378 min=371 max=391
+t=180 s | Gas=WARMUP 720s MQ7=383 mV (raw=289, Vdd=3263)
+t=181 s | Gas=WARMUP 719s MQ7=380 mV (raw=287, Vdd=3261)
+t=182 s | Gas=WARMUP 718s MQ7=378 mV (raw=286, Vdd=3261)
+t=183 s | Gas=WARMUP 717s MQ7=381 mV (raw=288, Vdd=3265)
+t=184 s | Gas=WARMUP 716s MQ7=380 mV (raw=287, Vdd=3261)
+MQ,185,3261,288,381
+t=185 s | Gas=WARMUP 715s MQ7=381 mV (raw=288, Vdd=3261)
+t=186 s | Gas=WARMUP 714s MQ7=381 mV (raw=288, Vdd=3261)
+t=187 s | Gas=WARMUP 713s MQ7=383 mV (raw=289, Vdd=3261)
+t=188 s | Gas=WARMUP 712s MQ7=381 mV (raw=288, Vdd=3261)
+t=189 s | Gas=WARMUP 711s MQ7=380 mV (raw=287, Vdd=3263)
+MQ,190,3261,291,385
+t=190 s | Gas=WARMUP 710s MQ7=385 mV (raw=291, Vdd=3261)
+t=191 s | Gas=WARMUP 709s MQ7=381 mV (raw=288, Vdd=3261)
+t=192 s | Gas=WARMUP 708s MQ7=385 mV (raw=291, Vdd=3261)
+t=193 s | Gas=WARMUP 707s MQ7=380 mV (raw=287, Vdd=3261)
+t=194 s | Gas=WARMUP 706s MQ7=383 mV (raw=289, Vdd=3261)
+MQ,195,3261,289,383
+t=195 s | Gas=WARMUP 705s MQ7=383 mV (raw=289, Vdd=3261)
+t=196 s | Gas=WARMUP 704s MQ7=381 mV (raw=288, Vdd=3259)
+t=197 s | Gas=WARMUP 703s MQ7=385 mV (raw=290, Vdd=3263)
+t=198 s | Gas=WARMUP 702s MQ7=388 mV (raw=293, Vdd=3261)
+t=199 s | Gas=WARMUP 701s MQ7=381 mV (raw=288, Vdd=3259)
+MQ,200,3261,292,386
+t=200 s | Gas=WARMUP 700s MQ7=386 mV (raw=292, Vdd=3261)
+t=201 s | Gas=WARMUP 699s MQ7=383 mV (raw=289, Vdd=3265)
+t=202 s | Gas=WARMUP 698s MQ7=386 mV (raw=292, Vdd=3259)
+t=203 s | Gas=WARMUP 697s MQ7=383 mV (raw=289, Vdd=3263)
+t=204 s | Gas=WARMUP 696s MQ7=380 mV (raw=287, Vdd=3265)
+MQ,205,3261,281,371
+t=205 s | Gas=WARMUP 695s MQ7=371 mV (raw=281, Vdd=3261)
+t=206 s | Gas=WARMUP 694s MQ7=380 mV (raw=287, Vdd=3259)
+t=207 s | Gas=WARMUP 693s MQ7=388 mV (raw=293, Vdd=3261)
+t=208 s | Gas=WARMUP 692s MQ7=380 mV (raw=287, Vdd=3261)
+t=209 s | Gas=WARMUP 691s MQ7=381 mV (raw=289, Vdd=3259)
+MQ,210,3261,289,383
+t=210 s | Gas=WARMUP 690s MQ7=383 mV (raw=289, Vdd=3261)
+t=211 s | Gas=WARMUP 689s MQ7=376 mV (raw=284, Vdd=3263)
+t=212 s | Gas=WARMUP 688s MQ7=383 mV (raw=290, Vdd=3259)
+t=213 s | Gas=WARMUP 687s MQ7=381 mV (raw=289, Vdd=3259)
+t=214 s | Gas=WARMUP 686s MQ7=381 mV (raw=288, Vdd=3259)
+MQ,215,3259,289,381
+t=215 s | Gas=WARMUP 685s MQ7=381 mV (raw=289, Vdd=3259)
+t=216 s | Gas=WARMUP 684s MQ7=376 mV (raw=285, Vdd=3259)
+t=217 s | Gas=WARMUP 683s MQ7=383 mV (raw=290, Vdd=3261)
+t=218 s | Gas=WARMUP 682s MQ7=380 mV (raw=287, Vdd=3259)
+t=219 s | Gas=WARMUP 681s MQ7=385 mV (raw=291, Vdd=3263)
+MQ,220,3261,287,380
+t=220 s | Gas=WARMUP 680s MQ7=380 mV (raw=287, Vdd=3261)
+t=221 s | Gas=WARMUP 679s MQ7=381 mV (raw=288, Vdd=3261)
+t=222 s | Gas=WARMUP 678s MQ7=383 mV (raw=289, Vdd=3261)
+t=223 s | Gas=WARMUP 677s MQ7=385 mV (raw=290, Vdd=3263)
+t=224 s | Gas=WARMUP 676s MQ7=390 mV (raw=295, Vdd=3261)
+MQ,225,3261,290,383
+t=225 s | Gas=WARMUP 675s MQ7=383 mV (raw=290, Vdd=3261)
+t=226 s | Gas=WARMUP 674s MQ7=383 mV (raw=290, Vdd=3261)
+t=227 s | Gas=WARMUP 673s MQ7=385 mV (raw=291, Vdd=3259)
+t=228 s | Gas=WARMUP 672s MQ7=385 mV (raw=291, Vdd=3261)
+t=229 s | Gas=WARMUP 671s MQ7=386 mV (raw=292, Vdd=3261)
+MQ,230,3263,289,383
+t=230 s | Gas=WARMUP 670s MQ7=383 mV (raw=289, Vdd=3263)
+t=231 s | Gas=WARMUP 669s MQ7=381 mV (raw=288, Vdd=3259)
+t=232 s | Gas=WARMUP 668s MQ7=383 mV (raw=289, Vdd=3261)
+t=233 s | Gas=WARMUP 667s MQ7=383 mV (raw=290, Vdd=3261)
+t=234 s | Gas=WARMUP 666s MQ7=381 mV (raw=289, Vdd=3259)
+MQ,235,3261,293,388
+t=235 s | Gas=WARMUP 665s MQ7=388 mV (raw=293, Vdd=3261)
+t=236 s | Gas=WARMUP 664s MQ7=393 mV (raw=297, Vdd=3261)
+t=237 s | Gas=WARMUP 663s MQ7=391 mV (raw=296, Vdd=3261)
+t=238 s | Gas=WARMUP 662s MQ7=380 mV (raw=287, Vdd=3261)
+t=239 s | Gas=WARMUP 661s MQ7=383 mV (raw=290, Vdd=3261)
+MQ,240,3261,292,386
+MQ1M,min=4,vdd=3261 | MQ7 mean=382 min=371 max=393
+t=240 s | Gas=WARMUP 660s MQ7=386 mV (raw=292, Vdd=3261)
+t=241 s | Gas=WARMUP 659s MQ7=388 mV (raw=293, Vdd=3263)
+t=242 s | Gas=WARMUP 658s MQ7=385 mV (raw=291, Vdd=3263)
+t=243 s | Gas=WARMUP 657s MQ7=381 mV (raw=288, Vdd=3261)
+t=244 s | Gas=WARMUP 656s MQ7=391 mV (raw=295, Vdd=3263)
+MQ,245,3261,295,390
+t=245 s | Gas=WARMUP 655s MQ7=390 mV (raw=295, Vdd=3261)
+t=246 s | Gas=WARMUP 654s MQ7=386 mV (raw=292, Vdd=3261)
+t=247 s | Gas=WARMUP 653s MQ7=390 mV (raw=295, Vdd=3259)
+t=248 s | Gas=WARMUP 652s MQ7=385 mV (raw=291, Vdd=3261)
+t=249 s | Gas=WARMUP 651s MQ7=378 mV (raw=286, Vdd=3261)
+MQ,250,3259,291,385
+t=250 s | Gas=WARMUP 650s MQ7=385 mV (raw=291, Vdd=3259)
+t=251 s | Gas=WARMUP 649s MQ7=393 mV (raw=297, Vdd=3263)
+t=252 s | Gas=WARMUP 648s MQ7=383 mV (raw=290, Vdd=3261)
+t=253 s | Gas=WARMUP 647s MQ7=386 mV (raw=292, Vdd=3263)
+t=254 s | Gas=WARMUP 646s MQ7=381 mV (raw=288, Vdd=3259)
+MQ,255,3259,285,376
+t=255 s | Gas=WARMUP 645s MQ7=376 mV (raw=285, Vdd=3259)
+t=256 s | Gas=WARMUP 644s MQ7=388 mV (raw=294, Vdd=3259)
+t=257 s | Gas=WARMUP 643s MQ7=383 mV (raw=290, Vdd=3259)
+t=258 s | Gas=WARMUP 642s MQ7=376 mV (raw=285, Vdd=3259)
+t=259 s | Gas=WARMUP 641s MQ7=386 mV (raw=292, Vdd=3259)
+MQ,260,3257,292,386
+t=260 s | Gas=WARMUP 640s MQ7=386 mV (raw=292, Vdd=3257)
+t=261 s | Gas=WARMUP 639s MQ7=381 mV (raw=288, Vdd=3257)
+t=262 s | Gas=WARMUP 638s MQ7=393 mV (raw=298, Vdd=3257)
+t=263 s | Gas=WARMUP 637s MQ7=383 mV (raw=290, Vdd=3257)
+t=264 s | Gas=WARMUP 636s MQ7=385 mV (raw=291, Vdd=3259)
+MQ,265,3259,292,386
+t=265 s | Gas=WARMUP 635s MQ7=386 mV (raw=292, Vdd=3259)
+t=266 s | Gas=WARMUP 634s MQ7=375 mV (raw=284, Vdd=3259)
+t=267 s | Gas=WARMUP 633s MQ7=383 mV (raw=290, Vdd=3259)
+t=268 s | Gas=WARMUP 632s MQ7=381 mV (raw=289, Vdd=3259)
+t=269 s | Gas=WARMUP 631s MQ7=381 mV (raw=289, Vdd=3259)
+MQ,270,3257,290,383
+t=270 s | Gas=WARMUP 630s MQ7=383 mV (raw=290, Vdd=3257)
+t=271 s | Gas=WARMUP 629s MQ7=391 mV (raw=296, Vdd=3257)
+t=272 s | Gas=WARMUP 628s MQ7=385 mV (raw=291, Vdd=3257)
+t=273 s | Gas=WARMUP 627s MQ7=386 mV (raw=292, Vdd=3259)
+t=274 s | Gas=WARMUP 626s MQ7=385 mV (raw=291, Vdd=3261)
+MQ,275,3259,291,385
+t=275 s | Gas=WARMUP 625s MQ7=385 mV (raw=291, Vdd=3259)
+t=276 s | Gas=WARMUP 624s MQ7=385 mV (raw=291, Vdd=3261)
+t=277 s | Gas=WARMUP 623s MQ7=383 mV (raw=290, Vdd=3257)
+t=278 s | Gas=WARMUP 622s MQ7=381 mV (raw=288, Vdd=3257)
+t=279 s | Gas=WARMUP 621s MQ7=383 mV (raw=290, Vdd=3261)
+MQ,280,3259,285,376
+t=280 s | Gas=WARMUP 620s MQ7=376 mV (raw=285, Vdd=3259)
+t=281 s | Gas=WARMUP 619s MQ7=385 mV (raw=291, Vdd=3259)
+t=282 s | Gas=WARMUP 618s MQ7=375 mV (raw=284, Vdd=3259)
+t=283 s | Gas=WARMUP 617s MQ7=385 mV (raw=291, Vdd=3259)
+t=284 s | Gas=WARMUP 616s MQ7=388 mV (raw=293, Vdd=3259)
+MQ,285,3259,292,386
+t=285 s | Gas=WARMUP 615s MQ7=386 mV (raw=292, Vdd=3259)
+t=286 s | Gas=WARMUP 614s MQ7=388 mV (raw=293, Vdd=3259)
+t=287 s | Gas=WARMUP 613s MQ7=385 mV (raw=291, Vdd=3259)
+t=288 s | Gas=WARMUP 612s MQ7=381 mV (raw=288, Vdd=3259)
+t=289 s | Gas=WARMUP 611s MQ7=385 mV (raw=291, Vdd=3259)
+MQ,290,3259,292,386
+t=290 s | Gas=WARMUP 610s MQ7=386 mV (raw=292, Vdd=3259)
+t=291 s | Gas=WARMUP 609s MQ7=386 mV (raw=292, Vdd=3259)
+t=292 s | Gas=WARMUP 608s MQ7=388 mV (raw=294, Vdd=3257)
+t=293 s | Gas=WARMUP 607s MQ7=386 mV (raw=293, Vdd=3257)
+t=294 s | Gas=WARMUP 606s MQ7=386 mV (raw=292, Vdd=3259)
+MQ,295,3257,305,403
+t=295 s | Gas=WARMUP 605s MQ7=403 mV (raw=305, Vdd=3257)
+t=296 s | Gas=WARMUP 604s MQ7=388 mV (raw=294, Vdd=3257)
+t=297 s | Gas=WARMUP 603s MQ7=375 mV (raw=283, Vdd=3259)
+t=298 s | Gas=WARMUP 602s MQ7=406 mV (raw=307, Vdd=3259)
+t=299 s | Gas=WARMUP 601s MQ7=380 mV (raw=287, Vdd=3257)
+MQ,300,3259,284,375
+MQ1M,min=5,vdd=3259 | MQ7 mean=384 min=375 max=406
+t=300 s | Gas=WARMUP 600s MQ7=375 mV (raw=284, Vdd=3259)
+t=301 s | Gas=WARMUP 599s MQ7=353 mV (raw=267, Vdd=3259)
+t=302 s | Gas=WARMUP 598s MQ7=378 mV (raw=286, Vdd=3259)
+t=303 s | Gas=WARMUP 597s MQ7=351 mV (raw=266, Vdd=3261)
+t=304 s | Gas=WARMUP 596s MQ7=350 mV (raw=264, Vdd=3259)
+MQ,305,3257,258,341
+t=305 s | Gas=WARMUP 595s MQ7=341 mV (raw=258, Vdd=3257)
+t=306 s | Gas=WARMUP 594s MQ7=350 mV (raw=265, Vdd=3259)
+t=307 s | Gas=WARMUP 593s MQ7=350 mV (raw=265, Vdd=3261)
+t=308 s | Gas=WARMUP 592s MQ7=356 mV (raw=270, Vdd=3259)
+t=309 s | Gas=WARMUP 591s MQ7=338 mV (raw=256, Vdd=3261)
+MQ,310,3259,267,353
+t=310 s | Gas=WARMUP 590s MQ7=353 mV (raw=267, Vdd=3259)
+t=311 s | Gas=WARMUP 589s MQ7=361 mV (raw=273, Vdd=3257)
+t=312 s | Gas=WARMUP 588s MQ7=383 mV (raw=290, Vdd=3259)
+t=313 s | Gas=WARMUP 587s MQ7=396 mV (raw=300, Vdd=3263)
+t=314 s | Gas=WARMUP 586s MQ7=388 mV (raw=293, Vdd=3259)
+MQ,315,3257,298,393
+t=315 s | Gas=WARMUP 585s MQ7=393 mV (raw=298, Vdd=3257)
+t=316 s | Gas=WARMUP 584s MQ7=393 mV (raw=297, Vdd=3263)
+t=317 s | Gas=WARMUP 583s MQ7=385 mV (raw=291, Vdd=3259)
+t=318 s | Gas=WARMUP 582s MQ7=375 mV (raw=283, Vdd=3259)
+t=319 s | Gas=WARMUP 581s MQ7=381 mV (raw=289, Vdd=3259)
+MQ,320,3259,288,381
+t=320 s | Gas=WARMUP 580s MQ7=381 mV (raw=288, Vdd=3259)
+t=321 s | Gas=WARMUP 579s MQ7=381 mV (raw=289, Vdd=3259)
+t=322 s | Gas=WARMUP 578s MQ7=326 mV (raw=247, Vdd=3259)
+t=323 s | Gas=WARMUP 577s MQ7=353 mV (raw=267, Vdd=3257)
+t=324 s | Gas=WARMUP 576s MQ7=370 mV (raw=280, Vdd=3261)
+MQ,325,3263,282,373
+t=325 s | Gas=WARMUP 575s MQ7=373 mV (raw=282, Vdd=3263)
+t=326 s | Gas=WARMUP 574s MQ7=348 mV (raw=263, Vdd=3257)
+t=327 s | Gas=WARMUP 573s MQ7=351 mV (raw=266, Vdd=3259)
+t=328 s | Gas=WARMUP 572s MQ7=350 mV (raw=265, Vdd=3257)
+t=329 s | Gas=WARMUP 571s MQ7=356 mV (raw=270, Vdd=3259)
+MQ,330,3259,268,355
+t=330 s | Gas=WARMUP 570s MQ7=355 mV (raw=268, Vdd=3259)
+t=331 s | Gas=WARMUP 569s MQ7=350 mV (raw=265, Vdd=3259)
+t=332 s | Gas=WARMUP 568s MQ7=350 mV (raw=264, Vdd=3259)
+t=333 s | Gas=WARMUP 567s MQ7=335 mV (raw=253, Vdd=3259)
+t=334 s | Gas=WARMUP 566s MQ7=335 mV (raw=253, Vdd=3257)
+MQ,335,3259,255,336
+t=335 s | Gas=WARMUP 565s MQ7=336 mV (raw=255, Vdd=3259)
+t=336 s | Gas=WARMUP 564s MQ7=326 mV (raw=247, Vdd=3259)
+t=337 s | Gas=WARMUP 563s MQ7=346 mV (raw=262, Vdd=3259)
+t=338 s | Gas=WARMUP 562s MQ7=348 mV (raw=263, Vdd=3259)
+t=339 s | Gas=WARMUP 561s MQ7=335 mV (raw=253, Vdd=3261)
+MQ,340,3257,244,323
+t=340 s | Gas=WARMUP 560s MQ7=323 mV (raw=244, Vdd=3257)
+t=341 s | Gas=WARMUP 559s MQ7=293 mV (raw=222, Vdd=3257)
+t=342 s | Gas=WARMUP 558s MQ7=300 mV (raw=227, Vdd=3259)
+t=343 s | Gas=WARMUP 557s MQ7=308 mV (raw=233, Vdd=3259)
+t=344 s | Gas=WARMUP 556s MQ7=305 mV (raw=230, Vdd=3259)
+MQ,345,3259,234,310
+t=345 s | Gas=WARMUP 555s MQ7=310 mV (raw=234, Vdd=3259)
+t=346 s | Gas=WARMUP 554s MQ7=306 mV (raw=232, Vdd=3259)
+t=347 s | Gas=WARMUP 553s MQ7=305 mV (raw=230, Vdd=3259)
+t=348 s | Gas=WARMUP 552s MQ7=310 mV (raw=234, Vdd=3261)
+t=349 s | Gas=WARMUP 551s MQ7=310 mV (raw=234, Vdd=3259)
+MQ,350,3259,233,308
+t=350 s | Gas=WARMUP 550s MQ7=308 mV (raw=233, Vdd=3259)
+t=351 s | Gas=WARMUP 549s MQ7=308 mV (raw=233, Vdd=3259)
+t=352 s | Gas=WARMUP 548s MQ7=305 mV (raw=230, Vdd=3259)
+t=353 s | Gas=WARMUP 547s MQ7=306 mV (raw=232, Vdd=3259)
+t=354 s | Gas=WARMUP 546s MQ7=305 mV (raw=231, Vdd=3259)
+MQ,355,3259,231,305
+t=355 s | Gas=WARMUP 545s MQ7=305 mV (raw=231, Vdd=3259)
+t=356 s | Gas=WARMUP 544s MQ7=310 mV (raw=235, Vdd=3259)
+t=357 s | Gas=WARMUP 543s MQ7=310 mV (raw=234, Vdd=3261)
+t=358 s | Gas=WARMUP 542s MQ7=306 mV (raw=232, Vdd=3259)
+t=359 s | Gas=WARMUP 541s MQ7=311 mV (raw=236, Vdd=3259)
+MQ,360,3259,247,326
+MQ1M,min=6,vdd=3259 | MQ7 mean=340 min=293 max=396
+t=360 s | Gas=WARMUP 540s MQ7=326 mV (raw=247, Vdd=3259)
+t=361 s | Gas=WARMUP 539s MQ7=310 mV (raw=235, Vdd=3259)
+t=362 s | Gas=WARMUP 538s MQ7=320 mV (raw=242, Vdd=3259)
+t=363 s | Gas=WARMUP 537s MQ7=311 mV (raw=235, Vdd=3261)
+t=364 s | Gas=WARMUP 536s MQ7=313 mV (raw=237, Vdd=3259)
+MQ,365,3259,238,315
+t=365 s | Gas=WARMUP 535s MQ7=315 mV (raw=238, Vdd=3259)
+t=366 s | Gas=WARMUP 534s MQ7=318 mV (raw=241, Vdd=3259)
+t=367 s | Gas=WARMUP 533s MQ7=308 mV (raw=233, Vdd=3259)
+t=368 s | Gas=WARMUP 532s MQ7=315 mV (raw=238, Vdd=3259)
+t=369 s | Gas=WARMUP 531s MQ7=315 mV (raw=238, Vdd=3259)
+MQ,370,3259,248,328
+t=370 s | Gas=WARMUP 530s MQ7=328 mV (raw=248, Vdd=3259)
+t=371 s | Gas=WARMUP 529s MQ7=325 mV (raw=246, Vdd=3261)
+t=372 s | Gas=WARMUP 528s MQ7=328 mV (raw=248, Vdd=3261)
+t=373 s | Gas=WARMUP 527s MQ7=350 mV (raw=265, Vdd=3257)
+t=374 s | Gas=WARMUP 526s MQ7=355 mV (raw=268, Vdd=3259)
+MQ,375,3263,262,346
+t=375 s | Gas=WARMUP 525s MQ7=346 mV (raw=262, Vdd=3263)
+t=376 s | Gas=WARMUP 524s MQ7=355 mV (raw=268, Vdd=3263)
+t=377 s | Gas=WARMUP 523s MQ7=360 mV (raw=272, Vdd=3259)
+t=378 s | Gas=WARMUP 522s MQ7=360 mV (raw=272, Vdd=3259)
+t=379 s | Gas=WARMUP 521s MQ7=363 mV (raw=275, Vdd=3259)
+MQ,380,3259,282,373
+t=380 s | Gas=WARMUP 520s MQ7=373 mV (raw=282, Vdd=3259)
+t=381 s | Gas=WARMUP 519s MQ7=371 mV (raw=281, Vdd=3259)
+t=382 s | Gas=WARMUP 518s MQ7=378 mV (raw=285, Vdd=3263)
+t=383 s | Gas=WARMUP 517s MQ7=376 mV (raw=284, Vdd=3261)
+t=384 s | Gas=WARMUP 516s MQ7=381 mV (raw=288, Vdd=3261)
+MQ,385,3261,291,385
+t=385 s | Gas=WARMUP 515s MQ7=385 mV (raw=291, Vdd=3261)
+t=386 s | Gas=WARMUP 514s MQ7=381 mV (raw=288, Vdd=3259)
+t=387 s | Gas=WARMUP 513s MQ7=380 mV (raw=287, Vdd=3259)
+t=388 s | Gas=WARMUP 512s MQ7=381 mV (raw=289, Vdd=3259)
+t=389 s | Gas=WARMUP 511s MQ7=381 mV (raw=289, Vdd=3259)
+MQ,390,3263,291,385
+t=390 s | Gas=WARMUP 510s MQ7=385 mV (raw=291, Vdd=3263)
+t=391 s | Gas=WARMUP 509s MQ7=386 mV (raw=292, Vdd=3259)
+t=392 s | Gas=WARMUP 508s MQ7=395 mV (raw=298, Vdd=3259)
+t=393 s | Gas=WARMUP 507s MQ7=388 mV (raw=293, Vdd=3259)
+t=394 s | Gas=WARMUP 506s MQ7=396 mV (raw=300, Vdd=3261)
+MQ,395,3259,294,388
+t=395 s | Gas=WARMUP 505s MQ7=388 mV (raw=294, Vdd=3259)
+t=396 s | Gas=WARMUP 504s MQ7=390 mV (raw=294, Vdd=3261)
+t=397 s | Gas=WARMUP 503s MQ7=391 mV (raw=296, Vdd=3259)
+t=398 s | Gas=WARMUP 502s MQ7=390 mV (raw=295, Vdd=3259)
+t=399 s | Gas=WARMUP 501s MQ7=386 mV (raw=292, Vdd=3261)
+MQ,400,3257,294,388
+t=400 s | Gas=WARMUP 500s MQ7=388 mV (raw=294, Vdd=3257)
+t=401 s | Gas=WARMUP 499s MQ7=390 mV (raw=295, Vdd=3261)
+t=402 s | Gas=WARMUP 498s MQ7=393 mV (raw=297, Vdd=3261)
+t=403 s | Gas=WARMUP 497s MQ7=390 mV (raw=295, Vdd=3257)
+t=404 s | Gas=WARMUP 496s MQ7=393 mV (raw=297, Vdd=3263)
+MQ,405,3259,293,388
+t=405 s | Gas=WARMUP 495s MQ7=388 mV (raw=293, Vdd=3259)
+t=406 s | Gas=WARMUP 494s MQ7=390 mV (raw=295, Vdd=3259)
+t=407 s | Gas=WARMUP 493s MQ7=395 mV (raw=298, Vdd=3261)
+t=408 s | Gas=WARMUP 492s MQ7=391 mV (raw=296, Vdd=3261)
+t=409 s | Gas=WARMUP 491s MQ7=408 mV (raw=308, Vdd=3261)
+MQ,410,3259,298,395
+t=410 s | Gas=WARMUP 490s MQ7=395 mV (raw=298, Vdd=3259)
+t=411 s | Gas=WARMUP 489s MQ7=393 mV (raw=297, Vdd=3259)
+t=412 s | Gas=WARMUP 488s MQ7=395 mV (raw=298, Vdd=3259)
+t=413 s | Gas=WARMUP 487s MQ7=391 mV (raw=296, Vdd=3259)
+t=414 s | Gas=WARMUP 486s MQ7=395 mV (raw=298, Vdd=3259)
+MQ,415,3259,300,396
+t=415 s | Gas=WARMUP 485s MQ7=396 mV (raw=300, Vdd=3259)
+t=416 s | Gas=WARMUP 484s MQ7=396 mV (raw=300, Vdd=3261)
+t=417 s | Gas=WARMUP 483s MQ7=391 mV (raw=296, Vdd=3257)
+t=418 s | Gas=WARMUP 482s MQ7=393 mV (raw=297, Vdd=3259)
+t=419 s | Gas=WARMUP 481s MQ7=396 mV (raw=300, Vdd=3259)
+MQ,420,3257,295,390
+MQ1M,min=7,vdd=3257 | MQ7 mean=370 min=308 max=408
+t=420 s | Gas=WARMUP 480s MQ7=390 mV (raw=295, Vdd=3257)
+t=421 s | Gas=WARMUP 479s MQ7=395 mV (raw=298, Vdd=3259)
+t=422 s | Gas=WARMUP 478s MQ7=400 mV (raw=302, Vdd=3259)
+t=423 s | Gas=WARMUP 477s MQ7=405 mV (raw=306, Vdd=3259)
+t=424 s | Gas=WARMUP 476s MQ7=401 mV (raw=303, Vdd=3261)
+MQ,425,3259,298,395
+t=425 s | Gas=WARMUP 475s MQ7=395 mV (raw=298, Vdd=3259)
+t=426 s | Gas=WARMUP 474s MQ7=398 mV (raw=301, Vdd=3261)
+t=427 s | Gas=WARMUP 473s MQ7=403 mV (raw=305, Vdd=3259)
+t=428 s | Gas=WARMUP 472s MQ7=395 mV (raw=299, Vdd=3259)
+t=429 s | Gas=WARMUP 471s MQ7=395 mV (raw=298, Vdd=3259)
+MQ,430,3261,299,396
+t=430 s | Gas=WARMUP 470s MQ7=396 mV (raw=299, Vdd=3261)
+t=431 s | Gas=WARMUP 469s MQ7=398 mV (raw=301, Vdd=3259)
+t=432 s | Gas=WARMUP 468s MQ7=396 mV (raw=299, Vdd=3261)
+t=433 s | Gas=WARMUP 467s MQ7=386 mV (raw=292, Vdd=3259)
+t=434 s | Gas=WARMUP 466s MQ7=395 mV (raw=298, Vdd=3259)
+MQ,435,3259,296,391
+t=435 s | Gas=WARMUP 465s MQ7=391 mV (raw=296, Vdd=3259)
+t=436 s | Gas=WARMUP 464s MQ7=396 mV (raw=300, Vdd=3259)
+t=437 s | Gas=WARMUP 463s MQ7=401 mV (raw=304, Vdd=3259)
+t=438 s | Gas=WARMUP 462s MQ7=398 mV (raw=301, Vdd=3259)
+t=439 s | Gas=WARMUP 461s MQ7=396 mV (raw=299, Vdd=3261)
+MQ,440,3259,301,398
+t=440 s | Gas=WARMUP 460s MQ7=398 mV (raw=301, Vdd=3259)
+t=441 s | Gas=WARMUP 459s MQ7=401 mV (raw=303, Vdd=3261)
+t=442 s | Gas=WARMUP 458s MQ7=398 mV (raw=301, Vdd=3261)
+t=443 s | Gas=WARMUP 457s MQ7=396 mV (raw=300, Vdd=3261)
+t=444 s | Gas=WARMUP 456s MQ7=390 mV (raw=295, Vdd=3259)
+MQ,445,3259,299,395
+t=445 s | Gas=WARMUP 455s MQ7=395 mV (raw=299, Vdd=3259)
+t=446 s | Gas=WARMUP 454s MQ7=401 mV (raw=304, Vdd=3257)
+t=447 s | Gas=WARMUP 453s MQ7=401 mV (raw=303, Vdd=3259)
+t=448 s | Gas=WARMUP 452s MQ7=398 mV (raw=301, Vdd=3259)
+t=449 s | Gas=WARMUP 451s MQ7=395 mV (raw=299, Vdd=3259)
+MQ,450,3259,293,388
+t=450 s | Gas=WARMUP 450s MQ7=388 mV (raw=293, Vdd=3259)
+t=451 s | Gas=WARMUP 449s MQ7=395 mV (raw=298, Vdd=3259)
+t=452 s | Gas=WARMUP 448s MQ7=391 mV (raw=296, Vdd=3259)
+t=453 s | Gas=WARMUP 447s MQ7=386 mV (raw=292, Vdd=3259)
+t=454 s | Gas=WARMUP 446s MQ7=391 mV (raw=296, Vdd=3259)
+MQ,455,3261,297,393
+t=455 s | Gas=WARMUP 445s MQ7=393 mV (raw=297, Vdd=3261)
+t=456 s | Gas=WARMUP 444s MQ7=381 mV (raw=289, Vdd=3257)
+t=457 s | Gas=WARMUP 443s MQ7=391 mV (raw=296, Vdd=3259)
+t=458 s | Gas=WARMUP 442s MQ7=396 mV (raw=299, Vdd=3261)
+t=459 s | Gas=WARMUP 441s MQ7=395 mV (raw=298, Vdd=3261)
+MQ,460,3261,296,391
+t=460 s | Gas=WARMUP 440s MQ7=391 mV (raw=296, Vdd=3261)
+t=461 s | Gas=WARMUP 439s MQ7=388 mV (raw=294, Vdd=3259)
+t=462 s | Gas=WARMUP 438s MQ7=390 mV (raw=295, Vdd=3261)
+t=463 s | Gas=WARMUP 437s MQ7=401 mV (raw=303, Vdd=3259)
+t=464 s | Gas=WARMUP 436s MQ7=393 mV (raw=297, Vdd=3259)
+MQ,465,3263,298,395
+t=465 s | Gas=WARMUP 435s MQ7=395 mV (raw=298, Vdd=3263)
+t=466 s | Gas=WARMUP 434s MQ7=391 mV (raw=296, Vdd=3261)
+t=467 s | Gas=WARMUP 433s MQ7=395 mV (raw=298, Vdd=3259)
+t=468 s | Gas=WARMUP 432s MQ7=395 mV (raw=298, Vdd=3259)
+t=469 s | Gas=WARMUP 431s MQ7=390 mV (raw=295, Vdd=3259)
+MQ,470,3259,295,390
+t=470 s | Gas=WARMUP 430s MQ7=390 mV (raw=295, Vdd=3259)
+t=471 s | Gas=WARMUP 429s MQ7=388 mV (raw=293, Vdd=3259)
+t=472 s | Gas=WARMUP 428s MQ7=395 mV (raw=298, Vdd=3259)
+t=473 s | Gas=WARMUP 427s MQ7=390 mV (raw=295, Vdd=3261)
+t=474 s | Gas=WARMUP 426s MQ7=391 mV (raw=296, Vdd=3257)
+MQ,475,3259,296,391
+t=475 s | Gas=WARMUP 425s MQ7=391 mV (raw=296, Vdd=3259)
+t=476 s | Gas=WARMUP 424s MQ7=393 mV (raw=298, Vdd=3257)
+t=477 s | Gas=WARMUP 423s MQ7=393 mV (raw=297, Vdd=3259)
+t=478 s | Gas=WARMUP 422s MQ7=388 mV (raw=293, Vdd=3261)
+t=479 s | Gas=WARMUP 421s MQ7=395 mV (raw=299, Vdd=3259)
+MQ,480,3257,303,400
+MQ1M,min=8,vdd=3257 | MQ7 mean=394 min=381 max=405
+t=480 s | Gas=WARMUP 420s MQ7=400 mV (raw=303, Vdd=3257)
+t=481 s | Gas=WARMUP 419s MQ7=395 mV (raw=298, Vdd=3259)
+t=482 s | Gas=WARMUP 418s MQ7=391 mV (raw=296, Vdd=3259)
+t=483 s | Gas=WARMUP 417s MQ7=396 mV (raw=300, Vdd=3261)
+t=484 s | Gas=WARMUP 416s MQ7=408 mV (raw=308, Vdd=3259)
+MQ,485,3263,304,403
+t=485 s | Gas=WARMUP 415s MQ7=403 mV (raw=304, Vdd=3263)
+t=486 s | Gas=WARMUP 414s MQ7=393 mV (raw=297, Vdd=3259)
+t=487 s | Gas=WARMUP 413s MQ7=398 mV (raw=301, Vdd=3257)
+t=488 s | Gas=WARMUP 412s MQ7=400 mV (raw=302, Vdd=3261)
+t=489 s | Gas=WARMUP 411s MQ7=396 mV (raw=300, Vdd=3261)
+MQ,490,3261,305,403
+t=490 s | Gas=WARMUP 410s MQ7=403 mV (raw=305, Vdd=3261)
+t=491 s | Gas=WARMUP 409s MQ7=405 mV (raw=306, Vdd=3259)
+t=492 s | Gas=WARMUP 408s MQ7=395 mV (raw=299, Vdd=3259)
+t=493 s | Gas=WARMUP 407s MQ7=393 mV (raw=297, Vdd=3257)
+t=494 s | Gas=WARMUP 406s MQ7=395 mV (raw=298, Vdd=3259)
+MQ,495,3261,294,390
+t=495 s | Gas=WARMUP 405s MQ7=390 mV (raw=294, Vdd=3261)
+t=496 s | Gas=WARMUP 404s MQ7=395 mV (raw=298, Vdd=3263)
+t=497 s | Gas=WARMUP 403s MQ7=400 mV (raw=302, Vdd=3259)
+t=498 s | Gas=WARMUP 402s MQ7=393 mV (raw=297, Vdd=3259)
+t=499 s | Gas=WARMUP 401s MQ7=393 mV (raw=297, Vdd=3259)
+MQ,500,3259,298,395
+t=500 s | Gas=WARMUP 400s MQ7=395 mV (raw=298, Vdd=3259)
+t=501 s | Gas=WARMUP 399s MQ7=393 mV (raw=297, Vdd=3259)
+t=502 s | Gas=WARMUP 398s MQ7=406 mV (raw=307, Vdd=3259)
+t=503 s | Gas=WARMUP 397s MQ7=396 mV (raw=300, Vdd=3261)
+t=504 s | Gas=WARMUP 396s MQ7=400 mV (raw=302, Vdd=3261)
+MQ,505,3259,299,395
+t=505 s | Gas=WARMUP 395s MQ7=395 mV (raw=299, Vdd=3259)
+t=506 s | Gas=WARMUP 394s MQ7=400 mV (raw=302, Vdd=3261)
+t=507 s | Gas=WARMUP 393s MQ7=396 mV (raw=300, Vdd=3261)
+t=508 s | Gas=WARMUP 392s MQ7=393 mV (raw=297, Vdd=3261)
+t=509 s | Gas=WARMUP 391s MQ7=396 mV (raw=299, Vdd=3261)
+MQ,510,3261,291,385
+t=510 s | Gas=WARMUP 390s MQ7=385 mV (raw=291, Vdd=3261)
+t=511 s | Gas=WARMUP 389s MQ7=395 mV (raw=298, Vdd=3259)
+BASELINE_REFUSED,still in warm-up, 388 s left
+t=512 s | Gas=WARMUP 388s MQ7=390 mV (raw=294, Vdd=3261)
+t=513 s | Gas=WARMUP 387s MQ7=390 mV (raw=295, Vdd=3261)
+t=514 s | Gas=WARMUP 386s MQ7=393 mV (raw=297, Vdd=3259)
+MQ,515,3261,300,396
+t=515 s | Gas=WARMUP 385s MQ7=396 mV (raw=300, Vdd=3261)
+t=516 s | Gas=WARMUP 384s MQ7=405 mV (raw=306, Vdd=3261)
+t=517 s | Gas=WARMUP 383s MQ7=395 mV (raw=299, Vdd=3259)
+t=518 s | Gas=WARMUP 382s MQ7=386 mV (raw=292, Vdd=3259)
+t=519 s | Gas=WARMUP 381s MQ7=396 mV (raw=299, Vdd=3261)
+MQ,520,3261,303,401
+t=520 s | Gas=WARMUP 380s MQ7=401 mV (raw=303, Vdd=3261)
+t=521 s | Gas=WARMUP 379s MQ7=393 mV (raw=298, Vdd=3257)
+t=522 s | Gas=WARMUP 378s MQ7=401 mV (raw=304, Vdd=3259)
+t=523 s | Gas=WARMUP 377s MQ7=396 mV (raw=300, Vdd=3261)
+t=524 s | Gas=WARMUP 376s MQ7=393 mV (raw=298, Vdd=3257)
+MQ,525,3259,298,395
+t=525 s | Gas=WARMUP 375s MQ7=395 mV (raw=298, Vdd=3259)
+t=526 s | Gas=WARMUP 374s MQ7=396 mV (raw=299, Vdd=3261)
+t=527 s | Gas=WARMUP 373s MQ7=401 mV (raw=303, Vdd=3259)
+t=528 s | Gas=WARMUP 372s MQ7=395 mV (raw=299, Vdd=3259)
+t=529 s | Gas=WARMUP 371s MQ7=395 mV (raw=299, Vdd=3259)
+MQ,530,3259,303,401
+t=530 s | Gas=WARMUP 370s MQ7=401 mV (raw=303, Vdd=3259)
+t=531 s | Gas=WARMUP 369s MQ7=398 mV (raw=301, Vdd=3259)
+t=532 s | Gas=WARMUP 368s MQ7=391 mV (raw=296, Vdd=3261)
+t=533 s | Gas=WARMUP 367s MQ7=400 mV (raw=302, Vdd=3261)
+t=534 s | Gas=WARMUP 366s MQ7=400 mV (raw=302, Vdd=3259)
+MQ,535,3259,300,396
+t=535 s | Gas=WARMUP 365s MQ7=396 mV (raw=300, Vdd=3259)
+t=536 s | Gas=WARMUP 364s MQ7=396 mV (raw=300, Vdd=3259)
+t=537 s | Gas=WARMUP 363s MQ7=401 mV (raw=303, Vdd=3261)
+t=538 s | Gas=WARMUP 362s MQ7=400 mV (raw=302, Vdd=3259)
+t=539 s | Gas=WARMUP 361s MQ7=401 mV (raw=303, Vdd=3261)
+MQ,540,3259,305,403
+MQ1M,min=9,vdd=3259 | MQ7 mean=396 min=385 max=408
+t=540 s | Gas=WARMUP 360s MQ7=403 mV (raw=305, Vdd=3259)
+t=541 s | Gas=WARMUP 359s MQ7=415 mV (raw=313, Vdd=3259)
+t=542 s | Gas=WARMUP 358s MQ7=400 mV (raw=303, Vdd=3257)
+t=543 s | Gas=WARMUP 357s MQ7=411 mV (raw=311, Vdd=3261)
+t=544 s | Gas=WARMUP 356s MQ7=396 mV (raw=300, Vdd=3259)
+MQ,545,3257,305,403
+t=545 s | Gas=WARMUP 355s MQ7=403 mV (raw=305, Vdd=3257)
+t=546 s | Gas=WARMUP 354s MQ7=400 mV (raw=302, Vdd=3261)
+t=547 s | Gas=WARMUP 353s MQ7=415 mV (raw=314, Vdd=3261)
+t=548 s | Gas=WARMUP 352s MQ7=401 mV (raw=304, Vdd=3259)
+t=549 s | Gas=WARMUP 351s MQ7=408 mV (raw=308, Vdd=3261)
+MQ,550,3261,303,401
+t=550 s | Gas=WARMUP 350s MQ7=401 mV (raw=303, Vdd=3261)
+t=551 s | Gas=WARMUP 349s MQ7=401 mV (raw=303, Vdd=3261)
+t=552 s | Gas=WARMUP 348s MQ7=400 mV (raw=302, Vdd=3259)
+t=553 s | Gas=WARMUP 347s MQ7=385 mV (raw=291, Vdd=3259)
+t=554 s | Gas=WARMUP 346s MQ7=393 mV (raw=298, Vdd=3257)
+MQ,555,3259,301,398
+t=555 s | Gas=WARMUP 345s MQ7=398 mV (raw=301, Vdd=3259)
+t=556 s | Gas=WARMUP 344s MQ7=396 mV (raw=300, Vdd=3259)
+t=557 s | Gas=WARMUP 343s MQ7=395 mV (raw=299, Vdd=3259)
+t=558 s | Gas=WARMUP 342s MQ7=401 mV (raw=303, Vdd=3259)
+t=559 s | Gas=WARMUP 341s MQ7=400 mV (raw=302, Vdd=3257)
+MQ,560,3259,303,401
+t=560 s | Gas=WARMUP 340s MQ7=401 mV (raw=303, Vdd=3259)
+t=561 s | Gas=WARMUP 339s MQ7=401 mV (raw=304, Vdd=3257)
+t=562 s | Gas=WARMUP 338s MQ7=400 mV (raw=302, Vdd=3259)
+t=563 s | Gas=WARMUP 337s MQ7=401 mV (raw=304, Vdd=3257)
+t=564 s | Gas=WARMUP 336s MQ7=401 mV (raw=304, Vdd=3257)
+MQ,565,3259,305,403
+t=565 s | Gas=WARMUP 335s MQ7=403 mV (raw=305, Vdd=3259)
+t=566 s | Gas=WARMUP 334s MQ7=401 mV (raw=304, Vdd=3259)
+t=567 s | Gas=WARMUP 333s MQ7=408 mV (raw=308, Vdd=3259)
+t=568 s | Gas=WARMUP 332s MQ7=401 mV (raw=304, Vdd=3259)
+t=569 s | Gas=WARMUP 331s MQ7=405 mV (raw=306, Vdd=3259)
+MQ,570,3257,302,400
+t=570 s | Gas=WARMUP 330s MQ7=400 mV (raw=302, Vdd=3257)
+t=571 s | Gas=WARMUP 329s MQ7=406 mV (raw=307, Vdd=3259)
+t=572 s | Gas=WARMUP 328s MQ7=401 mV (raw=303, Vdd=3259)
+t=573 s | Gas=WARMUP 327s MQ7=403 mV (raw=305, Vdd=3259)
+t=574 s | Gas=WARMUP 326s MQ7=400 mV (raw=302, Vdd=3257)
+MQ,575,3259,303,401
+t=575 s | Gas=WARMUP 325s MQ7=401 mV (raw=303, Vdd=3259)
+t=576 s | Gas=WARMUP 324s MQ7=408 mV (raw=308, Vdd=3259)
+t=577 s | Gas=WARMUP 323s MQ7=395 mV (raw=298, Vdd=3259)
+t=578 s | Gas=WARMUP 322s MQ7=401 mV (raw=303, Vdd=3259)
+t=579 s | Gas=WARMUP 321s MQ7=401 mV (raw=303, Vdd=3261)
+MQ,580,3257,301,398
+t=580 s | Gas=WARMUP 320s MQ7=398 mV (raw=301, Vdd=3257)
+t=581 s | Gas=WARMUP 319s MQ7=403 mV (raw=305, Vdd=3259)
+t=582 s | Gas=WARMUP 318s MQ7=413 mV (raw=312, Vdd=3257)
+t=583 s | Gas=WARMUP 317s MQ7=403 mV (raw=305, Vdd=3259)
+t=584 s | Gas=WARMUP 316s MQ7=405 mV (raw=306, Vdd=3257)
+MQ,585,3259,307,406
+t=585 s | Gas=WARMUP 315s MQ7=406 mV (raw=307, Vdd=3259)
+t=586 s | Gas=WARMUP 314s MQ7=415 mV (raw=313, Vdd=3261)
+t=587 s | Gas=WARMUP 313s MQ7=405 mV (raw=306, Vdd=3259)
+t=588 s | Gas=WARMUP 312s MQ7=400 mV (raw=303, Vdd=3257)
+t=589 s | Gas=WARMUP 311s MQ7=401 mV (raw=303, Vdd=3259)
+MQ,590,3259,304,401
+t=590 s | Gas=WARMUP 310s MQ7=401 mV (raw=304, Vdd=3259)
+t=591 s | Gas=WARMUP 309s MQ7=395 mV (raw=299, Vdd=3259)
+t=592 s | Gas=WARMUP 308s MQ7=403 mV (raw=305, Vdd=3259)
+t=593 s | Gas=WARMUP 307s MQ7=403 mV (raw=304, Vdd=3261)
+t=594 s | Gas=WARMUP 306s MQ7=405 mV (raw=306, Vdd=3259)
+MQ,595,3257,301,398
+t=595 s | Gas=WARMUP 305s MQ7=398 mV (raw=301, Vdd=3257)
+t=596 s | Gas=WARMUP 304s MQ7=400 mV (raw=303, Vdd=3257)
+t=597 s | Gas=WARMUP 303s MQ7=398 mV (raw=301, Vdd=3257)
+t=598 s | Gas=WARMUP 302s MQ7=401 mV (raw=304, Vdd=3257)
+t=599 s | Gas=WARMUP 301s MQ7=396 mV (raw=300, Vdd=3259)
+MQ,600,3259,305,403
+MQ1M,min=10,vdd=3259 | MQ7 mean=401 min=385 max=415
+t=600 s | Gas=WARMUP 300s MQ7=403 mV (raw=305, Vdd=3259)
+t=601 s | Gas=WARMUP 299s MQ7=403 mV (raw=305, Vdd=3259)
+t=602 s | Gas=WARMUP 298s MQ7=396 mV (raw=300, Vdd=3259)
+t=603 s | Gas=WARMUP 297s MQ7=408 mV (raw=308, Vdd=3259)
+t=604 s | Gas=WARMUP 296s MQ7=400 mV (raw=302, Vdd=3257)
+MQ,605,3259,305,403
+t=605 s | Gas=WARMUP 295s MQ7=403 mV (raw=305, Vdd=3259)
+t=606 s | Gas=WARMUP 294s MQ7=400 mV (raw=302, Vdd=3259)
+t=607 s | Gas=WARMUP 293s MQ7=405 mV (raw=306, Vdd=3259)
+t=608 s | Gas=WARMUP 292s MQ7=400 mV (raw=302, Vdd=3261)
+t=609 s | Gas=WARMUP 291s MQ7=405 mV (raw=306, Vdd=3259)
+MQ,610,3259,304,401
+t=610 s | Gas=WARMUP 290s MQ7=401 mV (raw=304, Vdd=3259)
+t=611 s | Gas=WARMUP 289s MQ7=386 mV (raw=292, Vdd=3261)
+t=612 s | Gas=WARMUP 288s MQ7=403 mV (raw=305, Vdd=3255)
+t=613 s | Gas=WARMUP 287s MQ7=408 mV (raw=308, Vdd=3259)
+t=614 s | Gas=WARMUP 286s MQ7=403 mV (raw=305, Vdd=3261)
+MQ,615,3259,313,415
+t=615 s | Gas=WARMUP 285s MQ7=415 mV (raw=313, Vdd=3259)
+t=616 s | Gas=WARMUP 284s MQ7=405 mV (raw=306, Vdd=3257)
+t=617 s | Gas=WARMUP 283s MQ7=403 mV (raw=305, Vdd=3261)
+t=618 s | Gas=WARMUP 282s MQ7=406 mV (raw=308, Vdd=3257)
+t=619 s | Gas=WARMUP 281s MQ7=405 mV (raw=306, Vdd=3257)
+MQ,620,3259,305,403
+t=620 s | Gas=WARMUP 280s MQ7=403 mV (raw=305, Vdd=3259)
+t=621 s | Gas=WARMUP 279s MQ7=410 mV (raw=309, Vdd=3261)
+t=622 s | Gas=WARMUP 278s MQ7=406 mV (raw=307, Vdd=3259)
+t=623 s | Gas=WARMUP 277s MQ7=410 mV (raw=310, Vdd=3259)
+t=624 s | Gas=WARMUP 276s MQ7=415 mV (raw=313, Vdd=3259)
+MQ,625,3259,308,408
+t=625 s | Gas=WARMUP 275s MQ7=408 mV (raw=308, Vdd=3259)
+t=626 s | Gas=WARMUP 274s MQ7=408 mV (raw=309, Vdd=3259)
+t=627 s | Gas=WARMUP 273s MQ7=403 mV (raw=305, Vdd=3257)
+t=628 s | Gas=WARMUP 272s MQ7=408 mV (raw=309, Vdd=3257)
+t=629 s | Gas=WARMUP 271s MQ7=406 mV (raw=307, Vdd=3259)
+MQ,630,3259,307,406
+t=630 s | Gas=WARMUP 270s MQ7=406 mV (raw=307, Vdd=3259)
+t=631 s | Gas=WARMUP 269s MQ7=410 mV (raw=310, Vdd=3259)
+t=632 s | Gas=WARMUP 268s MQ7=408 mV (raw=309, Vdd=3259)
+t=633 s | Gas=WARMUP 267s MQ7=405 mV (raw=306, Vdd=3259)
+t=634 s | Gas=WARMUP 266s MQ7=408 mV (raw=309, Vdd=3259)
+MQ,635,3259,312,413
+t=635 s | Gas=WARMUP 265s MQ7=413 mV (raw=312, Vdd=3259)
+t=636 s | Gas=WARMUP 264s MQ7=408 mV (raw=308, Vdd=3259)
+t=637 s | Gas=WARMUP 263s MQ7=408 mV (raw=309, Vdd=3259)
+t=638 s | Gas=WARMUP 262s MQ7=408 mV (raw=309, Vdd=3259)
+t=639 s | Gas=WARMUP 261s MQ7=406 mV (raw=307, Vdd=3259)
+MQ,640,3257,307,406
+t=640 s | Gas=WARMUP 260s MQ7=406 mV (raw=307, Vdd=3257)
+t=641 s | Gas=WARMUP 259s MQ7=405 mV (raw=306, Vdd=3259)
+t=642 s | Gas=WARMUP 258s MQ7=408 mV (raw=308, Vdd=3259)
+t=643 s | Gas=WARMUP 257s MQ7=406 mV (raw=307, Vdd=3259)
+t=644 s | Gas=WARMUP 256s MQ7=400 mV (raw=303, Vdd=3257)
+MQ,645,3259,309,408
+t=645 s | Gas=WARMUP 255s MQ7=408 mV (raw=309, Vdd=3259)
+t=646 s | Gas=WARMUP 254s MQ7=408 mV (raw=308, Vdd=3259)
+t=647 s | Gas=WARMUP 253s MQ7=408 mV (raw=308, Vdd=3259)
+t=648 s | Gas=WARMUP 252s MQ7=403 mV (raw=305, Vdd=3263)
+t=649 s | Gas=WARMUP 251s MQ7=403 mV (raw=305, Vdd=3261)
+MQ,650,3259,314,415
+t=650 s | Gas=WARMUP 250s MQ7=415 mV (raw=314, Vdd=3259)
+t=651 s | Gas=WARMUP 249s MQ7=400 mV (raw=302, Vdd=3259)
+t=652 s | Gas=WARMUP 248s MQ7=403 mV (raw=305, Vdd=3261)
+t=653 s | Gas=WARMUP 247s MQ7=408 mV (raw=308, Vdd=3259)
+t=654 s | Gas=WARMUP 246s MQ7=405 mV (raw=306, Vdd=3259)
+MQ,655,3259,307,406
+t=655 s | Gas=WARMUP 245s MQ7=406 mV (raw=307, Vdd=3259)
+t=656 s | Gas=WARMUP 244s MQ7=403 mV (raw=304, Vdd=3261)
+t=657 s | Gas=WARMUP 243s MQ7=403 mV (raw=305, Vdd=3257)
+t=658 s | Gas=WARMUP 242s MQ7=398 mV (raw=301, Vdd=3259)
+t=659 s | Gas=WARMUP 241s MQ7=406 mV (raw=307, Vdd=3259)
+MQ,660,3261,305,403
+MQ1M,min=11,vdd=3261 | MQ7 mean=405 min=386 max=415
+t=660 s | Gas=WARMUP 240s MQ7=403 mV (raw=305, Vdd=3261)
+t=661 s | Gas=WARMUP 239s MQ7=403 mV (raw=304, Vdd=3261)
+t=662 s | Gas=WARMUP 238s MQ7=408 mV (raw=308, Vdd=3261)
+t=663 s | Gas=WARMUP 237s MQ7=410 mV (raw=310, Vdd=3261)
+t=664 s | Gas=WARMUP 236s MQ7=403 mV (raw=305, Vdd=3259)
+MQ,665,3259,302,400
+t=665 s | Gas=WARMUP 235s MQ7=400 mV (raw=302, Vdd=3259)
+t=666 s | Gas=WARMUP 234s MQ7=401 mV (raw=304, Vdd=3259)
+t=667 s | Gas=WARMUP 233s MQ7=410 mV (raw=309, Vdd=3261)
+t=668 s | Gas=WARMUP 232s MQ7=415 mV (raw=314, Vdd=3261)
+t=669 s | Gas=WARMUP 231s MQ7=408 mV (raw=308, Vdd=3261)
+MQ,670,3259,308,408
+t=670 s | Gas=WARMUP 230s MQ7=408 mV (raw=308, Vdd=3259)
+t=671 s | Gas=WARMUP 229s MQ7=410 mV (raw=310, Vdd=3261)
+t=672 s | Gas=WARMUP 228s MQ7=408 mV (raw=309, Vdd=3259)
+t=673 s | Gas=WARMUP 227s MQ7=408 mV (raw=308, Vdd=3259)
+t=674 s | Gas=WARMUP 226s MQ7=406 mV (raw=307, Vdd=3259)
+MQ,675,3261,307,406
+t=675 s | Gas=WARMUP 225s MQ7=406 mV (raw=307, Vdd=3261)
+t=676 s | Gas=WARMUP 224s MQ7=421 mV (raw=318, Vdd=3259)
+t=677 s | Gas=WARMUP 223s MQ7=408 mV (raw=308, Vdd=3259)
+t=678 s | Gas=WARMUP 222s MQ7=418 mV (raw=316, Vdd=3261)
+t=679 s | Gas=WARMUP 221s MQ7=408 mV (raw=309, Vdd=3259)
+MQ,680,3259,309,408
+t=680 s | Gas=WARMUP 220s MQ7=408 mV (raw=309, Vdd=3259)
+t=681 s | Gas=WARMUP 219s MQ7=401 mV (raw=303, Vdd=3261)
+t=682 s | Gas=WARMUP 218s MQ7=408 mV (raw=308, Vdd=3259)
+t=683 s | Gas=WARMUP 217s MQ7=410 mV (raw=310, Vdd=3261)
+t=684 s | Gas=WARMUP 216s MQ7=411 mV (raw=311, Vdd=3263)
+MQ,685,3261,309,410
+t=685 s | Gas=WARMUP 215s MQ7=410 mV (raw=309, Vdd=3261)
+t=686 s | Gas=WARMUP 214s MQ7=415 mV (raw=314, Vdd=3259)
+t=687 s | Gas=WARMUP 213s MQ7=411 mV (raw=311, Vdd=3259)
+t=688 s | Gas=WARMUP 212s MQ7=408 mV (raw=308, Vdd=3261)
+t=689 s | Gas=WARMUP 211s MQ7=410 mV (raw=310, Vdd=3259)
+MQ,690,3261,308,408
+t=690 s | Gas=WARMUP 210s MQ7=408 mV (raw=308, Vdd=3261)
+t=691 s | Gas=WARMUP 209s MQ7=401 mV (raw=304, Vdd=3259)
+t=692 s | Gas=WARMUP 208s MQ7=411 mV (raw=311, Vdd=3259)
+t=693 s | Gas=WARMUP 207s MQ7=426 mV (raw=322, Vdd=3257)
+t=694 s | Gas=WARMUP 206s MQ7=413 mV (raw=312, Vdd=3259)
+MQ,695,3259,311,411
+t=695 s | Gas=WARMUP 205s MQ7=411 mV (raw=311, Vdd=3259)
+t=696 s | Gas=WARMUP 204s MQ7=408 mV (raw=309, Vdd=3257)
+t=697 s | Gas=WARMUP 203s MQ7=401 mV (raw=303, Vdd=3261)
+t=698 s | Gas=WARMUP 202s MQ7=406 mV (raw=307, Vdd=3257)
+t=699 s | Gas=WARMUP 201s MQ7=408 mV (raw=309, Vdd=3259)
+MQ,700,3261,302,400
+t=700 s | Gas=WARMUP 200s MQ7=400 mV (raw=302, Vdd=3261)
+t=701 s | Gas=WARMUP 199s MQ7=408 mV (raw=308, Vdd=3261)
+t=702 s | Gas=WARMUP 198s MQ7=401 mV (raw=303, Vdd=3259)
+t=703 s | Gas=WARMUP 197s MQ7=408 mV (raw=308, Vdd=3259)
+t=704 s | Gas=WARMUP 196s MQ7=410 mV (raw=310, Vdd=3259)
+MQ,705,3261,309,410
+t=705 s | Gas=WARMUP 195s MQ7=410 mV (raw=309, Vdd=3261)
+t=706 s | Gas=WARMUP 194s MQ7=411 mV (raw=311, Vdd=3261)
+t=707 s | Gas=WARMUP 193s MQ7=398 mV (raw=301, Vdd=3259)
+t=708 s | Gas=WARMUP 192s MQ7=408 mV (raw=308, Vdd=3259)
+t=709 s | Gas=WARMUP 191s MQ7=396 mV (raw=300, Vdd=3261)
+MQ,710,3259,312,413
+t=710 s | Gas=WARMUP 190s MQ7=413 mV (raw=312, Vdd=3259)
+t=711 s | Gas=WARMUP 189s MQ7=410 mV (raw=310, Vdd=3259)
+t=712 s | Gas=WARMUP 188s MQ7=413 mV (raw=312, Vdd=3259)
+t=713 s | Gas=WARMUP 187s MQ7=408 mV (raw=308, Vdd=3261)
+t=714 s | Gas=WARMUP 186s MQ7=411 mV (raw=311, Vdd=3259)
+MQ,715,3259,311,411
+t=715 s | Gas=WARMUP 185s MQ7=411 mV (raw=311, Vdd=3259)
+t=716 s | Gas=WARMUP 184s MQ7=413 mV (raw=312, Vdd=3259)
+t=717 s | Gas=WARMUP 183s MQ7=423 mV (raw=320, Vdd=3261)
+t=718 s | Gas=WARMUP 182s MQ7=413 mV (raw=312, Vdd=3257)
+t=719 s | Gas=WARMUP 181s MQ7=410 mV (raw=310, Vdd=3259)
+MQ,720,3259,308,408
+MQ1M,min=12,vdd=3259 | MQ7 mean=408 min=396 max=426
+t=720 s | Gas=WARMUP 180s MQ7=408 mV (raw=308, Vdd=3259)
+t=721 s | Gas=WARMUP 179s MQ7=410 mV (raw=310, Vdd=3259)
+t=722 s | Gas=WARMUP 178s MQ7=410 mV (raw=310, Vdd=3259)
+t=723 s | Gas=WARMUP 177s MQ7=410 mV (raw=310, Vdd=3259)
+t=724 s | Gas=WARMUP 176s MQ7=411 mV (raw=311, Vdd=3257)
+MQ,725,3261,314,415
+t=725 s | Gas=WARMUP 175s MQ7=415 mV (raw=314, Vdd=3261)
+t=726 s | Gas=WARMUP 174s MQ7=411 mV (raw=311, Vdd=3259)
+t=727 s | Gas=WARMUP 173s MQ7=408 mV (raw=308, Vdd=3261)
+t=728 s | Gas=WARMUP 172s MQ7=413 mV (raw=312, Vdd=3259)
+t=729 s | Gas=WARMUP 171s MQ7=406 mV (raw=307, Vdd=3263)
+MQ,730,3261,310,410
+t=730 s | Gas=WARMUP 170s MQ7=410 mV (raw=310, Vdd=3261)
+t=731 s | Gas=WARMUP 169s MQ7=401 mV (raw=304, Vdd=3259)
+t=732 s | Gas=WARMUP 168s MQ7=403 mV (raw=305, Vdd=3257)
+t=733 s | Gas=WARMUP 167s MQ7=411 mV (raw=311, Vdd=3257)
+t=734 s | Gas=WARMUP 166s MQ7=406 mV (raw=307, Vdd=3259)
+MQ,735,3261,310,410
+t=735 s | Gas=WARMUP 165s MQ7=410 mV (raw=310, Vdd=3261)
+t=736 s | Gas=WARMUP 164s MQ7=411 mV (raw=311, Vdd=3259)
+t=737 s | Gas=WARMUP 163s MQ7=408 mV (raw=308, Vdd=3263)
+t=738 s | Gas=WARMUP 162s MQ7=415 mV (raw=313, Vdd=3259)
+t=739 s | Gas=WARMUP 161s MQ7=411 mV (raw=311, Vdd=3261)
+MQ,740,3261,310,410
+t=740 s | Gas=WARMUP 160s MQ7=410 mV (raw=310, Vdd=3261)
+t=741 s | Gas=WARMUP 159s MQ7=415 mV (raw=314, Vdd=3259)
+t=742 s | Gas=WARMUP 158s MQ7=418 mV (raw=316, Vdd=3259)
+t=743 s | Gas=WARMUP 157s MQ7=420 mV (raw=317, Vdd=3259)
+t=744 s | Gas=WARMUP 156s MQ7=416 mV (raw=315, Vdd=3261)
+MQ,745,3259,313,415
+t=745 s | Gas=WARMUP 155s MQ7=415 mV (raw=313, Vdd=3259)
+t=746 s | Gas=WARMUP 154s MQ7=415 mV (raw=313, Vdd=3259)
+t=747 s | Gas=WARMUP 153s MQ7=416 mV (raw=315, Vdd=3261)
+t=748 s | Gas=WARMUP 152s MQ7=408 mV (raw=309, Vdd=3259)
+t=749 s | Gas=WARMUP 151s MQ7=421 mV (raw=319, Vdd=3259)
+MQ,750,3261,314,415
+t=750 s | Gas=WARMUP 150s MQ7=415 mV (raw=314, Vdd=3261)
+t=751 s | Gas=WARMUP 149s MQ7=411 mV (raw=311, Vdd=3261)
+t=752 s | Gas=WARMUP 148s MQ7=415 mV (raw=313, Vdd=3261)
+t=753 s | Gas=WARMUP 147s MQ7=418 mV (raw=316, Vdd=3259)
+t=754 s | Gas=WARMUP 146s MQ7=418 mV (raw=316, Vdd=3259)
+MQ,755,3259,318,421
+t=755 s | Gas=WARMUP 145s MQ7=421 mV (raw=318, Vdd=3259)
+t=756 s | Gas=WARMUP 144s MQ7=406 mV (raw=307, Vdd=3259)
+t=757 s | Gas=WARMUP 143s MQ7=416 mV (raw=315, Vdd=3261)
+t=758 s | Gas=WARMUP 142s MQ7=408 mV (raw=309, Vdd=3259)
+t=759 s | Gas=WARMUP 141s MQ7=405 mV (raw=306, Vdd=3255)
+MQ,760,3261,305,403
+t=760 s | Gas=WARMUP 140s MQ7=403 mV (raw=305, Vdd=3261)
+t=761 s | Gas=WARMUP 139s MQ7=423 mV (raw=320, Vdd=3261)
+t=762 s | Gas=WARMUP 138s MQ7=415 mV (raw=313, Vdd=3259)
+t=763 s | Gas=WARMUP 137s MQ7=415 mV (raw=314, Vdd=3261)
+t=764 s | Gas=WARMUP 136s MQ7=421 mV (raw=319, Vdd=3259)
+MQ,765,3259,312,413
+t=765 s | Gas=WARMUP 135s MQ7=413 mV (raw=312, Vdd=3259)
+t=766 s | Gas=WARMUP 134s MQ7=396 mV (raw=300, Vdd=3259)
+t=767 s | Gas=WARMUP 133s MQ7=378 mV (raw=286, Vdd=3259)
+t=768 s | Gas=WARMUP 132s MQ7=435 mV (raw=329, Vdd=3252)
+t=769 s | Gas=WARMUP 131s MQ7=401 mV (raw=304, Vdd=3259)
+MQ,770,3261,300,396
+t=770 s | Gas=WARMUP 130s MQ7=396 mV (raw=300, Vdd=3261)
+t=771 s | Gas=WARMUP 129s MQ7=396 mV (raw=299, Vdd=3261)
+t=772 s | Gas=WARMUP 128s MQ7=406 mV (raw=307, Vdd=3259)
+t=773 s | Gas=WARMUP 127s MQ7=403 mV (raw=304, Vdd=3261)
+t=774 s | Gas=WARMUP 126s MQ7=408 mV (raw=308, Vdd=3261)
+MQ,775,3259,311,411
+t=775 s | Gas=WARMUP 125s MQ7=411 mV (raw=311, Vdd=3259)
+t=776 s | Gas=WARMUP 124s MQ7=416 mV (raw=315, Vdd=3259)
+t=777 s | Gas=WARMUP 123s MQ7=415 mV (raw=313, Vdd=3261)
+t=778 s | Gas=WARMUP 122s MQ7=401 mV (raw=304, Vdd=3259)
+t=779 s | Gas=WARMUP 121s MQ7=410 mV (raw=310, Vdd=3261)
+MQ,780,3261,310,410
+MQ1M,min=13,vdd=3261 | MQ7 mean=410 min=378 max=435
+t=780 s | Gas=WARMUP 120s MQ7=410 mV (raw=310, Vdd=3261)
+t=781 s | Gas=WARMUP 119s MQ7=411 mV (raw=311, Vdd=3259)
+t=782 s | Gas=WARMUP 118s MQ7=410 mV (raw=309, Vdd=3261)
+t=783 s | Gas=WARMUP 117s MQ7=411 mV (raw=311, Vdd=3259)
+t=784 s | Gas=WARMUP 116s MQ7=415 mV (raw=314, Vdd=3259)
+MQ,785,3259,313,415
+t=785 s | Gas=WARMUP 115s MQ7=415 mV (raw=313, Vdd=3259)
+t=786 s | Gas=WARMUP 114s MQ7=413 mV (raw=312, Vdd=3263)
+t=787 s | Gas=WARMUP 113s MQ7=408 mV (raw=308, Vdd=3261)
+t=788 s | Gas=WARMUP 112s MQ7=410 mV (raw=310, Vdd=3261)
+t=789 s | Gas=WARMUP 111s MQ7=413 mV (raw=312, Vdd=3259)
+MQ,790,3261,306,405
+t=790 s | Gas=WARMUP 110s MQ7=405 mV (raw=306, Vdd=3261)
+t=791 s | Gas=WARMUP 109s MQ7=403 mV (raw=305, Vdd=3259)
+t=792 s | Gas=WARMUP 108s MQ7=406 mV (raw=307, Vdd=3261)
+t=793 s | Gas=WARMUP 107s MQ7=420 mV (raw=317, Vdd=3261)
+t=794 s | Gas=WARMUP 106s MQ7=408 mV (raw=308, Vdd=3263)
+MQ,795,3261,303,401
+t=795 s | Gas=WARMUP 105s MQ7=401 mV (raw=303, Vdd=3261)
+t=796 s | Gas=WARMUP 104s MQ7=403 mV (raw=305, Vdd=3263)
+t=797 s | Gas=WARMUP 103s MQ7=403 mV (raw=305, Vdd=3259)
+t=798 s | Gas=WARMUP 102s MQ7=406 mV (raw=307, Vdd=3259)
+t=799 s | Gas=WARMUP 101s MQ7=406 mV (raw=307, Vdd=3261)
+MQ,800,3261,309,410
+t=800 s | Gas=WARMUP 100s MQ7=410 mV (raw=309, Vdd=3261)
+t=801 s | Gas=WARMUP 99s MQ7=401 mV (raw=303, Vdd=3263)
+t=802 s | Gas=WARMUP 98s MQ7=406 mV (raw=307, Vdd=3259)
+t=803 s | Gas=WARMUP 97s MQ7=408 mV (raw=308, Vdd=3263)
+t=804 s | Gas=WARMUP 96s MQ7=406 mV (raw=307, Vdd=3261)
+MQ,805,3259,305,403
+t=805 s | Gas=WARMUP 95s MQ7=403 mV (raw=305, Vdd=3259)
+t=806 s | Gas=WARMUP 94s MQ7=403 mV (raw=305, Vdd=3261)
+t=807 s | Gas=WARMUP 93s MQ7=405 mV (raw=306, Vdd=3261)
+t=808 s | Gas=WARMUP 92s MQ7=420 mV (raw=317, Vdd=3263)
+t=809 s | Gas=WARMUP 91s MQ7=403 mV (raw=305, Vdd=3261)
+MQ,810,3263,307,406
+t=810 s | Gas=WARMUP 90s MQ7=406 mV (raw=307, Vdd=3263)
+t=811 s | Gas=WARMUP 89s MQ7=400 mV (raw=302, Vdd=3259)
+t=812 s | Gas=WARMUP 88s MQ7=405 mV (raw=306, Vdd=3261)
+t=813 s | Gas=WARMUP 87s MQ7=400 mV (raw=302, Vdd=3261)
+t=814 s | Gas=WARMUP 86s MQ7=401 mV (raw=303, Vdd=3261)
+MQ,815,3261,303,401
+t=815 s | Gas=WARMUP 85s MQ7=401 mV (raw=303, Vdd=3261)
+t=816 s | Gas=WARMUP 84s MQ7=393 mV (raw=297, Vdd=3261)
+t=817 s | Gas=WARMUP 83s MQ7=396 mV (raw=300, Vdd=3259)
+t=818 s | Gas=WARMUP 82s MQ7=400 mV (raw=302, Vdd=3261)
+t=819 s | Gas=WARMUP 81s MQ7=403 mV (raw=305, Vdd=3263)
+MQ,820,3259,312,413
+t=820 s | Gas=WARMUP 80s MQ7=413 mV (raw=312, Vdd=3259)
+t=821 s | Gas=WARMUP 79s MQ7=403 mV (raw=305, Vdd=3259)
+t=822 s | Gas=WARMUP 78s MQ7=405 mV (raw=306, Vdd=3261)
+t=823 s | Gas=WARMUP 77s MQ7=406 mV (raw=307, Vdd=3259)
+t=824 s | Gas=WARMUP 76s MQ7=403 mV (raw=305, Vdd=3261)
+MQ,825,3259,307,406
+t=825 s | Gas=WARMUP 75s MQ7=406 mV (raw=307, Vdd=3259)
+t=826 s | Gas=WARMUP 74s MQ7=411 mV (raw=311, Vdd=3261)
+t=827 s | Gas=WARMUP 73s MQ7=403 mV (raw=304, Vdd=3261)
+t=828 s | Gas=WARMUP 72s MQ7=410 mV (raw=309, Vdd=3261)
+t=829 s | Gas=WARMUP 71s MQ7=415 mV (raw=314, Vdd=3261)
+MQ,830,3261,311,411
+t=830 s | Gas=WARMUP 70s MQ7=411 mV (raw=311, Vdd=3261)
+t=831 s | Gas=WARMUP 69s MQ7=410 mV (raw=309, Vdd=3261)
+t=832 s | Gas=WARMUP 68s MQ7=410 mV (raw=309, Vdd=3261)
+t=833 s | Gas=WARMUP 67s MQ7=413 mV (raw=312, Vdd=3259)
+t=834 s | Gas=WARMUP 66s MQ7=410 mV (raw=310, Vdd=3261)
+MQ,835,3259,312,413
+t=835 s | Gas=WARMUP 65s MQ7=413 mV (raw=312, Vdd=3259)
+t=836 s | Gas=WARMUP 64s MQ7=415 mV (raw=313, Vdd=3261)
+t=837 s | Gas=WARMUP 63s MQ7=408 mV (raw=308, Vdd=3261)
+t=838 s | Gas=WARMUP 62s MQ7=410 mV (raw=310, Vdd=3261)
+t=839 s | Gas=WARMUP 61s MQ7=411 mV (raw=311, Vdd=3261)
+MQ,840,3261,310,410
+MQ1M,min=14,vdd=3261 | MQ7 mean=407 min=393 max=420
+t=840 s | Gas=WARMUP 60s MQ7=410 mV (raw=310, Vdd=3261)
+t=841 s | Gas=WARMUP 59s MQ7=415 mV (raw=314, Vdd=3261)
+t=842 s | Gas=WARMUP 58s MQ7=413 mV (raw=312, Vdd=3259)
+t=843 s | Gas=WARMUP 57s MQ7=411 mV (raw=311, Vdd=3259)
+t=844 s | Gas=WARMUP 56s MQ7=411 mV (raw=311, Vdd=3259)
+MQ,845,3261,313,415
+t=845 s | Gas=WARMUP 55s MQ7=415 mV (raw=313, Vdd=3261)
+t=846 s | Gas=WARMUP 54s MQ7=431 mV (raw=326, Vdd=3259)
+t=847 s | Gas=WARMUP 53s MQ7=420 mV (raw=317, Vdd=3261)
+t=848 s | Gas=WARMUP 52s MQ7=421 mV (raw=318, Vdd=3259)
+t=849 s | Gas=WARMUP 51s MQ7=420 mV (raw=317, Vdd=3259)
+MQ,850,3259,317,420
+t=850 s | Gas=WARMUP 50s MQ7=420 mV (raw=317, Vdd=3259)
+t=851 s | Gas=WARMUP 49s MQ7=418 mV (raw=316, Vdd=3261)
+t=852 s | Gas=WARMUP 48s MQ7=426 mV (raw=322, Vdd=3259)
+t=853 s | Gas=WARMUP 47s MQ7=420 mV (raw=317, Vdd=3261)
+t=854 s | Gas=WARMUP 46s MQ7=433 mV (raw=327, Vdd=3261)
+MQ,855,3261,320,423
+t=855 s | Gas=WARMUP 45s MQ7=423 mV (raw=320, Vdd=3261)
+t=856 s | Gas=WARMUP 44s MQ7=415 mV (raw=313, Vdd=3259)
+t=857 s | Gas=WARMUP 43s MQ7=418 mV (raw=316, Vdd=3261)
+t=858 s | Gas=WARMUP 42s MQ7=413 mV (raw=312, Vdd=3257)
+t=859 s | Gas=WARMUP 41s MQ7=423 mV (raw=320, Vdd=3259)
+MQ,860,3261,309,410
+t=860 s | Gas=WARMUP 40s MQ7=410 mV (raw=309, Vdd=3261)
+t=861 s | Gas=WARMUP 39s MQ7=423 mV (raw=320, Vdd=3257)
+t=862 s | Gas=WARMUP 38s MQ7=420 mV (raw=317, Vdd=3259)
+t=863 s | Gas=WARMUP 37s MQ7=418 mV (raw=318, Vdd=3242)
+t=864 s | Gas=WARMUP 36s MQ7=440 mV (raw=334, Vdd=3244)
+MQ,865,3248,325,428
+t=865 s | Gas=WARMUP 35s MQ7=428 mV (raw=325, Vdd=3248)
+t=866 s | Gas=WARMUP 34s MQ7=425 mV (raw=322, Vdd=3246)
+t=867 s | Gas=WARMUP 33s MQ7=440 mV (raw=335, Vdd=3237)
+t=868 s | Gas=WARMUP 32s MQ7=435 mV (raw=330, Vdd=3240)
+t=869 s | Gas=WARMUP 31s MQ7=438 mV (raw=334, Vdd=3231)
+MQ,870,3233,328,430
+t=870 s | Gas=WARMUP 30s MQ7=430 mV (raw=328, Vdd=3233)
+t=871 s | Gas=WARMUP 29s MQ7=441 mV (raw=336, Vdd=3237)
+t=872 s | Gas=WARMUP 28s MQ7=433 mV (raw=329, Vdd=3237)
+t=873 s | Gas=WARMUP 27s MQ7=430 mV (raw=327, Vdd=3240)
+t=874 s | Gas=WARMUP 26s MQ7=435 mV (raw=330, Vdd=3240)
+MQ,875,3240,316,415
+t=875 s | Gas=WARMUP 25s MQ7=415 mV (raw=316, Vdd=3240)
+t=876 s | Gas=WARMUP 24s MQ7=418 mV (raw=318, Vdd=3242)
+t=877 s | Gas=WARMUP 23s MQ7=416 mV (raw=317, Vdd=3237)
+t=878 s | Gas=WARMUP 22s MQ7=421 mV (raw=321, Vdd=3240)
+t=879 s | Gas=WARMUP 21s MQ7=418 mV (raw=318, Vdd=3240)
+MQ,880,3240,315,415
+t=880 s | Gas=WARMUP 20s MQ7=415 mV (raw=315, Vdd=3240)
+t=881 s | Gas=WARMUP 19s MQ7=410 mV (raw=312, Vdd=3240)
+t=882 s | Gas=WARMUP 18s MQ7=413 mV (raw=314, Vdd=3244)
+t=883 s | Gas=WARMUP 17s MQ7=406 mV (raw=309, Vdd=3240)
+t=884 s | Gas=WARMUP 16s MQ7=406 mV (raw=310, Vdd=3237)
+MQ,885,3237,307,403
+t=885 s | Gas=WARMUP 15s MQ7=403 mV (raw=307, Vdd=3237)
+t=886 s | Gas=WARMUP 14s MQ7=398 mV (raw=303, Vdd=3240)
+t=887 s | Gas=WARMUP 13s MQ7=403 mV (raw=306, Vdd=3244)
+t=888 s | Gas=WARMUP 12s MQ7=405 mV (raw=308, Vdd=3240)
+t=889 s | Gas=WARMUP 11s MQ7=403 mV (raw=306, Vdd=3240)
+MQ,890,3240,304,400
+t=890 s | Gas=WARMUP 10s MQ7=400 mV (raw=304, Vdd=3240)
+t=891 s | Gas=WARMUP 9s MQ7=405 mV (raw=308, Vdd=3242)
+t=892 s | Gas=WARMUP 8s MQ7=383 mV (raw=292, Vdd=3240)
+t=893 s | Gas=WARMUP 7s MQ7=391 mV (raw=297, Vdd=3242)
+t=894 s | Gas=WARMUP 6s MQ7=395 mV (raw=300, Vdd=3240)
+MQ,895,3240,301,396
+t=895 s | Gas=WARMUP 5s MQ7=396 mV (raw=301, Vdd=3240)
+t=896 s | Gas=WARMUP 4s MQ7=398 mV (raw=303, Vdd=3240)
+t=897 s | Gas=WARMUP 3s MQ7=396 mV (raw=302, Vdd=3237)
+t=898 s | Gas=WARMUP 2s MQ7=403 mV (raw=307, Vdd=3240)
+t=899 s | Gas=WARMUP 1s MQ7=395 mV (raw=300, Vdd=3240)
+BASELINE_START,src=auto,t_ms=900129,seconds=60,levels paused
+MQ,900,3242,303,398
+MQ1M,min=15,vdd=3242 | MQ7 mean=415 min=383 max=441
+t=900 s | Gas=BASELINE 59s MQ7=398 mV (raw=303)
+t=901 s | Gas=BASELINE 58s MQ7=380 mV (raw=289)
+t=902 s | Gas=BASELINE 57s MQ7=396 mV (raw=301)
+t=903 s | Gas=BASELINE 56s MQ7=388 mV (raw=295)
+t=904 s | Gas=BASELINE 55s MQ7=380 mV (raw=289)
+MQ,905,3240,297,390
+t=905 s | Gas=BASELINE 54s MQ7=390 mV (raw=297)
+t=906 s | Gas=BASELINE 53s MQ7=393 mV (raw=299)
+t=907 s | Gas=BASELINE 52s MQ7=396 mV (raw=302)
+t=908 s | Gas=BASELINE 51s MQ7=391 mV (raw=298)
+t=909 s | Gas=BASELINE 50s MQ7=393 mV (raw=299)
+MQ,910,3240,300,395
+t=910 s | Gas=BASELINE 49s MQ7=395 mV (raw=300)
+t=911 s | Gas=BASELINE 48s MQ7=393 mV (raw=299)
+t=912 s | Gas=BASELINE 47s MQ7=396 mV (raw=301)
+t=913 s | Gas=BASELINE 46s MQ7=390 mV (raw=296)
+t=914 s | Gas=BASELINE 45s MQ7=371 mV (raw=283)
+MQ,915,3240,283,371
+t=915 s | Gas=BASELINE 44s MQ7=371 mV (raw=283)
+t=916 s | Gas=BASELINE 43s MQ7=376 mV (raw=286)
+t=917 s | Gas=BASELINE 42s MQ7=371 mV (raw=282)
+t=918 s | Gas=BASELINE 41s MQ7=391 mV (raw=298)
+t=919 s | Gas=BASELINE 40s MQ7=385 mV (raw=292)
+MQ,920,3242,293,385
+t=920 s | Gas=BASELINE 39s MQ7=385 mV (raw=293)
+t=921 s | Gas=BASELINE 38s MQ7=388 mV (raw=295)
+t=922 s | Gas=BASELINE 37s MQ7=375 mV (raw=285)
+t=923 s | Gas=BASELINE 36s MQ7=378 mV (raw=288)
+t=924 s | Gas=BASELINE 35s MQ7=380 mV (raw=289)
+MQ,925,3242,298,391
+t=925 s | Gas=BASELINE 34s MQ7=391 mV (raw=298)
+t=926 s | Gas=BASELINE 33s MQ7=391 mV (raw=297)
+t=927 s | Gas=BASELINE 32s MQ7=400 mV (raw=304)
+t=928 s | Gas=BASELINE 31s MQ7=415 mV (raw=315)
+t=929 s | Gas=BASELINE 30s MQ7=420 mV (raw=319)
+MQ,930,3240,304,400
+t=930 s | Gas=BASELINE 29s MQ7=400 mV (raw=304)
+t=931 s | Gas=BASELINE 28s MQ7=385 mV (raw=292)
+t=932 s | Gas=BASELINE 27s MQ7=383 mV (raw=291)
+t=933 s | Gas=BASELINE 26s MQ7=416 mV (raw=316)
+t=934 s | Gas=BASELINE 25s MQ7=423 mV (raw=321)
+MQ,935,3240,310,408
+t=935 s | Gas=BASELINE 24s MQ7=408 mV (raw=310)
+t=936 s | Gas=BASELINE 23s MQ7=413 mV (raw=314)
+t=937 s | Gas=BASELINE 22s MQ7=410 mV (raw=311)
+t=938 s | Gas=BASELINE 21s MQ7=401 mV (raw=305)
+t=939 s | Gas=BASELINE 20s MQ7=406 mV (raw=309)
+MQ,940,3244,311,410
+t=940 s | Gas=BASELINE 19s MQ7=410 mV (raw=311)
+t=941 s | Gas=BASELINE 18s MQ7=405 mV (raw=308)
+t=942 s | Gas=BASELINE 17s MQ7=406 mV (raw=309)
+t=943 s | Gas=BASELINE 16s MQ7=421 mV (raw=320)
+t=944 s | Gas=BASELINE 15s MQ7=418 mV (raw=318)
+MQ,945,3240,299,393
+t=945 s | Gas=BASELINE 14s MQ7=393 mV (raw=299)
+t=946 s | Gas=BASELINE 13s MQ7=371 mV (raw=282)
+t=947 s | Gas=BASELINE 12s MQ7=413 mV (raw=314)
+t=948 s | Gas=BASELINE 11s MQ7=403 mV (raw=306)
+t=949 s | Gas=BASELINE 10s MQ7=403 mV (raw=306)
+MQ,950,3242,304,400
+t=950 s | Gas=BASELINE 9s MQ7=400 mV (raw=304)
+t=951 s | Gas=BASELINE 8s MQ7=366 mV (raw=279)
+t=952 s | Gas=BASELINE 7s MQ7=385 mV (raw=292)
+t=953 s | Gas=BASELINE 6s MQ7=410 mV (raw=312)
+t=954 s | Gas=BASELINE 5s MQ7=383 mV (raw=291)
+MQ,955,3242,291,383
+t=955 s | Gas=BASELINE 4s MQ7=383 mV (raw=291)
+t=956 s | Gas=BASELINE 3s MQ7=383 mV (raw=292)
+t=957 s | Gas=BASELINE 2s MQ7=383 mV (raw=292)
+t=958 s | Gas=BASELINE 1s MQ7=381 mV (raw=290)
+BASELINE_SET,src=auto,t_ms=959123,n=60,MQ7=393(366-423,half2-half1=+10),DRIFTING (readings still moving, press b again later)
+t=959 s | Gas=OK MQ7=381(-12) mV base=393 raw=290
+MQ,960,3240,293,385
+MQ1M,min=16,vdd=3240 | MQ7 mean=393 min=366 max=423
+t=960 s | Gas=OK MQ7=385(-8) mV base=393 raw=293
+t=961 s | Gas=OK MQ7=383(-10) mV base=393 raw=291
+t=962 s | Gas=OK MQ7=378(-15) mV base=393 raw=288
+t=963 s | Gas=OK MQ7=380(-13) mV base=393 raw=289
+t=964 s | Gas=OK MQ7=381(-12) mV base=393 raw=291
+MQ,965,3242,293,385
+t=965 s | Gas=OK MQ7=385(-8) mV base=393 raw=293
+t=966 s | Gas=OK MQ7=370(-23) mV base=393 raw=281
+t=967 s | Gas=OK MQ7=381(-12) mV base=393 raw=290
+t=968 s | Gas=OK MQ7=380(-13) mV base=393 raw=289
+t=969 s | Gas=OK MQ7=376(-17) mV base=393 raw=286
+MQ,970,3240,295,388
+t=970 s | Gas=OK MQ7=388(-5) mV base=393 raw=295
+t=971 s | Gas=OK MQ7=380(-13) mV base=393 raw=289
+t=972 s | Gas=OK MQ7=378(-15) mV base=393 raw=288
+t=973 s | Gas=OK MQ7=381(-12) mV base=393 raw=290
+t=974 s | Gas=OK MQ7=375(-18) mV base=393 raw=285
+MQ,975,3240,287,378
+t=975 s | Gas=OK MQ7=378(-15) mV base=393 raw=287
+t=976 s | Gas=OK MQ7=371(-22) mV base=393 raw=283
+t=977 s | Gas=OK MQ7=373(-20) mV base=393 raw=284
+t=978 s | Gas=OK MQ7=386(-7) mV base=393 raw=294
+t=979 s | Gas=OK MQ7=390(-3) mV base=393 raw=296
+MQ,980,3242,283,371
+t=980 s | Gas=OK MQ7=371(-22) mV base=393 raw=283
+t=981 s | Gas=OK MQ7=373(-20) mV base=393 raw=284
+t=982 s | Gas=OK MQ7=371(-22) mV base=393 raw=283
+t=983 s | Gas=OK MQ7=373(-20) mV base=393 raw=284
+t=984 s | Gas=OK MQ7=368(-25) mV base=393 raw=280
+MQ,985,3240,280,368
+t=985 s | Gas=OK MQ7=368(-25) mV base=393 raw=280
+t=986 s | Gas=OK MQ7=371(-22) mV base=393 raw=282
+t=987 s | Gas=OK MQ7=376(-17) mV base=393 raw=286
+t=988 s | Gas=OK MQ7=371(-22) mV base=393 raw=283
+t=989 s | Gas=OK MQ7=376(-17) mV base=393 raw=286
+MQ,990,3242,281,370
+t=990 s | Gas=OK MQ7=370(-23) mV base=393 raw=281
+t=991 s | Gas=OK MQ7=370(-23) mV base=393 raw=282
+t=992 s | Gas=OK MQ7=365(-28) mV base=393 raw=278
+t=993 s | Gas=OK MQ7=376(-17) mV base=393 raw=286
+t=994 s | Gas=OK MQ7=381(-12) mV base=393 raw=290
+MQ,995,3242,272,358
+t=995 s | Gas=OK MQ7=358(-35) mV base=393 raw=272
+t=996 s | Gas=OK MQ7=406(+13) mV base=393 raw=309
+t=997 s | Gas=OK MQ7=341(-52) mV base=393 raw=260
+t=998 s | Gas=OK MQ7=340(-53) mV base=393 raw=258
+t=999 s | Gas=OK MQ7=353(-40) mV base=393 raw=269
+MQ,1000,3242,254,335
+t=1000 s | Gas=OK MQ7=335(-58) mV base=393 raw=254
+t=1001 s | Gas=OK MQ7=335(-58) mV base=393 raw=255
+t=1002 s | Gas=OK MQ7=333(-60) mV base=393 raw=253
+t=1003 s | Gas=OK MQ7=330(-63) mV base=393 raw=251
+t=1004 s | Gas=OK MQ7=325(-68) mV base=393 raw=247
+MQ,1005,3242,245,321
+t=1005 s | Gas=OK MQ7=321(-72) mV base=393 raw=245
+t=1006 s | Gas=OK MQ7=326(-67) mV base=393 raw=248
+t=1007 s | Gas=OK MQ7=321(-72) mV base=393 raw=245
+t=1008 s | Gas=OK MQ7=321(-72) mV base=393 raw=244
+t=1009 s | Gas=OK MQ7=318(-75) mV base=393 raw=242
+MQ,1010,3246,238,313
+t=1010 s | Gas=OK MQ7=313(-80) mV base=393 raw=238
+t=1011 s | Gas=OK MQ7=313(-80) mV base=393 raw=238
+t=1012 s | Gas=OK MQ7=308(-85) mV base=393 raw=234
+t=1013 s | Gas=OK MQ7=315(-78) mV base=393 raw=239
+t=1014 s | Gas=OK MQ7=318(-75) mV base=393 raw=242
+MQ,1015,3242,239,315
+t=1015 s | Gas=OK MQ7=315(-78) mV base=393 raw=239
+t=1016 s | Gas=OK MQ7=313(-80) mV base=393 raw=238
+t=1017 s | Gas=OK MQ7=311(-82) mV base=393 raw=237
+t=1018 s | Gas=OK MQ7=305(-88) mV base=393 raw=232
+t=1019 s | Gas=OK MQ7=311(-82) mV base=393 raw=237
+MQ,1020,3242,234,308
+MQ1M,min=17,vdd=3242 | MQ7 mean=354 min=305 max=406
+t=1020 s | Gas=OK MQ7=308(-85) mV base=393 raw=234
+t=1021 s | Gas=OK MQ7=310(-83) mV base=393 raw=235
+t=1022 s | Gas=OK MQ7=306(-87) mV base=393 raw=233
+t=1023 s | Gas=OK MQ7=303(-90) mV base=393 raw=231
+t=1024 s | Gas=OK MQ7=300(-93) mV base=393 raw=228
+MQ,1025,3242,232,305
+t=1025 s | Gas=OK MQ7=305(-88) mV base=393 raw=232
+t=1026 s | Gas=OK MQ7=310(-83) mV base=393 raw=235
+t=1027 s | Gas=OK MQ7=291(-102) mV base=393 raw=222
+t=1028 s | Gas=OK MQ7=305(-88) mV base=393 raw=232
+t=1029 s | Gas=OK MQ7=310(-83) mV base=393 raw=236
+MQ,1030,3244,231,303
+t=1030 s | Gas=OK MQ7=303(-90) mV base=393 raw=231
+t=1031 s | Gas=OK MQ7=313(-80) mV base=393 raw=238
+t=1032 s | Gas=OK MQ7=303(-90) mV base=393 raw=230
+t=1033 s | Gas=OK MQ7=298(-95) mV base=393 raw=227
+t=1034 s | Gas=OK MQ7=335(-58) mV base=393 raw=254
+MQ,1035,3244,252,331
+t=1035 s | Gas=OK MQ7=331(-62) mV base=393 raw=252
+t=1036 s | Gas=OK MQ7=310(-83) mV base=393 raw=236
+t=1037 s | Gas=OK MQ7=303(-90) mV base=393 raw=231
+t=1038 s | Gas=OK MQ7=368(-25) mV base=393 raw=280
+t=1039 s | Gas=OK MQ7=371(-22) mV base=393 raw=283
+MQ,1040,3242,283,371
+t=1040 s | Gas=OK MQ7=371(-22) mV base=393 raw=283
+t=1041 s | Gas=OK MQ7=346(-47) mV base=393 raw=263
+t=1042 s | Gas=OK MQ7=343(-50) mV base=393 raw=261
+t=1043 s | Gas=OK MQ7=341(-52) mV base=393 raw=259
+t=1044 s | Gas=OK MQ7=413(+20) mV base=393 raw=314
+MQ,1045,3240,275,361
+t=1045 s | Gas=OK MQ7=361(-32) mV base=393 raw=275
+t=1046 s | Gas=OK MQ7=391(-2) mV base=393 raw=297
+t=1047 s | Gas=OK MQ7=368(-25) mV base=393 raw=280
+t=1048 s | Gas=OK MQ7=343(-50) mV base=393 raw=261
+t=1049 s | Gas=OK MQ7=355(-38) mV base=393 raw=270
+MQ,1050,3246,246,323
+t=1050 s | Gas=OK MQ7=323(-70) mV base=393 raw=246
+t=1051 s | Gas=OK MQ7=300(-93) mV base=393 raw=228
+t=1052 s | Gas=OK MQ7=305(-88) mV base=393 raw=232
+t=1053 s | Gas=OK MQ7=301(-92) mV base=393 raw=229
+t=1054 s | Gas=OK MQ7=298(-95) mV base=393 raw=227
+MQ,1055,3244,237,311
+t=1055 s | Gas=OK MQ7=311(-82) mV base=393 raw=237
+t=1056 s | Gas=OK MQ7=321(-72) mV base=393 raw=244
+MARK,t_ms=1056879
+t=1057 s | Gas=OK MQ7=320(-73) mV base=393 raw=243
+t=1058 s | Gas=OK MQ7=296(-97) mV base=393 raw=225
+t=1059 s | Gas=OK MQ7=265(-128) mV base=393 raw=202
+MQ,1060,3244,202,265
+t=1060 s | Gas=OK MQ7=265(-128) mV base=393 raw=202
+t=1061 s | Gas=OK MQ7=256(-137) mV base=393 raw=195
+t=1062 s | Gas=OK MQ7=263(-130) mV base=393 raw=200
+t=1063 s | Gas=OK MQ7=258(-135) mV base=393 raw=197
+t=1064 s | Gas=OK MQ7=248(-145) mV base=393 raw=189
+MQ,1065,3242,182,240
+t=1065 s | Gas=OK MQ7=240(-153) mV base=393 raw=182
+t=1066 s | Gas=OK MQ7=226(-167) mV base=393 raw=172
+t=1067 s | Gas=OK MQ7=220(-173) mV base=393 raw=167
+t=1068 s | Gas=OK MQ7=228(-165) mV base=393 raw=173
+t=1069 s | Gas=OK MQ7=200(-193) mV base=393 raw=152
+MQ,1070,3240,148,195
+t=1070 s | Gas=OK MQ7=195(-198) mV base=393 raw=148
+t=1071 s | Gas=OK MQ7=196(-197) mV base=393 raw=150
+t=1072 s | Gas=OK MQ7=190(-203) mV base=393 raw=145
+t=1073 s | Gas=OK MQ7=185(-208) mV base=393 raw=141
+t=1074 s | Gas=OK MQ7=181(-212) mV base=393 raw=138
+MQ,1075,3242,141,185
+t=1075 s | Gas=OK MQ7=185(-208) mV base=393 raw=141
+t=1076 s | Gas=OK MQ7=165(-228) mV base=393 raw=126
+t=1077 s | Gas=OK MQ7=168(-225) mV base=393 raw=128
+t=1078 s | Gas=OK MQ7=168(-225) mV base=393 raw=128
+t=1079 s | Gas=OK MQ7=166(-227) mV base=393 raw=127
+MQ,1080,3244,124,163
+MQ1M,min=18,vdd=3244 | MQ7 mean=283 min=163 max=413
+t=1080 s | Gas=OK MQ7=163(-230) mV base=393 raw=124
+t=1081 s | Gas=OK MQ7=163(-230) mV base=393 raw=124
+t=1082 s | Gas=OK MQ7=160(-233) mV base=393 raw=122
+t=1083 s | Gas=OK MQ7=161(-232) mV base=393 raw=123
+t=1084 s | Gas=OK MQ7=151(-242) mV base=393 raw=115
+MQ,1085,3244,119,156
+t=1085 s | Gas=OK MQ7=156(-237) mV base=393 raw=119
+t=1086 s | Gas=OK MQ7=140(-253) mV base=393 raw=107
+t=1087 s | Gas=OK MQ7=151(-242) mV base=393 raw=116
+t=1088 s | Gas=OK MQ7=150(-243) mV base=393 raw=114
+t=1089 s | Gas=OK MQ7=150(-243) mV base=393 raw=114
+MQ,1090,3244,108,141
+t=1090 s | Gas=OK MQ7=141(-252) mV base=393 raw=108
+t=1091 s | Gas=OK MQ7=145(-248) mV base=393 raw=110
+t=1092 s | Gas=OK MQ7=151(-242) mV base=393 raw=115
+t=1093 s | Gas=OK MQ7=153(-240) mV base=393 raw=117
+MARK,t_ms=1094194
+t=1094 s | Gas=OK MQ7=158(-235) mV base=393 raw=120
+MQ,1095,3244,121,158
+t=1095 s | Gas=OK MQ7=158(-235) mV base=393 raw=121
+t=1096 s | Gas=OK MQ7=156(-237) mV base=393 raw=119
+t=1097 s | Gas=OK MQ7=160(-233) mV base=393 raw=122
+t=1098 s | Gas=OK MQ7=158(-235) mV base=393 raw=120
+t=1099 s | Gas=OK MQ7=163(-230) mV base=393 raw=124
+MQ,1100,3244,123,161
+t=1100 s | Gas=OK MQ7=161(-232) mV base=393 raw=123
+t=1101 s | Gas=OK MQ7=161(-232) mV base=393 raw=123
+t=1102 s | Gas=OK MQ7=161(-232) mV base=393 raw=123
+t=1103 s | Gas=OK MQ7=166(-227) mV base=393 raw=127
+t=1104 s | Gas=OK MQ7=163(-230) mV base=393 raw=125
+MQ,1105,3242,126,165
+t=1105 s | Gas=OK MQ7=165(-228) mV base=393 raw=126
+t=1106 s | Gas=OK MQ7=176(-217) mV base=393 raw=134
+t=1107 s | Gas=OK MQ7=168(-225) mV base=393 raw=128
+t=1108 s | Gas=OK MQ7=151(-242) mV base=393 raw=116
+t=1109 s | Gas=OK MQ7=166(-227) mV base=393 raw=127
+MQ,1110,3242,132,173
+t=1110 s | Gas=OK MQ7=173(-220) mV base=393 raw=132
+t=1111 s | Gas=OK MQ7=171(-222) mV base=393 raw=131
+t=1112 s | Gas=OK MQ7=176(-217) mV base=393 raw=135
+t=1113 s | Gas=OK MQ7=173(-220) mV base=393 raw=132
+t=1114 s | Gas=OK MQ7=173(-220) mV base=393 raw=132
+MQ,1115,3242,131,171
+t=1115 s | Gas=OK MQ7=171(-222) mV base=393 raw=131
+t=1116 s | Gas=OK MQ7=176(-217) mV base=393 raw=135
+t=1117 s | Gas=OK MQ7=180(-213) mV base=393 raw=137
+t=1118 s | Gas=OK MQ7=170(-223) mV base=393 raw=129
+t=1119 s | Gas=OK MQ7=176(-217) mV base=393 raw=135
+MQ,1120,3244,140,183
+t=1120 s | Gas=OK MQ7=183(-210) mV base=393 raw=140
+t=1121 s | Gas=OK MQ7=171(-222) mV base=393 raw=131
+t=1122 s | Gas=OK MQ7=186(-207) mV base=393 raw=142
+t=1123 s | Gas=OK MQ7=178(-215) mV base=393 raw=136
+t=1124 s | Gas=OK MQ7=190(-203) mV base=393 raw=145
+MQ,1125,3242,138,181
+t=1125 s | Gas=OK MQ7=181(-212) mV base=393 raw=138
+t=1126 s | Gas=OK MQ7=176(-217) mV base=393 raw=135
+t=1127 s | Gas=OK MQ7=188(-205) mV base=393 raw=143
+t=1128 s | Gas=OK MQ7=173(-220) mV base=393 raw=132
+t=1129 s | Gas=OK MQ7=185(-208) mV base=393 raw=141
+MQ,1130,3244,144,190
+t=1130 s | Gas=OK MQ7=190(-203) mV base=393 raw=144
+t=1131 s | Gas=OK MQ7=195(-198) mV base=393 raw=148
+t=1132 s | Gas=OK MQ7=188(-205) mV base=393 raw=143
+t=1133 s | Gas=OK MQ7=200(-193) mV base=393 raw=152
+t=1134 s | Gas=OK MQ7=200(-193) mV base=393 raw=152
+MQ,1135,3242,149,195
+t=1135 s | Gas=OK MQ7=195(-198) mV base=393 raw=149
+t=1136 s | Gas=OK MQ7=196(-197) mV base=393 raw=150
+t=1137 s | Gas=OK MQ7=201(-192) mV base=393 raw=153
+t=1138 s | Gas=OK MQ7=190(-203) mV base=393 raw=144
+t=1139 s | Gas=OK MQ7=183(-210) mV base=393 raw=139
+MQ,1140,3240,147,193
+MQ1M,min=19,vdd=3240 | MQ7 mean=170 min=140 max=201
+t=1140 s | Gas=OK MQ7=193(-200) mV base=393 raw=147
+t=1141 s | Gas=OK MQ7=213(-180) mV base=393 raw=162
+t=1142 s | Gas=OK MQ7=221(-172) mV base=393 raw=169
+t=1143 s | Gas=OK MQ7=221(-172) mV base=393 raw=168
+t=1144 s | Gas=OK MQ7=210(-183) mV base=393 raw=160
+MQ,1145,3240,165,216
+t=1145 s | Gas=OK MQ7=216(-177) mV base=393 raw=165
+t=1146 s | Gas=OK MQ7=220(-173) mV base=393 raw=168
+t=1147 s | Gas=OK MQ7=221(-172) mV base=393 raw=169
+t=1148 s | Gas=OK MQ7=215(-178) mV base=393 raw=164
+t=1149 s | Gas=OK MQ7=225(-168) mV base=393 raw=171
+MQ,1150,3242,173,226
+t=1150 s | Gas=OK MQ7=226(-167) mV base=393 raw=173
+t=1151 s | Gas=OK MQ7=226(-167) mV base=393 raw=172
+t=1152 s | Gas=OK MQ7=228(-165) mV base=393 raw=174
+t=1153 s | Gas=OK MQ7=201(-192) mV base=393 raw=153
+t=1154 s | Gas=OK MQ7=198(-195) mV base=393 raw=151
+MQ,1155,3242,155,203
+t=1155 s | Gas=OK MQ7=203(-190) mV base=393 raw=155
+t=1156 s | Gas=OK MQ7=186(-207) mV base=393 raw=142
+t=1157 s | Gas=OK MQ7=196(-197) mV base=393 raw=150
+t=1158 s | Gas=OK MQ7=233(-160) mV base=393 raw=178
+t=1159 s | Gas=OK MQ7=233(-160) mV base=393 raw=177
+MQ,1160,3244,169,221
+t=1160 s | Gas=OK MQ7=221(-172) mV base=393 raw=169
+t=1161 s | Gas=OK MQ7=213(-180) mV base=393 raw=162
+t=1162 s | Gas=OK MQ7=228(-165) mV base=393 raw=174
+t=1163 s | Gas=OK MQ7=226(-167) mV base=393 raw=172
+t=1164 s | Gas=OK MQ7=228(-165) mV base=393 raw=174
+MQ,1165,3242,171,225
+t=1165 s | Gas=OK MQ7=225(-168) mV base=393 raw=171
+t=1166 s | Gas=OK MQ7=215(-178) mV base=393 raw=164
+t=1167 s | Gas=OK MQ7=203(-190) mV base=393 raw=155
+t=1168 s | Gas=OK MQ7=208(-185) mV base=393 raw=159
+t=1169 s | Gas=OK MQ7=210(-183) mV base=393 raw=160
+MQ,1170,3242,153,201
+t=1170 s | Gas=OK MQ7=201(-192) mV base=393 raw=153
+t=1171 s | Gas=OK MQ7=206(-187) mV base=393 raw=157
+t=1172 s | Gas=OK MQ7=201(-192) mV base=393 raw=153
+t=1173 s | Gas=OK MQ7=198(-195) mV base=393 raw=151
+t=1174 s | Gas=OK MQ7=200(-193) mV base=393 raw=152
+MQ,1175,3240,148,195
+t=1175 s | Gas=OK MQ7=195(-198) mV base=393 raw=148
+t=1176 s | Gas=OK MQ7=201(-192) mV base=393 raw=153
+t=1177 s | Gas=OK MQ7=203(-190) mV base=393 raw=155
+t=1178 s | Gas=OK MQ7=251(-142) mV base=393 raw=191
+t=1179 s | Gas=OK MQ7=250(-143) mV base=393 raw=190
+MQ,1180,3240,198,260
+t=1180 s | Gas=OK MQ7=260(-133) mV base=393 raw=198
+t=1181 s | Gas=OK MQ7=265(-128) mV base=393 raw=202
+t=1182 s | Gas=OK MQ7=265(-128) mV base=393 raw=202
+t=1183 s | Gas=OK MQ7=233(-160) mV base=393 raw=178
+t=1184 s | Gas=OK MQ7=266(-127) mV base=393 raw=203
+MQ,1185,3244,199,261
+t=1185 s | Gas=OK MQ7=261(-132) mV base=393 raw=199
+t=1186 s | Gas=OK MQ7=265(-128) mV base=393 raw=202
+t=1187 s | Gas=OK MQ7=266(-127) mV base=393 raw=203
+t=1188 s | Gas=OK MQ7=271(-122) mV base=393 raw=206
+t=1189 s | Gas=OK MQ7=263(-130) mV base=393 raw=200
+MQ,1190,3242,204,268
+t=1190 s | Gas=OK MQ7=268(-125) mV base=393 raw=204
+t=1191 s | Gas=OK MQ7=271(-122) mV base=393 raw=206
+t=1192 s | Gas=OK MQ7=270(-123) mV base=393 raw=205
+t=1193 s | Gas=OK MQ7=273(-120) mV base=393 raw=208
+t=1194 s | Gas=OK MQ7=248(-145) mV base=393 raw=189
+MQ,1195,3240,188,246
+t=1195 s | Gas=OK MQ7=246(-147) mV base=393 raw=188
+t=1196 s | Gas=OK MQ7=250(-143) mV base=393 raw=190
+t=1197 s | Gas=OK MQ7=256(-137) mV base=393 raw=195
+t=1198 s | Gas=OK MQ7=241(-152) mV base=393 raw=184
+t=1199 s | Gas=OK MQ7=240(-153) mV base=393 raw=183
+MQ,1200,3242,186,245
+MQ1M,min=20,vdd=3242 | MQ7 mean=229 min=186 max=273
+t=1200 s | Gas=OK MQ7=245(-148) mV base=393 raw=186
+t=1201 s | Gas=OK MQ7=248(-145) mV base=393 raw=189
+t=1202 s | Gas=OK MQ7=240(-153) mV base=393 raw=183
+t=1203 s | Gas=OK MQ7=246(-147) mV base=393 raw=187
+t=1204 s | Gas=OK MQ7=243(-150) mV base=393 raw=185
+MQ,1205,3240,187,245
+t=1205 s | Gas=OK MQ7=245(-148) mV base=393 raw=187
+t=1206 s | Gas=OK MQ7=243(-150) mV base=393 raw=185
+t=1207 s | Gas=OK MQ7=248(-145) mV base=393 raw=189
+t=1208 s | Gas=OK MQ7=246(-147) mV base=393 raw=187
+t=1209 s | Gas=OK MQ7=250(-143) mV base=393 raw=190
+MQ,1210,3242,191,251
+t=1210 s | Gas=OK MQ7=251(-142) mV base=393 raw=191
+t=1211 s | Gas=OK MQ7=246(-147) mV base=393 raw=188
+t=1212 s | Gas=OK MQ7=238(-155) mV base=393 raw=181
+t=1213 s | Gas=OK MQ7=246(-147) mV base=393 raw=188
+t=1214 s | Gas=OK MQ7=245(-148) mV base=393 raw=187
+MQ,1215,3242,188,246
+t=1215 s | Gas=OK MQ7=246(-147) mV base=393 raw=188
+t=1216 s | Gas=OK MQ7=248(-145) mV base=393 raw=189
+t=1217 s | Gas=OK MQ7=256(-137) mV base=393 raw=195
+t=1218 s | Gas=OK MQ7=248(-145) mV base=393 raw=189
+t=1219 s | Gas=OK MQ7=245(-148) mV base=393 raw=186
+MQ,1220,3242,190,250
+t=1220 s | Gas=OK MQ7=250(-143) mV base=393 raw=190
+t=1221 s | Gas=OK MQ7=250(-143) mV base=393 raw=190
+t=1222 s | Gas=OK MQ7=251(-142) mV base=393 raw=191
+t=1223 s | Gas=OK MQ7=253(-140) mV base=393 raw=192
+t=1224 s | Gas=OK MQ7=245(-148) mV base=393 raw=186
+MQ,1225,3240,194,255
+t=1225 s | Gas=OK MQ7=255(-138) mV base=393 raw=194
+t=1226 s | Gas=OK MQ7=246(-147) mV base=393 raw=188
+t=1227 s | Gas=OK MQ7=251(-142) mV base=393 raw=191
+t=1228 s | Gas=OK MQ7=256(-137) mV base=393 raw=195
+t=1229 s | Gas=OK MQ7=261(-132) mV base=393 raw=199
+MQ,1230,3242,195,256
+t=1230 s | Gas=OK MQ7=256(-137) mV base=393 raw=195
+t=1231 s | Gas=OK MQ7=253(-140) mV base=393 raw=193
+t=1232 s | Gas=OK MQ7=263(-130) mV base=393 raw=200
+t=1233 s | Gas=OK MQ7=258(-135) mV base=393 raw=197
+t=1234 s | Gas=OK MQ7=258(-135) mV base=393 raw=196
+MQ,1235,3244,203,266
+t=1235 s | Gas=OK MQ7=266(-127) mV base=393 raw=203
+t=1236 s | Gas=OK MQ7=258(-135) mV base=393 raw=197
+t=1237 s | Gas=OK MQ7=261(-132) mV base=393 raw=199
+t=1238 s | Gas=OK MQ7=260(-133) mV base=393 raw=198
+t=1239 s | Gas=OK MQ7=263(-130) mV base=393 raw=200
+MQ,1240,3242,196,258
+t=1240 s | Gas=OK MQ7=258(-135) mV base=393 raw=196
+t=1241 s | Gas=OK MQ7=273(-120) mV base=393 raw=208
+t=1242 s | Gas=OK MQ7=265(-128) mV base=393 raw=202
+t=1243 s | Gas=OK MQ7=260(-133) mV base=393 raw=198
+t=1244 s | Gas=OK MQ7=268(-125) mV base=393 raw=204
+MQ,1245,3242,204,268
+t=1245 s | Gas=OK MQ7=268(-125) mV base=393 raw=204
+t=1246 s | Gas=OK MQ7=260(-133) mV base=393 raw=198
+t=1247 s | Gas=OK MQ7=270(-123) mV base=393 raw=205
+t=1248 s | Gas=OK MQ7=273(-120) mV base=393 raw=208
+t=1249 s | Gas=OK MQ7=275(-118) mV base=393 raw=209
+MQ,1250,3240,208,273
+t=1250 s | Gas=OK MQ7=273(-120) mV base=393 raw=208
+t=1251 s | Gas=OK MQ7=278(-115) mV base=393 raw=211
+t=1252 s | Gas=OK MQ7=275(-118) mV base=393 raw=209
+t=1253 s | Gas=OK MQ7=268(-125) mV base=393 raw=204
+t=1254 s | Gas=OK MQ7=283(-110) mV base=393 raw=215
+MQ,1255,3242,212,278
+t=1255 s | Gas=OK MQ7=278(-115) mV base=393 raw=212
+t=1256 s | Gas=OK MQ7=283(-110) mV base=393 raw=216
+t=1257 s | Gas=OK MQ7=281(-112) mV base=393 raw=214
+t=1258 s | Gas=OK MQ7=283(-110) mV base=393 raw=215
+t=1259 s | Gas=OK MQ7=278(-115) mV base=393 raw=212
+MQ,1260,3242,214,281
+MQ1M,min=21,vdd=3242 | MQ7 mean=258 min=238 max=283
+t=1260 s | Gas=OK MQ7=281(-112) mV base=393 raw=214
+t=1261 s | Gas=OK MQ7=283(-110) mV base=393 raw=215
+t=1262 s | Gas=OK MQ7=281(-112) mV base=393 raw=214
+t=1263 s | Gas=OK MQ7=280(-113) mV base=393 raw=213
+t=1264 s | Gas=OK MQ7=283(-110) mV base=393 raw=215
+MQ,1265,3242,220,290
+t=1265 s | Gas=OK MQ7=290(-103) mV base=393 raw=220
+t=1266 s | Gas=OK MQ7=275(-118) mV base=393 raw=209
+t=1267 s | Gas=OK MQ7=273(-120) mV base=393 raw=208
+t=1268 s | Gas=OK MQ7=278(-115) mV base=393 raw=212
+t=1269 s | Gas=OK MQ7=278(-115) mV base=393 raw=211
+MQ,1270,3240,210,276
+t=1270 s | Gas=OK MQ7=276(-117) mV base=393 raw=210
+t=1271 s | Gas=OK MQ7=288(-105) mV base=393 raw=219
+t=1272 s | Gas=OK MQ7=280(-113) mV base=393 raw=213
+t=1273 s | Gas=OK MQ7=280(-113) mV base=393 raw=213
+t=1274 s | Gas=OK MQ7=283(-110) mV base=393 raw=215
+MQ,1275,3242,213,280
+t=1275 s | Gas=OK MQ7=280(-113) mV base=393 raw=213
+t=1276 s | Gas=OK MQ7=280(-113) mV base=393 raw=213
+t=1277 s | Gas=OK MQ7=278(-115) mV base=393 raw=212
+t=1278 s | Gas=OK MQ7=278(-115) mV base=393 raw=211
+t=1279 s | Gas=OK MQ7=285(-108) mV base=393 raw=217
+MQ,1280,3244,215,283
+t=1280 s | Gas=OK MQ7=283(-110) mV base=393 raw=215
+t=1281 s | Gas=OK MQ7=288(-105) mV base=393 raw=219
+t=1282 s | Gas=OK MQ7=288(-105) mV base=393 raw=219
+t=1283 s | Gas=OK MQ7=285(-108) mV base=393 raw=216
+t=1284 s | Gas=OK MQ7=298(-95) mV base=393 raw=227
+MQ,1285,3242,219,288
+t=1285 s | Gas=OK MQ7=288(-105) mV base=393 raw=219
+t=1286 s | Gas=OK MQ7=291(-102) mV base=393 raw=222
+t=1287 s | Gas=OK MQ7=290(-103) mV base=393 raw=220
+t=1288 s | Gas=OK MQ7=291(-102) mV base=393 raw=222
+t=1289 s | Gas=OK MQ7=290(-103) mV base=393 raw=221
+MQ,1290,3240,218,286
+t=1290 s | Gas=OK MQ7=286(-107) mV base=393 raw=218
+t=1291 s | Gas=OK MQ7=293(-100) mV base=393 raw=223
+t=1292 s | Gas=OK MQ7=291(-102) mV base=393 raw=222
+t=1293 s | Gas=OK MQ7=296(-97) mV base=393 raw=226
+t=1294 s | Gas=OK MQ7=301(-92) mV base=393 raw=229
+MQ,1295,3242,224,295
+t=1295 s | Gas=OK MQ7=295(-98) mV base=393 raw=224
+t=1296 s | Gas=OK MQ7=296(-97) mV base=393 raw=225
+t=1297 s | Gas=OK MQ7=295(-98) mV base=393 raw=224
+t=1298 s | Gas=OK MQ7=295(-98) mV base=393 raw=224
+t=1299 s | Gas=OK MQ7=301(-92) mV base=393 raw=229
+MQ,1300,3242,219,288
+t=1300 s | Gas=OK MQ7=288(-105) mV base=393 raw=219
+t=1301 s | Gas=OK MQ7=298(-95) mV base=393 raw=227
+t=1302 s | Gas=OK MQ7=298(-95) mV base=393 raw=227
+t=1303 s | Gas=OK MQ7=303(-90) mV base=393 raw=230
+t=1304 s | Gas=OK MQ7=296(-97) mV base=393 raw=226
+MQ,1305,3242,231,303
+t=1305 s | Gas=OK MQ7=303(-90) mV base=393 raw=231
+t=1306 s | Gas=OK MQ7=315(-78) mV base=393 raw=239
+t=1307 s | Gas=OK MQ7=318(-75) mV base=393 raw=242
+t=1308 s | Gas=OK MQ7=306(-87) mV base=393 raw=233
+t=1309 s | Gas=OK MQ7=310(-83) mV base=393 raw=235
+MQ,1310,3242,232,305
+t=1310 s | Gas=OK MQ7=305(-88) mV base=393 raw=232
+t=1311 s | Gas=OK MQ7=308(-85) mV base=393 raw=234
+t=1312 s | Gas=OK MQ7=310(-83) mV base=393 raw=236
+t=1313 s | Gas=OK MQ7=315(-78) mV base=393 raw=239
+t=1314 s | Gas=OK MQ7=315(-78) mV base=393 raw=239
+MQ,1315,3242,238,313
+t=1315 s | Gas=OK MQ7=313(-80) mV base=393 raw=238
+t=1316 s | Gas=OK MQ7=310(-83) mV base=393 raw=236
+t=1317 s | Gas=OK MQ7=315(-78) mV base=393 raw=239
+t=1318 s | Gas=OK MQ7=315(-78) mV base=393 raw=240
+t=1319 s | Gas=OK MQ7=308(-85) mV base=393 raw=234
+MQ,1320,3242,237,311
+MQ1M,min=22,vdd=3242 | MQ7 mean=293 min=273 max=318
+t=1320 s | Gas=OK MQ7=311(-82) mV base=393 raw=237
+t=1321 s | Gas=OK MQ7=313(-80) mV base=393 raw=238
+t=1322 s | Gas=OK MQ7=318(-75) mV base=393 raw=242
+t=1323 s | Gas=OK MQ7=308(-85) mV base=393 raw=234
+t=1324 s | Gas=OK MQ7=316(-77) mV base=393 raw=240
+MQ,1325,3242,240,315
+t=1325 s | Gas=OK MQ7=315(-78) mV base=393 raw=240
+t=1326 s | Gas=OK MQ7=315(-78) mV base=393 raw=239
+t=1327 s | Gas=OK MQ7=316(-77) mV base=393 raw=241
+t=1328 s | Gas=OK MQ7=310(-83) mV base=393 raw=235
+t=1329 s | Gas=OK MQ7=316(-77) mV base=393 raw=241
+MQ,1330,3240,237,311
+t=1330 s | Gas=OK MQ7=311(-82) mV base=393 raw=237
+t=1331 s | Gas=OK MQ7=320(-73) mV base=393 raw=243
+t=1332 s | Gas=OK MQ7=311(-82) mV base=393 raw=237
+t=1333 s | Gas=OK MQ7=326(-67) mV base=393 raw=249
+t=1334 s | Gas=OK MQ7=316(-77) mV base=393 raw=241
+MQ,1335,3240,247,325
+t=1335 s | Gas=OK MQ7=325(-68) mV base=393 raw=247
+t=1336 s | Gas=OK MQ7=321(-72) mV base=393 raw=245
+t=1337 s | Gas=OK MQ7=325(-68) mV base=393 raw=248
+t=1338 s | Gas=OK MQ7=325(-68) mV base=393 raw=248
+t=1339 s | Gas=OK MQ7=321(-72) mV base=393 raw=245
+MQ,1340,3237,247,325
+t=1340 s | Gas=OK MQ7=325(-68) mV base=393 raw=247
+t=1341 s | Gas=OK MQ7=328(-65) mV base=393 raw=250
+t=1342 s | Gas=OK MQ7=316(-77) mV base=393 raw=241
+t=1343 s | Gas=OK MQ7=321(-72) mV base=393 raw=245
+t=1344 s | Gas=OK MQ7=320(-73) mV base=393 raw=243
+MQ,1345,3237,243,320
+t=1345 s | Gas=OK MQ7=320(-73) mV base=393 raw=243
+t=1346 s | Gas=OK MQ7=306(-87) mV base=393 raw=234
+t=1347 s | Gas=OK MQ7=321(-72) mV base=393 raw=244
+t=1348 s | Gas=OK MQ7=321(-72) mV base=393 raw=244
+t=1349 s | Gas=OK MQ7=325(-68) mV base=393 raw=247
+MQ,1350,3237,248,325
+t=1350 s | Gas=OK MQ7=325(-68) mV base=393 raw=248
+t=1351 s | Gas=OK MQ7=325(-68) mV base=393 raw=248
+t=1352 s | Gas=OK MQ7=318(-75) mV base=393 raw=242
+t=1353 s | Gas=OK MQ7=320(-73) mV base=393 raw=244
+t=1354 s | Gas=OK MQ7=323(-70) mV base=393 raw=246
+MQ,1355,3235,251,330
+t=1355 s | Gas=OK MQ7=330(-63) mV base=393 raw=251
+t=1356 s | Gas=OK MQ7=326(-67) mV base=393 raw=249
+t=1357 s | Gas=OK MQ7=336(-57) mV base=393 raw=257
+t=1358 s | Gas=OK MQ7=325(-68) mV base=393 raw=248
+t=1359 s | Gas=OK MQ7=325(-68) mV base=393 raw=248
+MQ,1360,3237,245,321
+t=1360 s | Gas=OK MQ7=321(-72) mV base=393 raw=245
+t=1361 s | Gas=OK MQ7=321(-72) mV base=393 raw=244
+t=1362 s | Gas=OK MQ7=325(-68) mV base=393 raw=248
+t=1363 s | Gas=OK MQ7=326(-67) mV base=393 raw=249
+t=1364 s | Gas=OK MQ7=328(-65) mV base=393 raw=250
+MQ,1365,3242,245,321
+t=1365 s | Gas=OK MQ7=321(-72) mV base=393 raw=245
+t=1366 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+t=1367 s | Gas=OK MQ7=326(-67) mV base=393 raw=249
+t=1368 s | Gas=OK MQ7=338(-55) mV base=393 raw=258
+t=1369 s | Gas=OK MQ7=326(-67) mV base=393 raw=248
+MQ,1370,3237,240,315
+t=1370 s | Gas=OK MQ7=315(-78) mV base=393 raw=240
+t=1371 s | Gas=OK MQ7=320(-73) mV base=393 raw=243
+t=1372 s | Gas=OK MQ7=316(-77) mV base=393 raw=241
+t=1373 s | Gas=OK MQ7=321(-72) mV base=393 raw=244
+t=1374 s | Gas=OK MQ7=323(-70) mV base=393 raw=246
+MQ,1375,3235,245,321
+t=1375 s | Gas=OK MQ7=321(-72) mV base=393 raw=245
+t=1376 s | Gas=OK MQ7=316(-77) mV base=393 raw=241
+t=1377 s | Gas=OK MQ7=321(-72) mV base=393 raw=244
+t=1378 s | Gas=OK MQ7=318(-75) mV base=393 raw=242
+t=1379 s | Gas=OK MQ7=320(-73) mV base=393 raw=243
+MQ,1380,3240,246,323
+MQ1M,min=23,vdd=3240 | MQ7 mean=321 min=306 max=338
+t=1380 s | Gas=OK MQ7=323(-70) mV base=393 raw=246
+t=1381 s | Gas=OK MQ7=321(-72) mV base=393 raw=244
+t=1382 s | Gas=OK MQ7=320(-73) mV base=393 raw=243
+t=1383 s | Gas=OK MQ7=316(-77) mV base=393 raw=241
+t=1384 s | Gas=OK MQ7=316(-77) mV base=393 raw=241
+MQ,1385,3240,242,318
+t=1385 s | Gas=OK MQ7=318(-75) mV base=393 raw=242
+t=1386 s | Gas=OK MQ7=310(-83) mV base=393 raw=236
+t=1387 s | Gas=OK MQ7=318(-75) mV base=393 raw=242
+t=1388 s | Gas=OK MQ7=313(-80) mV base=393 raw=238
+t=1389 s | Gas=OK MQ7=326(-67) mV base=393 raw=249
+MQ,1390,3240,247,325
+t=1390 s | Gas=OK MQ7=325(-68) mV base=393 raw=247
+t=1391 s | Gas=OK MQ7=321(-72) mV base=393 raw=245
+t=1392 s | Gas=OK MQ7=325(-68) mV base=393 raw=247
+t=1393 s | Gas=OK MQ7=330(-63) mV base=393 raw=251
+t=1394 s | Gas=OK MQ7=326(-67) mV base=393 raw=248
+MQ,1395,3237,245,321
+t=1395 s | Gas=OK MQ7=321(-72) mV base=393 raw=245
+t=1396 s | Gas=OK MQ7=326(-67) mV base=393 raw=248
+t=1397 s | Gas=OK MQ7=325(-68) mV base=393 raw=248
+t=1398 s | Gas=OK MQ7=325(-68) mV base=393 raw=247
+t=1399 s | Gas=OK MQ7=331(-62) mV base=393 raw=252
+MQ,1400,3240,249,326
+t=1400 s | Gas=OK MQ7=326(-67) mV base=393 raw=249
+t=1401 s | Gas=OK MQ7=331(-62) mV base=393 raw=253
+t=1402 s | Gas=OK MQ7=330(-63) mV base=393 raw=251
+t=1403 s | Gas=OK MQ7=331(-62) mV base=393 raw=252
+t=1404 s | Gas=OK MQ7=331(-62) mV base=393 raw=253
+MQ,1405,3237,252,331
+t=1405 s | Gas=OK MQ7=331(-62) mV base=393 raw=252
+t=1406 s | Gas=OK MQ7=325(-68) mV base=393 raw=248
+t=1407 s | Gas=OK MQ7=325(-68) mV base=393 raw=247
+t=1408 s | Gas=OK MQ7=303(-90) mV base=393 raw=231
+t=1409 s | Gas=OK MQ7=285(-108) mV base=393 raw=217
+MQ,1410,3237,217,285
+t=1410 s | Gas=OK MQ7=285(-108) mV base=393 raw=217
+t=1411 s | Gas=OK MQ7=288(-105) mV base=393 raw=220
+t=1412 s | Gas=OK MQ7=325(-68) mV base=393 raw=247
+t=1413 s | Gas=OK MQ7=333(-60) mV base=393 raw=253
+t=1414 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+MQ,1415,3240,254,333
+t=1415 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+t=1416 s | Gas=OK MQ7=331(-62) mV base=393 raw=252
+t=1417 s | Gas=OK MQ7=343(-50) mV base=393 raw=261
+t=1418 s | Gas=OK MQ7=333(-60) mV base=393 raw=253
+t=1419 s | Gas=OK MQ7=335(-58) mV base=393 raw=255
+MQ,1420,3242,260,341
+t=1420 s | Gas=OK MQ7=341(-52) mV base=393 raw=260
+t=1421 s | Gas=OK MQ7=340(-53) mV base=393 raw=258
+t=1422 s | Gas=OK MQ7=341(-52) mV base=393 raw=260
+t=1423 s | Gas=OK MQ7=338(-55) mV base=393 raw=257
+t=1424 s | Gas=OK MQ7=366(-27) mV base=393 raw=279
+MQ,1425,3242,225,296
+t=1425 s | Gas=OK MQ7=296(-97) mV base=393 raw=225
+t=1426 s | Gas=OK MQ7=290(-103) mV base=393 raw=220
+t=1427 s | Gas=OK MQ7=300(-93) mV base=393 raw=228
+t=1428 s | Gas=OK MQ7=300(-93) mV base=393 raw=228
+t=1429 s | Gas=OK MQ7=303(-90) mV base=393 raw=230
+MQ,1430,3244,237,311
+t=1430 s | Gas=OK MQ7=311(-82) mV base=393 raw=237
+t=1431 s | Gas=OK MQ7=316(-77) mV base=393 raw=241
+t=1432 s | Gas=OK MQ7=320(-73) mV base=393 raw=243
+t=1433 s | Gas=OK MQ7=321(-72) mV base=393 raw=245
+t=1434 s | Gas=OK MQ7=303(-90) mV base=393 raw=231
+MQ,1435,3242,238,313
+t=1435 s | Gas=OK MQ7=313(-80) mV base=393 raw=238
+t=1436 s | Gas=OK MQ7=326(-67) mV base=393 raw=248
+t=1437 s | Gas=OK MQ7=316(-77) mV base=393 raw=241
+t=1438 s | Gas=OK MQ7=331(-62) mV base=393 raw=252
+t=1439 s | Gas=OK MQ7=328(-65) mV base=393 raw=250
+MQ,1440,3244,257,338
+MQ1M,min=24,vdd=3244 | MQ7 mean=321 min=285 max=366
+t=1440 s | Gas=OK MQ7=338(-55) mV base=393 raw=257
+t=1441 s | Gas=OK MQ7=356(-37) mV base=393 raw=271
+t=1442 s | Gas=OK MQ7=348(-45) mV base=393 raw=265
+t=1443 s | Gas=OK MQ7=343(-50) mV base=393 raw=261
+t=1444 s | Gas=OK MQ7=346(-47) mV base=393 raw=264
+MQ,1445,3240,258,340
+t=1445 s | Gas=OK MQ7=340(-53) mV base=393 raw=258
+t=1446 s | Gas=OK MQ7=345(-48) mV base=393 raw=262
+t=1447 s | Gas=OK MQ7=346(-47) mV base=393 raw=264
+t=1448 s | Gas=OK MQ7=351(-42) mV base=393 raw=267
+t=1449 s | Gas=OK MQ7=356(-37) mV base=393 raw=271
+MQ,1450,3242,274,360
+t=1450 s | Gas=OK MQ7=360(-33) mV base=393 raw=274
+t=1451 s | Gas=OK MQ7=361(-32) mV base=393 raw=275
+t=1452 s | Gas=OK MQ7=360(-33) mV base=393 raw=274
+t=1453 s | Gas=OK MQ7=356(-37) mV base=393 raw=271
+t=1454 s | Gas=OK MQ7=373(-20) mV base=393 raw=284
+MQ,1455,3240,275,361
+t=1455 s | Gas=OK MQ7=361(-32) mV base=393 raw=275
+t=1456 s | Gas=OK MQ7=361(-32) mV base=393 raw=275
+t=1457 s | Gas=OK MQ7=348(-45) mV base=393 raw=265
+t=1458 s | Gas=OK MQ7=388(-5) mV base=393 raw=295
+t=1459 s | Gas=OK MQ7=381(-12) mV base=393 raw=290
+MQ,1460,3237,294,386
+t=1460 s | Gas=OK MQ7=386(-7) mV base=393 raw=294
+t=1461 s | Gas=OK MQ7=376(-17) mV base=393 raw=286
+t=1462 s | Gas=OK MQ7=368(-25) mV base=393 raw=280
+t=1463 s | Gas=OK MQ7=381(-12) mV base=393 raw=290
+t=1464 s | Gas=OK MQ7=370(-23) mV base=393 raw=281
+MQ,1465,3240,290,381
+t=1465 s | Gas=OK MQ7=381(-12) mV base=393 raw=290
+t=1466 s | Gas=OK MQ7=371(-22) mV base=393 raw=283
+t=1467 s | Gas=OK MQ7=376(-17) mV base=393 raw=286
+t=1468 s | Gas=OK MQ7=378(-15) mV base=393 raw=288
+t=1469 s | Gas=OK MQ7=388(-5) mV base=393 raw=295
+MQ,1470,3237,292,383
+t=1470 s | Gas=OK MQ7=383(-10) mV base=393 raw=292
+t=1471 s | Gas=OK MQ7=383(-10) mV base=393 raw=291
+t=1472 s | Gas=OK MQ7=385(-8) mV base=393 raw=293
+t=1473 s | Gas=OK MQ7=373(-20) mV base=393 raw=284
+t=1474 s | Gas=OK MQ7=393(+0) mV base=393 raw=300
+MQ,1475,3237,309,406
+t=1475 s | Gas=OK MQ7=406(+13) mV base=393 raw=309
+t=1476 s | Gas=OK MQ7=418(+25) mV base=393 raw=319
+t=1477 s | Gas=OK MQ7=405(+12) mV base=393 raw=308
+t=1478 s | Gas=OK MQ7=386(-7) mV base=393 raw=294
+t=1479 s | Gas=OK MQ7=363(-30) mV base=393 raw=276
+MQ,1480,3240,281,370
+t=1480 s | Gas=OK MQ7=370(-23) mV base=393 raw=281
+t=1481 s | Gas=OK MQ7=366(-27) mV base=393 raw=279
+t=1482 s | Gas=OK MQ7=351(-42) mV base=393 raw=268
+t=1483 s | Gas=OK MQ7=365(-28) mV base=393 raw=277
+t=1484 s | Gas=OK MQ7=366(-27) mV base=393 raw=279
+MQ,1485,3240,276,363
+t=1485 s | Gas=OK MQ7=363(-30) mV base=393 raw=276
+t=1486 s | Gas=OK MQ7=358(-35) mV base=393 raw=273
+t=1487 s | Gas=OK MQ7=358(-35) mV base=393 raw=273
+t=1488 s | Gas=OK MQ7=371(-22) mV base=393 raw=282
+t=1489 s | Gas=OK MQ7=360(-33) mV base=393 raw=274
+MQ,1490,3242,272,358
+t=1490 s | Gas=OK MQ7=358(-35) mV base=393 raw=272
+t=1491 s | Gas=OK MQ7=356(-37) mV base=393 raw=272
+t=1492 s | Gas=OK MQ7=355(-38) mV base=393 raw=270
+t=1493 s | Gas=OK MQ7=351(-42) mV base=393 raw=267
+t=1494 s | Gas=OK MQ7=351(-42) mV base=393 raw=268
+MQ,1495,3235,265,348
+t=1495 s | Gas=OK MQ7=348(-45) mV base=393 raw=265
+t=1496 s | Gas=OK MQ7=351(-42) mV base=393 raw=267
+t=1497 s | Gas=OK MQ7=351(-42) mV base=393 raw=268
+t=1498 s | Gas=OK MQ7=345(-48) mV base=393 raw=263
+t=1499 s | Gas=OK MQ7=345(-48) mV base=393 raw=263
+MQ,1500,3237,268,351
+MQ1M,min=25,vdd=3237 | MQ7 mean=365 min=340 max=418
+t=1500 s | Gas=OK MQ7=351(-42) mV base=393 raw=268
+t=1501 s | Gas=OK MQ7=353(-40) mV base=393 raw=269
+t=1502 s | Gas=OK MQ7=356(-37) mV base=393 raw=271
+t=1503 s | Gas=OK MQ7=356(-37) mV base=393 raw=272
+t=1504 s | Gas=OK MQ7=356(-37) mV base=393 raw=271
+MQ,1505,3237,269,353
+t=1505 s | Gas=OK MQ7=353(-40) mV base=393 raw=269
+t=1506 s | Gas=OK MQ7=356(-37) mV base=393 raw=271
+t=1507 s | Gas=OK MQ7=355(-38) mV base=393 raw=271
+t=1508 s | Gas=OK MQ7=345(-48) mV base=393 raw=262
+t=1509 s | Gas=OK MQ7=350(-43) mV base=393 raw=267
+MQ,1510,3240,270,355
+t=1510 s | Gas=OK MQ7=355(-38) mV base=393 raw=270
+t=1511 s | Gas=OK MQ7=358(-35) mV base=393 raw=273
+t=1512 s | Gas=OK MQ7=346(-47) mV base=393 raw=264
+t=1513 s | Gas=OK MQ7=366(-27) mV base=393 raw=279
+t=1514 s | Gas=OK MQ7=361(-32) mV base=393 raw=276
+MQ,1515,3235,273,358
+t=1515 s | Gas=OK MQ7=358(-35) mV base=393 raw=273
+t=1516 s | Gas=OK MQ7=356(-37) mV base=393 raw=271
+t=1517 s | Gas=OK MQ7=348(-45) mV base=393 raw=265
+t=1518 s | Gas=OK MQ7=358(-35) mV base=393 raw=273
+t=1519 s | Gas=OK MQ7=353(-40) mV base=393 raw=269
+MQ,1520,3233,269,353
+t=1520 s | Gas=OK MQ7=353(-40) mV base=393 raw=269
+t=1521 s | Gas=OK MQ7=366(-27) mV base=393 raw=279
+t=1522 s | Gas=OK MQ7=361(-32) mV base=393 raw=275
+t=1523 s | Gas=OK MQ7=373(-20) mV base=393 raw=284
+t=1524 s | Gas=OK MQ7=348(-45) mV base=393 raw=265
+MQ,1525,3240,268,351
+t=1525 s | Gas=OK MQ7=351(-42) mV base=393 raw=268
+t=1526 s | Gas=OK MQ7=350(-43) mV base=393 raw=266
+t=1527 s | Gas=OK MQ7=355(-38) mV base=393 raw=270
+t=1528 s | Gas=OK MQ7=353(-40) mV base=393 raw=269
+t=1529 s | Gas=OK MQ7=351(-42) mV base=393 raw=268
+MQ,1530,3237,274,360
+t=1530 s | Gas=OK MQ7=360(-33) mV base=393 raw=274
+t=1531 s | Gas=OK MQ7=350(-43) mV base=393 raw=267
+t=1532 s | Gas=OK MQ7=318(-75) mV base=393 raw=242
+t=1533 s | Gas=OK MQ7=340(-53) mV base=393 raw=259
+t=1534 s | Gas=OK MQ7=345(-48) mV base=393 raw=263
+MQ,1535,3237,260,341
+t=1535 s | Gas=OK MQ7=341(-52) mV base=393 raw=260
+t=1536 s | Gas=OK MQ7=336(-57) mV base=393 raw=256
+t=1537 s | Gas=OK MQ7=346(-47) mV base=393 raw=264
+t=1538 s | Gas=OK MQ7=348(-45) mV base=393 raw=266
+t=1539 s | Gas=OK MQ7=343(-50) mV base=393 raw=261
+MQ,1540,3237,257,338
+t=1540 s | Gas=OK MQ7=338(-55) mV base=393 raw=257
+t=1541 s | Gas=OK MQ7=345(-48) mV base=393 raw=262
+t=1542 s | Gas=OK MQ7=326(-67) mV base=393 raw=249
+t=1543 s | Gas=OK MQ7=328(-65) mV base=393 raw=250
+t=1544 s | Gas=OK MQ7=338(-55) mV base=393 raw=258
+MQ,1545,3235,258,338
+t=1545 s | Gas=OK MQ7=338(-55) mV base=393 raw=258
+t=1546 s | Gas=OK MQ7=340(-53) mV base=393 raw=259
+t=1547 s | Gas=OK MQ7=326(-67) mV base=393 raw=249
+t=1548 s | Gas=OK MQ7=335(-58) mV base=393 raw=255
+t=1549 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+MQ,1550,3237,261,343
+t=1550 s | Gas=OK MQ7=343(-50) mV base=393 raw=261
+t=1551 s | Gas=OK MQ7=335(-58) mV base=393 raw=255
+t=1552 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+t=1553 s | Gas=OK MQ7=336(-57) mV base=393 raw=256
+t=1554 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+MQ,1555,3235,263,345
+t=1555 s | Gas=OK MQ7=345(-48) mV base=393 raw=263
+t=1556 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+t=1557 s | Gas=OK MQ7=335(-58) mV base=393 raw=255
+t=1558 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+t=1559 s | Gas=OK MQ7=335(-58) mV base=393 raw=255
+MQ,1560,3235,256,336
+MQ1M,min=26,vdd=3235 | MQ7 mean=346 min=318 max=373
+t=1560 s | Gas=OK MQ7=336(-57) mV base=393 raw=256
+t=1561 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+t=1562 s | Gas=OK MQ7=321(-72) mV base=393 raw=245
+t=1563 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+t=1564 s | Gas=OK MQ7=336(-57) mV base=393 raw=256
+MQ,1565,3237,267,351
+t=1565 s | Gas=OK MQ7=351(-42) mV base=393 raw=267
+t=1566 s | Gas=OK MQ7=336(-57) mV base=393 raw=256
+t=1567 s | Gas=OK MQ7=335(-58) mV base=393 raw=255
+t=1568 s | Gas=OK MQ7=330(-63) mV base=393 raw=251
+t=1569 s | Gas=OK MQ7=331(-62) mV base=393 raw=252
+MQ,1570,3237,249,326
+t=1570 s | Gas=OK MQ7=326(-67) mV base=393 raw=249
+t=1571 s | Gas=OK MQ7=331(-62) mV base=393 raw=253
+t=1572 s | Gas=OK MQ7=335(-58) mV base=393 raw=255
+t=1573 s | Gas=OK MQ7=338(-55) mV base=393 raw=257
+t=1574 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+MQ,1575,3235,257,336
+t=1575 s | Gas=OK MQ7=336(-57) mV base=393 raw=257
+t=1576 s | Gas=OK MQ7=326(-67) mV base=393 raw=249
+t=1577 s | Gas=OK MQ7=331(-62) mV base=393 raw=252
+t=1578 s | Gas=OK MQ7=331(-62) mV base=393 raw=253
+t=1579 s | Gas=OK MQ7=336(-57) mV base=393 raw=257
+MQ,1580,3235,254,333
+t=1580 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+t=1581 s | Gas=OK MQ7=328(-65) mV base=393 raw=250
+t=1582 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+t=1583 s | Gas=OK MQ7=348(-45) mV base=393 raw=265
+t=1584 s | Gas=OK MQ7=328(-65) mV base=393 raw=250
+MQ,1585,3235,241,316
+t=1585 s | Gas=OK MQ7=316(-77) mV base=393 raw=241
+t=1586 s | Gas=OK MQ7=325(-68) mV base=393 raw=247
+t=1587 s | Gas=OK MQ7=326(-67) mV base=393 raw=249
+t=1588 s | Gas=OK MQ7=328(-65) mV base=393 raw=250
+t=1589 s | Gas=OK MQ7=326(-67) mV base=393 raw=249
+MQ,1590,3235,247,325
+t=1590 s | Gas=OK MQ7=325(-68) mV base=393 raw=247
+t=1591 s | Gas=OK MQ7=330(-63) mV base=393 raw=251
+t=1592 s | Gas=OK MQ7=330(-63) mV base=393 raw=251
+t=1593 s | Gas=OK MQ7=323(-70) mV base=393 raw=246
+t=1594 s | Gas=OK MQ7=325(-68) mV base=393 raw=247
+MQ,1595,3237,249,326
+t=1595 s | Gas=OK MQ7=326(-67) mV base=393 raw=249
+t=1596 s | Gas=OK MQ7=331(-62) mV base=393 raw=253
+t=1597 s | Gas=OK MQ7=325(-68) mV base=393 raw=248
+t=1598 s | Gas=OK MQ7=331(-62) mV base=393 raw=253
+t=1599 s | Gas=OK MQ7=326(-67) mV base=393 raw=249
+MQ,1600,3235,250,328
+t=1600 s | Gas=OK MQ7=328(-65) mV base=393 raw=250
+t=1601 s | Gas=OK MQ7=316(-77) mV base=393 raw=241
+t=1602 s | Gas=OK MQ7=331(-62) mV base=393 raw=253
+t=1603 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+t=1604 s | Gas=OK MQ7=338(-55) mV base=393 raw=258
+MQ,1605,3233,251,330
+t=1605 s | Gas=OK MQ7=330(-63) mV base=393 raw=251
+t=1606 s | Gas=OK MQ7=338(-55) mV base=393 raw=257
+t=1607 s | Gas=OK MQ7=340(-53) mV base=393 raw=259
+t=1608 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+t=1609 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+MQ,1610,3235,253,331
+t=1610 s | Gas=OK MQ7=331(-62) mV base=393 raw=253
+t=1611 s | Gas=OK MQ7=335(-58) mV base=393 raw=255
+t=1612 s | Gas=OK MQ7=336(-57) mV base=393 raw=257
+t=1613 s | Gas=OK MQ7=331(-62) mV base=393 raw=252
+t=1614 s | Gas=OK MQ7=320(-73) mV base=393 raw=243
+MQ,1615,3237,259,340
+t=1615 s | Gas=OK MQ7=340(-53) mV base=393 raw=259
+t=1616 s | Gas=OK MQ7=331(-62) mV base=393 raw=252
+t=1617 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+t=1618 s | Gas=OK MQ7=330(-63) mV base=393 raw=251
+t=1619 s | Gas=OK MQ7=330(-63) mV base=393 raw=251
+MQ,1620,3235,251,330
+MQ1M,min=27,vdd=3235 | MQ7 mean=330 min=316 max=351
+t=1620 s | Gas=OK MQ7=330(-63) mV base=393 raw=251
+t=1621 s | Gas=OK MQ7=335(-58) mV base=393 raw=255
+t=1622 s | Gas=OK MQ7=335(-58) mV base=393 raw=255
+t=1623 s | Gas=OK MQ7=333(-60) mV base=393 raw=254
+t=1624 s | Gas=OK MQ7=313(-80) mV base=393 raw=238
+MQ,1625,3237,255,335
+t=1625 s | Gas=OK MQ7=335(-58) mV base=393 raw=255
+t=1626 s | Gas=OK MQ7=331(-62) mV base=393 raw=253
+MARK,t_ms=1626511
+t=1627 s | Gas=OK MQ7=340(-53) mV base=393 raw=259
+t=1628 s | Gas=OK MQ7=336(-57) mV base=393 raw=256
+t=1629 s | Gas=OK MQ7=325(-68) mV base=393 raw=247
+MQ,1630,3235,243,318
+t=1630 s | Gas=OK MQ7=318(-75) mV base=393 raw=243
+t=1631 s | Gas=OK MQ7=311(-82) mV base=393 raw=237
+t=1632 s | Gas=OK MQ7=300(-93) mV base=393 raw=228
+t=1633 s | Gas=OK MQ7=295(-98) mV base=393 raw=224
+t=1634 s | Gas=OK MQ7=293(-100) mV base=393 raw=224
+MQ,1635,3233,216,283
+t=1635 s | Gas=OK MQ7=283(-110) mV base=393 raw=216
+t=1636 s | Gas=OK MQ7=271(-122) mV base=393 raw=207
+t=1637 s | Gas=OK MQ7=275(-118) mV base=393 raw=210
+t=1638 s | Gas=OK MQ7=268(-125) mV base=393 raw=204
+t=1639 s | Gas=OK MQ7=261(-132) mV base=393 raw=199
+MQ,1640,3233,204,268
+t=1640 s | Gas=OK MQ7=268(-125) mV base=393 raw=204
+t=1641 s | Gas=OK MQ7=261(-132) mV base=393 raw=199
+t=1642 s | Gas=OK MQ7=261(-132) mV base=393 raw=199
+t=1643 s | Gas=OK MQ7=260(-133) mV base=393 raw=198
+t=1644 s | Gas=OK MQ7=258(-135) mV base=393 raw=197
+MQ,1645,3235,201,263
+t=1645 s | Gas=OK MQ7=263(-130) mV base=393 raw=201
+t=1646 s | Gas=OK MQ7=256(-137) mV base=393 raw=196
+t=1647 s | Gas=OK MQ7=236(-157) mV base=393 raw=180
+t=1648 s | Gas=OK MQ7=250(-143) mV base=393 raw=190
+t=1649 s | Gas=OK MQ7=246(-147) mV base=393 raw=188
+MQ,1650,3233,181,236
+t=1650 s | Gas=OK MQ7=236(-157) mV base=393 raw=181
+t=1651 s | Gas=OK MQ7=243(-150) mV base=393 raw=185
+t=1652 s | Gas=OK MQ7=236(-157) mV base=393 raw=181
+t=1653 s | Gas=OK MQ7=236(-157) mV base=393 raw=180
+t=1654 s | Gas=OK MQ7=231(-162) mV base=393 raw=176
+MQ,1655,3235,168,220
+t=1655 s | Gas=OK MQ7=220(-173) mV base=393 raw=168
+t=1656 s | Gas=OK MQ7=225(-168) mV base=393 raw=172
+t=1657 s | Gas=OK MQ7=231(-162) mV base=393 raw=177
+t=1658 s | Gas=OK MQ7=223(-170) mV base=393 raw=170
+t=1659 s | Gas=OK MQ7=213(-180) mV base=393 raw=162
+MQ,1660,3235,157,205
+t=1660 s | Gas=OK MQ7=205(-188) mV base=393 raw=157
+t=1661 s | Gas=OK MQ7=205(-188) mV base=393 raw=156
+t=1662 s | Gas=OK MQ7=196(-197) mV base=393 raw=150
+t=1663 s | Gas=OK MQ7=190(-203) mV base=393 raw=145
+t=1664 s | Gas=OK MQ7=186(-207) mV base=393 raw=143
+MQ,1665,3237,139,181
+t=1665 s | Gas=OK MQ7=181(-212) mV base=393 raw=139
+t=1666 s | Gas=OK MQ7=175(-218) mV base=393 raw=134
+t=1667 s | Gas=OK MQ7=176(-217) mV base=393 raw=135
+t=1668 s | Gas=OK MQ7=161(-232) mV base=393 raw=124
+t=1669 s | Gas=OK MQ7=180(-213) mV base=393 raw=137
+MQ,1670,3235,133,175
+t=1670 s | Gas=OK MQ7=175(-218) mV base=393 raw=133
+t=1671 s | Gas=OK MQ7=161(-232) mV base=393 raw=123
+t=1672 s | Gas=OK MQ7=166(-227) mV base=393 raw=127
+t=1673 s | Gas=OK MQ7=161(-232) mV base=393 raw=123
+t=1674 s | Gas=OK MQ7=168(-225) mV base=393 raw=129
+MQ,1675,3240,129,170
+t=1675 s | Gas=OK MQ7=170(-223) mV base=393 raw=129
+t=1676 s | Gas=OK MQ7=160(-233) mV base=393 raw=122
+t=1677 s | Gas=OK MQ7=166(-227) mV base=393 raw=127
+t=1678 s | Gas=OK MQ7=158(-235) mV base=393 raw=121
+t=1679 s | Gas=OK MQ7=163(-230) mV base=393 raw=125
+MQ,1680,3237,120,156
+MQ1M,min=28,vdd=3237 | MQ7 mean=239 min=156 max=340
+t=1680 s | Gas=OK MQ7=156(-237) mV base=393 raw=120
+t=1681 s | Gas=OK MQ7=155(-238) mV base=393 raw=119
+t=1682 s | Gas=OK MQ7=156(-237) mV base=393 raw=119
+t=1683 s | Gas=OK MQ7=155(-238) mV base=393 raw=118
+t=1684 s | Gas=OK MQ7=163(-230) mV base=393 raw=125
+MQ,1685,3237,117,153
+t=1685 s | Gas=OK MQ7=153(-240) mV base=393 raw=117
+t=1686 s | Gas=OK MQ7=153(-240) mV base=393 raw=117
+t=1687 s | Gas=OK MQ7=148(-245) mV base=393 raw=113
+t=1688 s | Gas=OK MQ7=155(-238) mV base=393 raw=118
+t=1689 s | Gas=OK MQ7=156(-237) mV base=393 raw=119
+MQ,1690,3233,121,158
+t=1690 s | Gas=OK MQ7=158(-235) mV base=393 raw=121
+MARK,t_ms=1690733
+t=1691 s | Gas=OK MQ7=150(-243) mV base=393 raw=115
+t=1692 s | Gas=OK MQ7=161(-232) mV base=393 raw=124
+t=1693 s | Gas=OK MQ7=170(-223) mV base=393 raw=130
+t=1694 s | Gas=OK MQ7=168(-225) mV base=393 raw=128
+MQ,1695,3235,129,168
+t=1695 s | Gas=OK MQ7=168(-225) mV base=393 raw=129
+t=1696 s | Gas=OK MQ7=173(-220) mV base=393 raw=132
+t=1697 s | Gas=OK MQ7=173(-220) mV base=393 raw=133
+t=1698 s | Gas=OK MQ7=158(-235) mV base=393 raw=121
+t=1699 s | Gas=OK MQ7=168(-225) mV base=393 raw=129
+MQ,1700,3237,130,170
+t=1700 s | Gas=OK MQ7=170(-223) mV base=393 raw=130
+t=1701 s | Gas=OK MQ7=170(-223) mV base=393 raw=130
+t=1702 s | Gas=OK MQ7=166(-227) mV base=393 raw=127
+t=1703 s | Gas=OK MQ7=171(-222) mV base=393 raw=131
+t=1704 s | Gas=OK MQ7=175(-218) mV base=393 raw=133
+MQ,1705,3233,129,168
+t=1705 s | Gas=OK MQ7=168(-225) mV base=393 raw=129
+t=1706 s | Gas=OK MQ7=178(-215) mV base=393 raw=136
+t=1707 s | Gas=OK MQ7=173(-220) mV base=393 raw=133
+t=1708 s | Gas=OK MQ7=181(-212) mV base=393 raw=139
+t=1709 s | Gas=OK MQ7=178(-215) mV base=393 raw=136
+MQ,1710,3235,140,183
+t=1710 s | Gas=OK MQ7=183(-210) mV base=393 raw=140
+t=1711 s | Gas=OK MQ7=180(-213) mV base=393 raw=137
+t=1712 s | Gas=OK MQ7=178(-215) mV base=393 raw=136
+t=1713 s | Gas=OK MQ7=176(-217) mV base=393 raw=135
+t=1714 s | Gas=OK MQ7=181(-212) mV base=393 raw=139
+MQ,1715,3233,140,183
+t=1715 s | Gas=OK MQ7=183(-210) mV base=393 raw=140
+t=1716 s | Gas=OK MQ7=180(-213) mV base=393 raw=138
+t=1717 s | Gas=OK MQ7=175(-218) mV base=393 raw=133
+
+--- NIRVA MQ7-ONLY lab test: PA1=MQ7 ONLY (MQ4/MQ2/MAX30102/TMP117/DHT11 disabled) ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+
+--- NIRVA MQ7-ONLY lab ô
+--- NIRVA MQ7-ONLY lab test: PA1=MQ7 ONLY (MQ4/MQ2/MAX30102/TMP117/DHT11 disabled) ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+BOOT: mq7 init
+MQ7-ONLY ready: PA1=MQ7 (div 6/10), baseline AUTO (captured after warm-up, key b = again), outputs ON, warm-up 900 s, N-of-M 3 of 5
+MQ_HDR,t_s,vdd_mv,mq7_raw,mq7_ao_mv
+BOOT: buttons + oled
+OLED OK at 0x3C on I2C2 (PB10 SCL, PB11 SDA)
+Buttons: ACK=PB8 PAGE=PB9 TEST=PA4 ON/OFF=PA5 (to GND, pressed = LOW)
+Entering main loop. Keys: m = MARK exposure, b = re-capture 60 s clean-air baseline
+SELFTEST,t_ms=201,src=boot,vdd=0,mq7_raw=0,mq7_ao=0,gasfault=0x00,oled=1,latched=0
+Watchdog ON, timeout about 4000 ms
+t=1 s | Gas=WARMUP 899s MQ7=860 mV (raw=650, Vdd=3255)
+t=2 s | Gas=WARMUP 898s MQ7=926 mV (raw=698, Vdd=3263)
+t=3 s | Gas=WARMUP 897s MQ7=1023 mV (raw=771, Vdd=3263)
+t=4 s | Gas=WARMUP 896s MQ7=608 mV (raw=459, Vdd=3263)
+
+--- NIRVA MQ7-ONLY lab test: PA1=MQ7 ONLY (MQ4/MQ2/MAX30102/TMP117/DHT11 disabled) ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+BOOT: mq7 init
+MQ7-ONLY ready: PA1=MQ7 (div 6/10), baseline AUTO (captured after warm-up, key b = again), outputs ON, warm-up 900 s, N-of-M 3 of 5
+MQ_HDR,t_s,vdd_mv,mq7_raw,mq7_ao_mv
+BOOT: buttons + oled
+OLED OK at 0x3C on I2C2 (PB10 SCL, PB11 SDA)
+Buttons: ACK=PB8 PAGE=PB9 TEST=PA4 ON/OFF=PA5 (to GND, pressed = LOW)
+Entering main loop. Keys: m = MARK exposure, b = re-capture 60 s clean-air baseline
+SELFTEST,t_ms=201,src=boot,vdd=0,mq7_raw=0,mq7_ao=0,gasfault=0x00,oled=1,latched=0
+Watchdog ON, timeout about 4000 ms
+t=1 s | Gas=WARMUP 899s MQ7=641 mV (raw=485, Vdd=3257)
+
+--- NIRVA MQ7-ONLY lab test: PA1=MQ7 ONLY (MQ4/MQ2/MAX30102/TMP117/DHT11 disabled) ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+
+--- NIRVA MQ7-ONLY lab test: PA1=MQ7 ONLY (MQ4/MQ2/MAX30102/TMP117/DHT11 disabled) ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+BOOT: mq7 init
+MQ7-ONLY ready: PA1=MQ7 (div 6/10), baseline AUTO (captured after warm-up, key b = again), outputs ON, warm-up 900 s, N-of-M 3 of 5
+MQ_HDR,t_s,vdd_mv,mq7_raw,mq7_ao_mv
+BOOT: buttons + oled
+OLED OK at 0x3C on I2C2 (PB10 SCL, PB11 SDA)
+Buttons: ACK=PB8 PAGE=PB9 TEST=PA4 ON/OFF=PA5 (to GND, pressed = LOW)
+Entering main loop. Keys: m = MARK exposure, b = re-capture 60 s clean-air baseline
+SELFTEST,t_ms=201,src=boot,vdd=0,mq7_raw=0,mq7_ao=0,gasfault=0x00,oled=1,latched=0
+Watchdog ON, timeout about 4000 ms
+t=1 s | Gas=WARMUP 899s MQ7=420 mV (raw=319, Vdd=3237)
+t=2 s | Gas=WARMUP 898s MQ7=455 mV (raw=345, Vdd=3246)
+t=3 s | Gas=WARMUP 897s MQ7=548 mV (raw=416, Vdd=3242)
+t=4 s | Gas=WARMUP 896s MQ7=541 mV (raw=411, Vdd=3244)
+MQ,5,3242,412,543
+t=5 s | Gas=WARMUP 895s MQ7=543 mV (raw=412, Vdd=3242)
+t=6 s | Gas=WARMUP 894s MQ7=513 mV (raw=390, Vdd=3235)
+t=7 s | Gas=WARMUP 893s MQ7=521 mV (raw=396, Vdd=3240)
+t=8 s | Gas=WARMUP 892s MQ7=581 mV (raw=441, Vdd=3242)
+t=9 s | Gas=WARMUP 891s MQ7=485 mV (raw=368, Vdd=3240)
+MQ,10,3242,418,550
+t=10 s | Gas=WARMUP 890s MQ7=550 mV (raw=418, Vdd=3242)
+t=11 s | Gas=WARMUP 889s MQ7=495 mV (raw=376, Vdd=3242)
+t=12 s | Gas=WARMUP 888s MQ7=531 mV (raw=404, Vdd=3240)
+t=13 s | Gas=WARMUP 887s MQ7=535 mV (raw=406, Vdd=3244)
+t=14 s | Gas=WARMUP 886s MQ7=510 mV (raw=388, Vdd=3240)
+MQ,15,3240,409,538
+t=15 s | Gas=WARMUP 885s MQ7=538 mV (raw=409, Vdd=3240)
+t=16 s | Gas=WARMUP 884s MQ7=466 mV (raw=354, Vdd=3242)
+t=17 s | Gas=WARMUP 883s MQ7=538 mV (raw=409, Vdd=3242)
+t=18 s | Gas=WARMUP 882s MQ7=458 mV (raw=348, Vdd=3240)
+t=19 s | Gas=WARMUP 881s MQ7=525 mV (raw=399, Vdd=3240)
+MQ,20,3244,380,500
+t=20 s | Gas=WARMUP 880s MQ7=500 mV (raw=380, Vdd=3244)
+t=21 s | Gas=WARMUP 879s MQ7=535 mV (raw=406, Vdd=3242)
+t=22 s | Gas=WARMUP 878s MQ7=468 mV (raw=356, Vdd=3240)
+t=23 s | Gas=WARMUP 877s MQ7=525 mV (raw=398, Vdd=3244)
+t=24 s | Gas=WARMUP 876s MQ7=460 mV (raw=349, Vdd=3244)
+MQ,25,3242,329,433
+t=25 s | Gas=WARMUP 875s MQ7=433 mV (raw=329, Vdd=3242)
+t=26 s | Gas=WARMUP 874s MQ7=436 mV (raw=332, Vdd=3242)
+t=27 s | Gas=WARMUP 873s MQ7=506 mV (raw=385, Vdd=3242)
+t=28 s | Gas=WARMUP 872s MQ7=430 mV (raw=327, Vdd=3240)
+t=29 s | Gas=WARMUP 871s MQ7=453 mV (raw=345, Vdd=3240)
+M

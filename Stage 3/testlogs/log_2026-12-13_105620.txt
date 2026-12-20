@@ -1,0 +1,651 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.13 10:56:20 =~=~=~=~=~=~=~=~=~=~=~=
+t=42 s | HR: NO FINGER IR=712 | Skin=27.91 C STABLE | Ambient=26.9 C RH=70.6 %
+t=43 s | HR: NO FINGER IR=565 | Skin=27.90 C STABLE | Ambient=26.9 C RH=70.6 %
+t=44 s | HR: NO FINGER IR=1002 | Skin=27.90 C STABLE | Ambient=26.9 C RH=70.6 %
+t=45 s | HR: NO FINGER IR=7629 | Skin=27.91 C STABLE | Ambient=26.9 C RH=70.6 %
+t=46 s | HR: MEASURING IR=126437 | Skin=27.94 C STABLE | Ambient=26.9 C RH=70.6 %
+t=47 s | HR: MEASURING IR=130281 | Skin=27.94 C STABLE | Ambient=26.9 C RH=70.6 %
+t=48 s | HR: MEASURING IR=130464 | Skin=27.96 C STABLE | Ambient=26.9 C RH=70.6 %
+t=49 s | HR: MEASURING IR=130142 | Skin=27.96 C STABLE | Ambient=26.9 C RH=70.6 %
+t=50 s | HR: MEASURING IR=125814 | Skin=27.97 C STABLE | Ambient=26.9 C RH=70.6 %
+t=51 s | HR: MEASURING IR=130538 | Skin=27.99 C STABLE | Ambient=26.9 C RH=71.5 %
+t=52 s | HR: MEASURING IR=132397 | Skin=28.00 C STABLE | Ambient=26.9 C RH=71.5 %
+t=53 s | HR: MEASURING IR=131280 | Skin=28.01 C STABLE | Ambient=26.9 C RH=73.1 %
+t=54 s | HR: MEASURING IR=132612 | Skin=28.02 C STABLE | Ambient=26.9 C RH=73.1 %
+t=55 s | HR: MEASURING IR=131441 | Skin=28.03 C STABLE | Ambient=26.9 C RH=73.1 %
+t=56 s | HR: MEASURING IR=130950 | Skin=28.04 C STABLE | Ambient=27.0 C RH=74.2 %
+t=57 s | HR: MEASURING IR=131907 | Skin=28.07 C STABLE | Ambient=27.0 C RH=74.2 %
+t=58 s | HR: MEASURING IR=130948 | Skin=28.07 C STABLE | Ambient=27.0 C RH=75.4 %
+t=59 s | HR: HOLD STILL IR=131719 | Skin=28.08 C STABLE | Ambient=27.0 C RH=75.4 %
+t=60 s | HR: HOLD STILL IR=132940 | Skin=28.09 C STABLE | Ambient=27.0 C RH=75.4 %
+t=61 s | HR=81 bpm SpO2(uncal)=99.9% | Skin=28.08 C STABLE | Ambient=27.0 C RH=76.2 %
+t=62 s | HR=81 bpm SpO2(uncal)=99.9% | Skin=28.10 C STABLE | Ambient=27.0 C RH=76.2 %
+t=63 s | HR=79 bpm SpO2(uncal)=99.9% | Skin=28.10 C STABLE | Ambient=27.0 C RH=77.1 %
+t=64 s | HR=79 bpm SpO2(uncal)=99.9% | Skin=28.11 C STABLE | Ambient=27.0 C RH=77.1 %
+t=65 s | HR=76 bpm SpO2(uncal)=99.9% | Skin=28.11 C STABLE | Ambient=27.0 C RH=77.1 %
+t=66 s | HR=76 bpm SpO2(uncal)=99.9% | Skin=28.13 C STABLE | Ambient=27.0 C RH=77.7 %
+t=67 s | HR=76 bpm SpO2(uncal)=99.9% | Skin=28.14 C STABLE | Ambient=27.0 C RH=77.7 %
+t=68 s | HR=76 bpm SpO2(uncal)=99.9% | Skin=28.15 C STABLE | Ambient=27.1 C RH=78.2 %
+t=69 s | HR=76 bpm SpO2(uncal)=99.9% | Skin=28.15 C STABLE | Ambient=27.1 C RH=78.2 %
+t=70 s | HR: NO FINGER IR=895 | Skin=28.15 C STABLE | Ambient=27.1 C RH=78.2 %
+t=71 s | HR: NO FINGER IR=622 | Skin=28.14 C STABLE | Ambient=27.1 C RH=78.7 %
+t=72 s | HR: NO FINGER IR=648 | Skin=28.14 C STABLE | Ambient=27.1 C RH=78.7 %
+t=73 s | HR: NO FINGER IR=857 | Skin=28.12 C STABLE | Ambient=27.1 C RH=79.0 %
+t=74 s | HR: NO FINGER IR=483 | Skin=28.12 C STABLE | Ambient=27.1 C RH=79.0 %
+t=75 s | HR: NO FINGER IR=887 | Skin=28.11 C STABLE | Ambient=27.1 C RH=79.0 %
+t=76 s | HR: NO FINGER IR=691 | Skin=28.11 C STABLE | Ambient=27.1 C RH=78.5 %
+t=77 s | HR: NO FINGER IR=588 | Skin=28.11 C STABLE | Ambient=27.1 C RH=78.5 %
+t=78 s | HR: NO FINGER IR=889 | Skin=28.10 C STABLE | Ambient=27.1 C RH=78.1 %
+t=79 s | HR: NO FINGER IR=492 | Skin=28.10 C STABLE | Ambient=27.1 C RH=78.1 %
+t=80 s | HR: NO FINGER IR=813 | Skin=28.10 C STABLE | Ambient=27.1 C RH=78.1 %
+t=81 s | HR: NO FINGER IR=815 | Skin=28.10 C STABLE | Ambient=27.1 C RH=77.4 %
+t=82 s | HR: NO FINGER IR=474 | Skin=28.10 C STABLE | Ambient=27.1 C RH=77.4 %
+t=83 s | HR: NO FINGER IR=881 | Skin=28.09 C STABLE | Ambient=27.1 C RH=76.9 %
+t=84 s | HR: NO FINGER IR=629 | Skin=28.09 C STABLE | Ambient=27.1 C RH=76.9 %
+t=85 s | HR: NO FINGER IR=662 | Skin=28.09 C STABLE | Ambient=27.1 C RH=76.9 %
+t=86 s | HR: NO FINGER IR=756 | Skin=28.09 C STABLE | Ambient=27.1 C RH=76.2 %
+t=87 s | HR: NO FINGER IR=473 | Skin=28.08 C STABLE | Ambient=27.1 C RH=76.2 %
+t=88 s | HR: NO FINGER IR=845 | Skin=28.08 C STABLE | Ambient=27.1 C RH=75.7 %
+t=89 s | HR: NO FINGER IR=515 | Skin=28.08 C STABLE | Ambient=27.1 C RH=75.7 %
+t=90 s | HR: NO FINGER IR=517 | Skin=28.08 C STABLE | Ambient=27.1 C RH=75.7 %
+t=91 s | HR: NO FINGER IR=842 | Skin=28.07 C STABLE | Ambient=27.1 C RH=75.1 %
+t=92 s | HR: NO FINGER IR=584 | Skin=28.07 C STABLE | Ambient=27.1 C RH=75.1 %
+t=93 s | HR: NO FINGER IR=704 | Skin=28.07 C STABLE | Ambient=27.1 C RH=74.6 %
+t=94 s | HR: NO FINGER IR=673 | Skin=28.07 C STABLE | Ambient=27.1 C RH=74.6 %
+t=95 s | HR: NO FINGER IR=460 | Skin=28.06 C STABLE | Ambient=27.1 C RH=74.6 %
+t=96 s | HR: NO FINGER IR=889 | Skin=28.06 C STABLE | Ambient=27.1 C RH=74.1 %
+t=97 s | HR: NO FINGER IR=732 | Skin=28.06 C STABLE | Ambient=27.1 C RH=74.1 %
+t=98 s | HR: NO FINGER IR=553 | Skin=28.07 C STABLE | Ambient=27.1 C RH=73.7 %
+t=99 s | HR: NO FINGER IR=827 | Skin=28.05 C STABLE | Ambient=27.1 C RH=73.7 %
+t=100 s | HR: NO FINGER IR=545 | Skin=28.05 C STABLE | Ambient=27.1 C RH=73.7 %
+t=101 s | HR: NO FINGER IR=744 | Skin=28.05 C STABLE | Ambient=27.1 C RH=73.4 %
+t=102 s | HR: NO FINGER IR=660 | Skin=28.05 C STABLE | Ambient=27.1 C RH=73.4 %
+t=103 s | HR: NO FINGER IR=458 | Skin=28.05 C STABLE | Ambient=27.1 C RH=73.1 %
+t=104 s | HR: NO FINGER IR=863 | Skin=28.04 C STABLE | Ambient=27.1 C RH=73.1 %
+t=105 s | HR: NO FINGER IR=515 | Skin=28.04 C STABLE | Ambient=27.1 C RH=73.1 %
+t=106 s | HR: NO FINGER IR=501 | Skin=28.04 C STABLE | Ambient=27.1 C RH=72.8 %
+t=107 s | HR: NO FINGER IR=864 | Skin=28.03 C STABLE | Ambient=27.1 C RH=72.8 %
+t=108 s | HR: NO FINGER IR=626 | Skin=28.03 C STABLE | Ambient=27.1 C RH=72.5 %
+t=109 s | HR: NO FINGER IR=615 | Skin=28.03 C STABLE | Ambient=27.1 C RH=72.5 %
+t=110 s | HR: NO FINGER IR=775 | Skin=28.03 C STABLE | Ambient=27.1 C RH=72.5 %
+t=111 s | HR: NO FINGER IR=494 | Skin=28.02 C STABLE | Ambient=27.1 C RH=72.3 %
+t=112 s | HR: NO FINGER IR=761 | Skin=28.03 C STABLE | Ambient=27.1 C RH=72.3 %
+t=113 s | HR: NO FINGER IR=618 | Skin=28.02 C STABLE | Ambient=27.0 C RH=72.1 %
+t=114 s | HR: NO FINGER IR=454 | Skin=28.02 C STABLE | Ambient=27.0 C RH=72.1 %
+t=115 s | HR: NO FINGER IR=886 | Skin=28.02 C STABLE | Ambient=27.0 C RH=72.1 %
+t=116 s | HR: NO FINGER IR=490 | Skin=28.01 C STABLE | Ambient=27.1 C RH=71.9 %
+t=117 s | HR: NO FINGER IR=565 | Skin=28.01 C STABLE | Ambient=27.1 C RH=71.9 %
+t=118 s | HR: NO FINGER IR=799 | Skin=28.01 C STABLE | Ambient=27.1 C RH=71.7 %
+t=119 s | HR: NO FINGER IR=517 | Skin=28.01 C STABLE | Ambient=27.1 C RH=71.7 %
+t=120 s | HR: NO FINGER IR=783 | Skin=28.00 C STABLE | Ambient=27.1 C RH=71.7 %
+t=121 s | HR: NO FINGER IR=586 | Skin=28.01 C STABLE | Ambient=27.1 C RH=71.6 %
+t=122 s | HR: NO FINGER IR=476 | Skin=28.01 C STABLE | Ambient=27.1 C RH=71.6 %
+t=123 s | HR: NO FINGER IR=898 | Skin=28.00 C STABLE | Ambient=27.1 C RH=71.4 %
+t=124 s | HR: NO FINGER IR=477 | Skin=28.01 C STABLE | Ambient=27.1 C RH=71.4 %
+t=125 s | HR: NO FINGER IR=621 | Skin=28.00 C STABLE | Ambient=27.1 C RH=71.4 %
+t=126 s | HR: NO FINGER IR=775 | Skin=28.00 C STABLE | Ambient=27.0 C RH=71.3 %
+t=127 s | HR: NO FINGER IR=467 | Skin=28.00 C STABLE | Ambient=27.0 C RH=71.3 %
+t=128 s | HR: NO FINGER IR=854 | Skin=28.00 C STABLE | Ambient=27.0 C RH=71.3 %
+t=129 s | HR: NO FINGER IR=535 | Skin=28.00 C STABLE | Ambient=27.0 C RH=71.3 %
+t=130 s | HR: NO FINGER IR=504 | Skin=27.99 C STABLE | Ambient=27.0 C RH=71.3 %
+t=131 s | HR: NO FINGER IR=858 | Skin=27.99 C STABLE | Ambient=27.0 C RH=71.1 %
+t=132 s | HR: NO FINGER IR=457 | Skin=27.99 C STABLE | Ambient=27.0 C RH=71.1 %
+t=133 s | HR: NO FINGER IR=729 | Skin=27.99 C STABLE | Ambient=27.0 C RH=71.0 %
+t=134 s | HR: NO FINGER IR=654 | Skin=27.98 C STABLE | Ambient=27.0 C RH=71.0 %
+t=135 s | HR: NO FINGER IR=481 | Skin=27.98 C STABLE | Ambient=27.0 C RH=71.0 %
+t=136 s | HR: NO FINGER IR=886 | Skin=27.97 C STABLE | Ambient=27.0 C RH=71.0 %
+t=137 s | HR: NO FINGER IR=471 | Skin=27.97 C STABLE | Ambient=27.0 C RH=71.0 %
+t=138 s | HR: NO FINGER IR=869 | Skin=27.97 C STABLE | Ambient=27.0 C RH=70.9 %
+t=139 s | HR: NO FINGER IR=734 | Skin=27.97 C STABLE | Ambient=27.0 C RH=70.9 %
+t=140 s | HR: NO FINGER IR=572 | Skin=27.97 C STABLE | Ambient=27.0 C RH=70.9 %
+t=141 s | HR: NO FINGER IR=802 | Skin=27.97 C STABLE | Ambient=27.0 C RH=70.8 %
+t=142 s | HR: NO FINGER IR=495 | Skin=27.96 C STABLE | Ambient=27.0 C RH=70.8 %
+t=143 s | HR: NO FINGER IR=765 | Skin=27.97 C STABLE | Ambient=27.0 C RH=70.8 %
+t=144 s | HR: NO FINGER IR=832 | Skin=27.97 C STABLE | Ambient=27.0 C RH=70.8 %
+t=145 s | HR: NO FINGER IR=488 | Skin=27.97 C STABLE | Ambient=27.0 C RH=70.8 %
+t=146 s | HR: NO FINGER IR=885 | Skin=27.96 C STABLE | Ambient=27.0 C RH=70.7 %
+t=147 s | HR: NO FINGER IR=594 | Skin=27.96 C STABLE | Ambient=27.0 C RH=70.7 %
+t=148 s | HR: NO FINGER IR=693 | Skin=27.96 C STABLE | Ambient=27.0 C RH=70.7 %
+t=149 s | HR: NO FINGER IR=879 | Skin=27.97 C STABLE | Ambient=27.0 C RH=70.7 %
+t=150 s | HR: NO FINGER IR=452 | Skin=27.96 C STABLE | Ambient=27.0 C RH=70.7 %
+t=151 s | HR: NO FINGER IR=886 | Skin=27.96 C STABLE | Ambient=27.0 C RH=70.7 %
+t=152 s | HR: NO FINGER IR=617 | Skin=27.96 C STABLE | Ambient=27.0 C RH=70.7 %
+t=153 s | HR: NO FINGER IR=641 | Skin=27.96 C STABLE | Ambient=27.0 C RH=70.6 %
+t=154 s | HR: NO FINGER IR=681 | Skin=27.96 C STABLE | Ambient=27.0 C RH=70.6 %
+t=155 s | HR: NO FINGER IR=471 | Skin=27.96 C STABLE | Ambient=27.0 C RH=70.6 %
+t=156 s | HR: NO FINGER IR=891 | Skin=27.95 C STABLE | Ambient=27.0 C RH=70.5 %
+t=157 s | HR: NO FINGER IR=465 | Skin=27.95 C STABLE | Ambient=27.0 C RH=70.5 %
+t=158 s | HR: NO FINGER IR=733 | Skin=27.95 C STABLE | Ambient=27.0 C RH=70.5 %
+t=159 s | HR: NO FINGER IR=601 | Skin=27.94 C STABLE | Ambient=27.0 C RH=70.5 %
+t=160 s | HR: NO FINGER IR=511 | Skin=27.94 C STABLE | Ambient=27.0 C RH=70.5 %
+t=161 s | HR: NO FINGER IR=814 | Skin=27.94 C STABLE | Ambient=27.0 C RH=70.5 %
+t=162 s | HR: NO FINGER IR=530 | Skin=27.94 C STABLE | Ambient=27.0 C RH=70.5 %
+t=163 s | HR: NO FINGER IR=857 | Skin=27.94 C STABLE | Ambient=27.0 C RH=70.5 %
+t=164 s | HR: NO FINGER IR=480 | Skin=27.94 C STABLE | Ambient=27.0 C RH=70.5 %
+t=165 s | HR: NO FINGER IR=878 | Skin=27.94 C STABLE | Ambient=27.0 C RH=70.5 %
+t=166 s | HR: NO FINGER IR=651 | Skin=27.94 C STABLE | Ambient=27.0 C RH=70.5 %
+t=167 s | HR: NO FINGER IR=688 | Skin=27.94 C STABLE | Ambient=27.0 C RH=70.5 %
+t=168 s | HR: NO FINGER IR=613 | Skin=27.93 C STABLE | Ambient=27.0 C RH=70.4 %
+t=169 s | HR: NO FINGER IR=495 | Skin=27.93 C STABLE | Ambient=27.0 C RH=70.4 %
+t=170 s | HR: NO FINGER IR=809 | Skin=27.93 C STABLE | Ambient=27.0 C RH=70.4 %
+t=171 s | HR: NO FINGER IR=490 | Skin=27.93 C STABLE | Ambient=27.0 C RH=70.4 %
+t=172 s | HR: NO FINGER IR=869 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.4 %
+t=173 s | HR: NO FINGER IR=458 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.4 %
+t=174 s | HR: NO FINGER IR=629 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.4 %
+t=175 s | HR: NO FINGER IR=654 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.4 %
+t=176 s | HR: NO FINGER IR=688 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.4 %
+t=177 s | HR: NO FINGER IR=836 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.4 %
+t=178 s | HR: NO FINGER IR=522 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.4 %
+t=179 s | HR: NO FINGER IR=877 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.4 %
+t=180 s | HR: NO FINGER IR=474 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.4 %
+t=181 s | HR: NO FINGER IR=891 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.3 %
+t=182 s | HR: NO FINGER IR=468 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.3 %
+t=183 s | HR: NO FINGER IR=760 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.4 %
+t=184 s | HR: NO FINGER IR=533 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.4 %
+t=185 s | HR: NO FINGER IR=565 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.4 %
+t=186 s | HR: NO FINGER IR=731 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.3 %
+t=187 s | HR: NO FINGER IR=626 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.3 %
+t=188 s | HR: NO FINGER IR=899 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.3 %
+t=189 s | HR: NO FINGER IR=480 | Skin=27.91 C STABLE | Ambient=27.0 C RH=70.3 %
+t=190 s | HR: NO FINGER IR=869 | Skin=27.91 C STABLE | Ambient=27.0 C RH=70.3 %
+t=191 s | HR: NO FINGER IR=515 | Skin=27.91 C STABLE | Ambient=27.0 C RH=70.3 %
+t=192 s | HR: NO FINGER IR=841 | Skin=27.91 C STABLE | Ambient=27.0 C RH=70.3 %
+t=193 s | HR: NO FINGER IR=727 | Skin=27.91 C STABLE | Ambient=27.0 C RH=70.3 %
+t=194 s | HR: NO FINGER IR=627 | Skin=27.92 C STABLE | Ambient=27.0 C RH=70.3 %
+t=195 s | HR: NO FINGER IR=684 | Skin=27.91 C STABLE | Ambient=27.0 C RH=70.3 %
+t=196 s | HR: NO FINGER IR=477 | Skin=27.91 C STABLE | Ambient=27.0 C RH=70.3 %
+t=197 s | HR: NO FINGER IR=858 | Skin=27.91 C STABLE | Ambient=27.0 C RH=70.3 %
+t=198 s | HR: NO FINGER IR=524 | Skin=27.91 C STABLE | Ambient=27.0 C RH=70.3 %
+t=199 s | HR: NO FINGER IR=874 | Skin=27.90 C STABLE | Ambient=27.0 C RH=70.3 %
+t=200 s | HR: NO FINGER IR=456 | Skin=27.90 C STABLE | Ambient=27.0 C RH=70.3 %
+t=201 s | HR: NO FINGER IR=733 | Skin=27.90 C STABLE | Ambient=27.0 C RH=70.2 %
+t=202 s | HR: NO FINGER IR=541 | Skin=27.89 C STABLE | Ambient=27.0 C RH=70.2 %
+t=203 s | HR: NO FINGER IR=847 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=204 s | HR: NO FINGER IR=682 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=205 s | HR: NO FINGER IR=694 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=206 s | HR: NO FINGER IR=568 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=207 s | HR: NO FINGER IR=560 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=208 s | HR: NO FINGER IR=696 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=209 s | HR: NO FINGER IR=477 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=210 s | HR: NO FINGER IR=809 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=211 s | HR: NO FINGER IR=571 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=212 s | HR: NO FINGER IR=686 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=213 s | HR: NO FINGER IR=488 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=214 s | HR: NO FINGER IR=768 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=215 s | HR: NO FINGER IR=469 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=216 s | HR: NO FINGER IR=839 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=217 s | HR: NO FINGER IR=715 | Skin=27.89 C STABLE | Ambient=26.9 C RH=70.3 %
+t=218 s | HR: MEASURING IR=134819 | Skin=27.91 C STABLE | Ambient=26.9 C RH=70.3 %
+t=219 s | HR: MEASURING IR=136218 | Skin=27.91 C STABLE | Ambient=26.9 C RH=70.3 %
+t=220 s | HR: MEASURING IR=135825 | Skin=27.93 C STABLE | Ambient=26.9 C RH=70.3 %
+t=221 s | HR: MEASURING IR=135924 | Skin=27.94 C STABLE | Ambient=26.9 C RH=70.4 %
+t=222 s | HR: MEASURING IR=135235 | Skin=27.96 C STABLE | Ambient=26.9 C RH=70.4 %
+t=223 s | HR: MEASURING IR=135232 | Skin=27.96 C STABLE | Ambient=26.9 C RH=71.4 %
+t=224 s | HR: MEASURING IR=135566 | Skin=27.97 C STABLE | Ambient=26.9 C RH=71.4 %
+t=225 s | HR: MEASURING IR=135145 | Skin=27.99 C STABLE | Ambient=26.9 C RH=71.4 %
+t=226 s | HR: MEASURING IR=135339 | Skin=27.99 C STABLE | Ambient=26.9 C RH=72.3 %
+t=227 s | HR: MEASURING IR=135379 | Skin=27.99 C STABLE | Ambient=26.9 C RH=72.3 %
+t=228 s | HR: MEASURING IR=135136 | Skin=28.00 C STABLE | Ambient=27.0 C RH=73.1 %
+t=229 s | HR: MEASURING IR=135341 | Skin=28.02 C STABLE | Ambient=27.0 C RH=73.1 %
+t=230 s | HR: MEASURING IR=135685 | Skin=28.03 C STABLE | Ambient=27.0 C RH=73.1 %
+t=231 s | HR=82 bpm SpO2(uncal)=99.8% | Skin=28.03 C STABLE | Ambient=27.0 C RH=73.7 %
+t=232 s | HR=82 bpm SpO2(uncal)=99.8% | Skin=28.04 C STABLE | Ambient=27.0 C RH=73.7 %
+t=233 s | HR=82 bpm SpO2(uncal)=99.8% | Skin=28.05 C STABLE | Ambient=27.0 C RH=74.4 %
+t=234 s | HR=82 bpm SpO2(uncal)=99.9% | Skin=28.06 C STABLE | Ambient=27.0 C RH=74.4 %
+t=235 s | HR=80 bpm SpO2(uncal)=99.9% | Skin=28.07 C STABLE | Ambient=27.0 C RH=74.4 %
+t=236 s | HR=79 bpm SpO2(uncal)=99.9% | Skin=28.07 C STABLE | Ambient=27.0 C RH=75.0 %
+t=237 s | HR=78 bpm SpO2(uncal)=100.0% | Skin=28.09 C STABLE | Ambient=27.0 C RH=75.0 %
+t=238 s | HR=78 bpm SpO2(uncal)=99.9% | Skin=28.09 C STABLE | Ambient=27.0 C RH=75.3 %
+t=239 s | HR=78 bpm SpO2(uncal)=99.9% | Skin=28.10 C STABLE | Ambient=27.0 C RH=75.3 %
+t=240 s | HR=79 bpm SpO2(uncal)=99.9% | Skin=28.10 C STABLE | Ambient=27.0 C RH=75.3 %
+t=241 s | HR=79 bpm SpO2(uncal)=99.9% | Skin=28.10 C STABLE | Ambient=27.0 C RH=75.6 %
+t=242 s | HR=79 bpm SpO2(uncal)=99.6% | Skin=28.12 C STABLE | Ambient=27.0 C RH=75.6 %
+t=243 s | HR=78 bpm SpO2(uncal)=98.9% | Skin=28.12 C STABLE | Ambient=27.0 C RH=75.6 %
+t=244 s | HR=78 bpm SpO2(uncal)=98.1% | Skin=28.12 C STABLE | Ambient=27.0 C RH=75.6 %
+t=245 s | HR=78 bpm SpO2(uncal)=97.8% | Skin=28.14 C STABLE | Ambient=27.0 C RH=75.6 %
+t=246 s | HR=78 bpm SpO2(uncal)=98.0% | Skin=28.14 C STABLE | Ambient=27.0 C RH=75.6 %
+t=247 s | HR=79 bpm SpO2(uncal)=98.6% | Skin=28.15 C STABLE | Ambient=27.0 C RH=75.6 %
+t=248 s | HR=81 bpm SpO2(uncal)=99.2% | Skin=28.15 C STABLE | Ambient=27.0 C RH=75.6 %
+t=249 s | HR: MEASURING IR=74566 | Skin=28.16 C STABLE | Ambient=27.0 C RH=75.6 %
+t=250 s | HR: NO FINGER IR=1023 | Skin=28.16 C STABLE | Ambient=27.0 C RH=75.6 %
+t=251 s | HR: NO FINGER IR=688 | Skin=28.17 C STABLE | Ambient=27.1 C RH=75.4 %
+t=252 s | HR: NO FINGER IR=808 | Skin=28.16 C STABLE | Ambient=27.1 C RH=75.4 %
+t=253 s | HR: NO FINGER IR=749 | Skin=28.15 C STABLE | Ambient=27.1 C RH=75.4 %
+t=254 s | HR: NO FINGER IR=716 | Skin=28.14 C STABLE | Ambient=27.1 C RH=75.1 %
+t=255 s | HR: NO FINGER IR=573 | Skin=28.14 C STABLE | Ambient=27.1 C RH=75.1 %
+t=256 s | HR: NO FINGER IR=645 | Skin=28.13 C STABLE | Ambient=27.1 C RH=74.7 %
+t=257 s | HR: NO FINGER IR=628 | Skin=28.13 C STABLE | Ambient=27.1 C RH=74.7 %
+t=258 s | HR: NO FINGER IR=857 | Skin=28.12 C STABLE | Ambient=27.1 C RH=74.7 %
+t=259 s | HR: NO FINGER IR=679 | Skin=28.11 C STABLE | Ambient=27.1 C RH=74.3 %
+t=260 s | HR: NO FINGER IR=803 | Skin=28.11 C STABLE | Ambient=27.1 C RH=74.3 %
+t=261 s | HR: NO FINGER IR=719 | Skin=28.10 C STABLE | Ambient=27.1 C RH=73.9 %
+t=262 s | HR: NO FINGER IR=746 | Skin=28.10 C STABLE | Ambient=27.1 C RH=73.9 %
+t=263 s | HR: NO FINGER IR=535 | Skin=28.10 C STABLE | Ambient=27.1 C RH=73.9 %
+t=264 s | HR: NO FINGER IR=910 | Skin=28.09 C STABLE | Ambient=27.1 C RH=73.5 %
+t=265 s | HR: NO FINGER IR=589 | Skin=28.09 C STABLE | Ambient=27.1 C RH=73.5 %
+t=266 s | HR: NO FINGER IR=875 | Skin=28.09 C STABLE | Ambient=27.1 C RH=73.1 %
+t=267 s | HR: NO FINGER IR=653 | Skin=28.08 C STABLE | Ambient=27.1 C RH=73.1 %
+t=268 s | HR: NO FINGER IR=804 | Skin=28.08 C STABLE | Ambient=27.1 C RH=73.1 %
+t=269 s | HR: NO FINGER IR=512 | Skin=28.07 C STABLE | Ambient=27.1 C RH=72.8 %
+t=270 s | HR: NO FINGER IR=698 | Skin=28.07 C STABLE | Ambient=27.1 C RH=72.8 %
+t=271 s | HR: NO FINGER IR=565 | Skin=28.06 C STABLE | Ambient=27.1 C RH=72.4 %
+t=272 s | HR: NO FINGER IR=877 | Skin=28.06 C STABLE | Ambient=27.1 C RH=72.4 %
+t=273 s | HR: NO FINGER IR=690 | Skin=28.06 C STABLE | Ambient=27.1 C RH=72.4 %
+t=274 s | HR: NO FINGER IR=772 | Skin=28.06 C STABLE | Ambient=27.1 C RH=72.2 %
+t=275 s | HR: NO FINGER IR=547 | Skin=28.05 C STABLE | Ambient=27.1 C RH=72.2 %
+t=276 s | HR: NO FINGER IR=678 | Skin=28.06 C STABLE | Ambient=27.0 C RH=72.0 %
+t=277 s | HR: NO FINGER IR=619 | Skin=28.05 C STABLE | Ambient=27.0 C RH=72.0 %
+t=278 s | HR: NO FINGER IR=589 | Skin=28.04 C STABLE | Ambient=27.0 C RH=72.0 %
+t=279 s | HR: NO FINGER IR=743 | Skin=28.05 C STABLE | Ambient=27.0 C RH=71.9 %
+t=280 s | HR: NO FINGER IR=528 | Skin=28.05 C STABLE | Ambient=27.0 C RH=71.9 %
+t=281 s | HR: NO FINGER IR=823 | Skin=28.05 C STABLE | Ambient=27.0 C RH=71.6 %
+t=282 s | HR: NO FINGER IR=642 | Skin=28.04 C STABLE | Ambient=27.0 C RH=71.6 %
+t=283 s | HR: NO FINGER IR=908 | Skin=28.04 C STABLE | Ambient=27.0 C RH=71.6 %
+t=284 s | HR: NO FINGER IR=550 | Skin=28.04 C STABLE | Ambient=27.0 C RH=71.5 %
+t=285 s | HR: NO FINGER IR=767 | Skin=28.04 C STABLE | Ambient=27.0 C RH=71.5 %
+t=286 s | HR: NO FINGER IR=503 | Skin=28.04 C STABLE | Ambient=27.0 C RH=71.4 %
+t=287 s | HR: NO FINGER IR=823 | Skin=28.04 C STABLE | Ambient=27.0 C RH=71.4 %
+t=288 s | HR: NO FINGER IR=649 | Skin=28.04 C STABLE | Ambient=27.0 C RH=71.4 %
+t=289 s | HR: NO FINGER IR=875 | Skin=28.04 C STABLE | Ambient=27.0 C RH=71.3 %
+t=290 s | HR: NO FINGER IR=597 | Skin=28.04 C STABLE | Ambient=27.0 C RH=71.3 %
+t=291 s | HR: NO FINGER IR=701 | Skin=28.04 C STABLE | Ambient=27.0 C RH=71.1 %
+t=292 s | HR: NO FINGER IR=531 | Skin=28.03 C STABLE | Ambient=27.0 C RH=71.1 %
+t=293 s | HR: NO FINGER IR=750 | Skin=28.04 C STABLE | Ambient=27.0 C RH=71.1 %
+t=294 s | HR: NO FINGER IR=711 | Skin=28.04 C STABLE | Ambient=27.0 C RH=71.0 %
+t=295 s | HR: NO FINGER IR=808 | Skin=28.03 C STABLE | Ambient=27.0 C RH=71.0 %
+t=296 s | HR: NO FINGER IR=656 | Skin=28.03 C STABLE | Ambient=27.0 C RH=71.0 %
+t=297 s | HR: NO FINGER IR=855 | Skin=28.03 C STABLE | Ambient=27.0 C RH=71.0 %
+t=298 s | HR: NO FINGER IR=603 | Skin=28.03 C STABLE | Ambient=27.0 C RH=71.0 %
+t=299 s | HR: NO FINGER IR=669 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.9 %
+t=300 s | HR: NO FINGER IR=559 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.9 %
+t=301 s | HR: NO FINGER IR=708 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.8 %
+t=302 s | HR: NO FINGER IR=532 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.8 %
+t=303 s | HR: NO FINGER IR=772 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.8 %
+t=304 s | HR: NO FINGER IR=783 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.8 %
+t=305 s | HR: NO FINGER IR=772 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.8 %
+t=306 s | HR: NO FINGER IR=719 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.7 %
+t=307 s | HR: NO FINGER IR=614 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.7 %
+t=308 s | HR: NO FINGER IR=637 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.7 %
+t=309 s | HR: NO FINGER IR=647 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.7 %
+t=310 s | HR: NO FINGER IR=837 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.7 %
+t=311 s | HR: NO FINGER IR=732 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.5 %
+t=312 s | HR: NO FINGER IR=767 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.5 %
+t=313 s | HR: NO FINGER IR=791 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.5 %
+t=314 s | HR: NO FINGER IR=660 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.5 %
+t=315 s | HR: NO FINGER IR=611 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.5 %
+t=316 s | HR: NO FINGER IR=874 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.5 %
+t=317 s | HR: NO FINGER IR=669 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.5 %
+t=318 s | HR: NO FINGER IR=843 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.5 %
+t=319 s | HR: NO FINGER IR=715 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.4 %
+t=320 s | HR: NO FINGER IR=736 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.4 %
+t=321 s | HR: NO FINGER IR=555 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.4 %
+t=322 s | HR: NO FINGER IR=669 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.4 %
+t=323 s | HR: NO FINGER IR=642 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.4 %
+t=324 s | HR: NO FINGER IR=573 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.4 %
+t=325 s | HR: NO FINGER IR=717 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.4 %
+t=326 s | HR: NO FINGER IR=760 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.4 %
+t=327 s | HR: NO FINGER IR=787 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.4 %
+t=328 s | HR: NO FINGER IR=676 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.4 %
+t=329 s | HR: NO FINGER IR=862 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.4 %
+t=330 s | HR: NO FINGER IR=588 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.4 %
+t=331 s | HR: NO FINGER IR=720 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.3 %
+t=332 s | HR: NO FINGER IR=529 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.3 %
+t=333 s | HR: NO FINGER IR=782 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.3 %
+t=334 s | HR: NO FINGER IR=667 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.2 %
+t=335 s | HR: NO FINGER IR=861 | Skin=28.02 C STABLE | Ambient=27.0 C RH=70.2 %
+t=336 s | HR: NO FINGER IR=584 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.2 %
+t=337 s | HR: NO FINGER IR=715 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.2 %
+t=338 s | HR: NO FINGER IR=526 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.2 %
+t=339 s | HR: NO FINGER IR=799 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.2 %
+t=340 s | HR: NO FINGER IR=496 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.2 %
+t=341 s | HR: NO FINGER IR=863 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.2 %
+t=342 s | HR: NO FINGER IR=568 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.2 %
+t=343 s | HR: NO FINGER IR=908 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.2 %
+t=344 s | HR: NO FINGER IR=528 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.2 %
+t=345 s | HR: NO FINGER IR=788 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.2 %
+t=346 s | HR: NO FINGER IR=499 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.2 %
+t=347 s | HR: NO FINGER IR=840 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.2 %
+t=348 s | HR: NO FINGER IR=633 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.2 %
+t=349 s | HR: NO FINGER IR=880 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.2 %
+t=350 s | HR: NO FINGER IR=558 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.2 %
+t=351 s | HR: NO FINGER IR=912 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=352 s | HR: NO FINGER IR=508 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.1 %
+t=353 s | HR: NO FINGER IR=781 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=354 s | HR: NO FINGER IR=491 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=355 s | HR: NO FINGER IR=845 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=356 s | HR: NO FINGER IR=601 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=357 s | HR: NO FINGER IR=904 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=358 s | HR: NO FINGER IR=540 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=359 s | HR: NO FINGER IR=802 | Skin=28.01 C STABLE | Ambient=27.0 C RH=70.1 %
+t=360 s | HR: NO FINGER IR=499 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=361 s | HR: NO FINGER IR=885 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=362 s | HR: NO FINGER IR=515 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=363 s | HR: NO FINGER IR=944 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=364 s | HR: NO FINGER IR=496 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=365 s | HR: NO FINGER IR=834 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=366 s | HR: NO FINGER IR=520 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=367 s | HR: NO FINGER IR=893 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=368 s | HR: NO FINGER IR=635 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=369 s | HR: NO FINGER IR=780 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=370 s | HR: NO FINGER IR=801 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=371 s | HR: NO FINGER IR=619 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=372 s | HR: NO FINGER IR=716 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=373 s | HR: NO FINGER IR=503 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=374 s | HR: NO FINGER IR=877 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=375 s | HR: NO FINGER IR=538 | Skin=27.99 C STABLE | Ambient=27.0 C RH=70.1 %
+t=376 s | HR: NO FINGER IR=907 | Skin=27.99 C STABLE | Ambient=27.0 C RH=70.1 %
+t=377 s | HR: NO FINGER IR=495 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=378 s | HR: NO FINGER IR=764 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=379 s | HR: NO FINGER IR=569 | Skin=27.99 C STABLE | Ambient=27.0 C RH=70.1 %
+t=380 s | HR: NO FINGER IR=866 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=381 s | HR: NO FINGER IR=732 | Skin=27.99 C STABLE | Ambient=27.0 C RH=70.1 %
+t=382 s | HR: NO FINGER IR=694 | Skin=27.99 C STABLE | Ambient=27.0 C RH=70.1 %
+t=383 s | HR: NO FINGER IR=625 | Skin=27.99 C STABLE | Ambient=27.0 C RH=70.1 %
+t=384 s | HR: NO FINGER IR=553 | Skin=27.98 C STABLE | Ambient=27.0 C RH=70.1 %
+t=385 s | HR: NO FINGER IR=767 | Skin=27.99 C STABLE | Ambient=27.0 C RH=70.1 %
+t=386 s | HR: NO FINGER IR=640 | Skin=27.99 C STABLE | Ambient=27.0 C RH=70.1 %
+t=387 s | HR: NO FINGER IR=898 | Skin=27.99 C STABLE | Ambient=27.0 C RH=70.1 %
+t=388 s | HR: NO FINGER IR=516 | Skin=27.99 C STABLE | Ambient=27.0 C RH=70.1 %
+t=389 s | HR: NO FINGER IR=883 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=390 s | HR: NO FINGER IR=505 | Skin=27.99 C STABLE | Ambient=27.0 C RH=70.1 %
+t=391 s | HR: MEASURING IR=107419 | Skin=27.99 C STABLE | Ambient=27.0 C RH=70.1 %
+t=392 s | HR: MEASURING IR=128656 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=393 s | HR: MEASURING IR=127298 | Skin=28.00 C STABLE | Ambient=27.0 C RH=70.1 %
+t=394 s | HR: MEASURING IR=126119 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.2 %
+t=395 s | HR: MEASURING IR=126342 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.2 %
+t=396 s | HR: MEASURING IR=124881 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.8 %
+t=397 s | HR: MEASURING IR=117717 | Skin=28.03 C STABLE | Ambient=27.0 C RH=70.8 %
+t=398 s | HR: MEASURING IR=120699 | Skin=28.04 C STABLE | Ambient=27.0 C RH=70.8 %
+t=399 s | HR: MEASURING IR=121711 | Skin=28.04 C STABLE | Ambient=27.0 C RH=71.6 %
+t=400 s | HR: MEASURING IR=126136 | Skin=28.05 C STABLE | Ambient=27.0 C RH=71.6 %
+t=401 s | HR: MEASURING IR=121634 | Skin=28.07 C STABLE | Ambient=27.0 C RH=72.0 %
+t=402 s | HR: MEASURING IR=124894 | Skin=28.08 C STABLE | Ambient=27.0 C RH=72.0 %
+t=403 s | HR: MEASURING IR=121533 | Skin=28.09 C STABLE | Ambient=27.0 C RH=72.0 %
+t=404 s | HR: MEASURING IR=123535 | Skin=28.09 C STABLE | Ambient=27.0 C RH=72.1 %
+t=405 s | HR: HOLD STILL IR=126081 | Skin=28.09 C STABLE | Ambient=27.0 C RH=72.1 %
+t=406 s | HR: HOLD STILL IR=126444 | Skin=28.10 C STABLE | Ambient=27.0 C RH=72.1 %
+t=407 s | HR: HOLD STILL IR=125940 | Skin=28.11 C STABLE | Ambient=27.0 C RH=72.1 %
+t=408 s | HR: HOLD STILL IR=127064 | Skin=28.11 C STABLE | Ambient=27.0 C RH=72.1 %
+t=409 s | HR: HOLD STILL IR=125436 | Skin=28.11 C STABLE | Ambient=27.0 C RH=72.0 %
+t=410 s | HR: HOLD STILL IR=125114 | Skin=28.12 C STABLE | Ambient=27.0 C RH=72.0 %
+t=411 s | HR=79 bpm SpO2(uncal)=99.6% | Skin=28.13 C STABLE | Ambient=27.0 C RH=72.0 %
+t=412 s | HR=79 bpm SpO2(uncal)=99.6% | Skin=28.14 C STABLE | Ambient=27.0 C RH=72.0 %
+t=413 s | HR=79 bpm SpO2(uncal)=99.6% | Skin=28.14 C STABLE | Ambient=27.0 C RH=72.0 %
+t=414 s | HR=79 bpm SpO2(uncal)=99.6% | Skin=28.15 C STABLE | Ambient=27.0 C RH=71.9 %
+t=415 s | HR: HOLD STILL IR=116943 | Skin=28.15 C STABLE | Ambient=27.0 C RH=71.9 %
+t=416 s | HR: HOLD STILL IR=119382 | Skin=28.15 C STABLE | Ambient=27.0 C RH=71.9 %
+t=417 s | HR: HOLD STILL IR=122583 | Skin=28.16 C STABLE | Ambient=27.0 C RH=71.9 %
+t=418 s | HR: NO FINGER IR=1635 | Skin=28.16 C STABLE | Ambient=27.0 C RH=71.9 %
+t=419 s | HR: NO FINGER IR=725 | Skin=28.17 C STABLE | Ambient=27.0 C RH=71.9 %
+t=420 s | HR: NO FINGER IR=482 | Skin=28.17 C STABLE | Ambient=27.0 C RH=71.9 %
+t=421 s | HR: NO FINGER IR=1844 | Skin=28.16 C STABLE | Ambient=27.0 C RH=72.0 %
+t=422 s | HR: NO FINGER IR=8946 | Skin=28.15 C STABLE | Ambient=27.0 C RH=72.0 %
+t=423 s | HR: NO FINGER IR=11895 | Skin=28.16 C STABLE | Ambient=27.0 C RH=72.0 %
+t=424 s | HR: MEASURING IR=61577 | Skin=28.17 C STABLE | Ambient=27.1 C RH=71.9 %
+t=425 s | HR: MEASURING IR=98240 | Skin=28.17 C STABLE | Ambient=27.1 C RH=71.9 %
+t=426 s | HR: NO FINGER IR=634 | Skin=28.17 C STABLE | Ambient=27.1 C RH=71.8 %
+t=427 s | HR: NO FINGER IR=646 | Skin=28.17 C STABLE | Ambient=27.1 C RH=71.8 %
+t=428 s | HR: NO FINGER IR=629 | Skin=28.17 C STABLE | Ambient=27.1 C RH=71.8 %
+t=429 s | HR: NO FINGER IR=777 | Skin=28.16 C STABLE | Ambient=27.1 C RH=71.6 %
+t=430 s | HR: NO FINGER IR=748 | Skin=28.16 C STABLE | Ambient=27.1 C RH=71.6 %
+t=431 s | HR: NO FINGER IR=633 | Skin=28.16 C STABLE | Ambient=27.1 C RH=71.4 %
+t=432 s | HR: NO FINGER IR=635 | Skin=28.15 C STABLE | Ambient=27.1 C RH=71.4 %
+t=433 s | HR: NO FINGER IR=518 | Skin=28.14 C STABLE | Ambient=27.1 C RH=71.4 %
+t=434 s | HR: NO FINGER IR=754 | Skin=28.14 C STABLE | Ambient=27.1 C RH=71.3 %
+t=435 s | HR: NO FINGER IR=610 | Skin=28.14 C STABLE | Ambient=27.1 C RH=71.3 %
+t=436 s | HR: NO FINGER IR=896 | Skin=28.14 C STABLE | Ambient=27.1 C RH=71.0 %
+t=437 s | HR: NO FINGER IR=513 | Skin=28.14 C STABLE | Ambient=27.1 C RH=71.0 %
+t=438 s | HR: NO FINGER IR=801 | Skin=28.14 C STABLE | Ambient=27.1 C RH=71.0 %
+t=439 s | HR: NO FINGER IR=488 | Skin=28.14 C STABLE | Ambient=27.1 C RH=70.9 %
+t=440 s | HR: NO FINGER IR=889 | Skin=28.14 C STABLE | Ambient=27.1 C RH=70.9 %
+t=441 s | HR: NO FINGER IR=597 | Skin=28.14 C STABLE | Ambient=27.1 C RH=70.8 %
+t=442 s | HR: NO FINGER IR=787 | Skin=28.14 C STABLE | Ambient=27.1 C RH=70.8 %
+t=443 s | HR: NO FINGER IR=527 | Skin=28.14 C STABLE | Ambient=27.1 C RH=70.8 %
+t=444 s | HR: NO FINGER IR=592 | Skin=28.12 C STABLE | Ambient=27.1 C RH=70.7 %
+t=445 s | HR: NO FINGER IR=724 | Skin=28.12 C STABLE | Ambient=27.1 C RH=70.7 %
+t=446 s | HR: NO FINGER IR=649 | Skin=28.12 C STABLE | Ambient=27.1 C RH=70.5 %
+t=447 s | HR: NO FINGER IR=861 | Skin=28.12 C STABLE | Ambient=27.1 C RH=70.5 %
+t=448 s | HR: NO FINGER IR=508 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.5 %
+t=449 s | HR: NO FINGER IR=869 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.5 %
+t=450 s | HR: NO FINGER IR=471 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.5 %
+t=451 s | HR: NO FINGER IR=681 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.4 %
+t=452 s | HR: NO FINGER IR=616 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.4 %
+t=453 s | HR: NO FINGER IR=753 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.4 %
+t=454 s | HR: NO FINGER IR=554 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 %
+t=455 s | HR: NO FINGER IR=568 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 %
+t=456 s | HR: NO FINGER IR=901 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 %
+t=457 s | HR: NO FINGER IR=503 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 %
+t=458 s | HR: NO FINGER IR=906 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 %
+t=459 s | HR: NO FINGER IR=503 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 %
+t=460 s | HR: NO FINGER IR=834 | Skin=28.12 C STABLE | Ambient=27.1 C RH=70.2 %
+t=461 s | HR: NO FINGER IR=540 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 %
+t=461 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=1 ok=183 fail=1
+t=462 s | HR: NO FINGER IR=863 | Skin=28.12 C STABLE | Ambient=27.1 C RH=70.2 % STALE (3 s old)
+t=463 s | HR: NO FINGER IR=704 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 % STALE (4 s old)
+t=463 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=2 ok=183 fail=2
+t=464 s | HR: NO FINGER IR=655 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 % STALE (5 s old)
+t=465 s | HR: NO FINGER IR=892 | Skin=28.10 C STABLE | Ambient=27.1 C RH=70.2 % STALE (6 s old)
+t=466 s | HR: NO FINGER IR=521 | Skin=28.10 C STABLE | Ambient=27.1 C RH=70.2 % STALE (7 s old)
+t=466 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=3 ok=183 fail=3 ** DHT11 FAULT **
+t=467 s | HR: NO FINGER IR=879 | Skin=28.10 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (8 s old)
+t=468 s | HR: NO FINGER IR=574 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (9 s old)
+t=468 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=4 ok=183 fail=4 ** DHT11 FAULT **
+t=469 s | HR: NO FINGER IR=854 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (10 s old)
+t=470 s | HR: NO FINGER IR=530 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (11 s old)
+t=471 s | HR: NO FINGER IR=597 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (12 s old)
+t=471 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=5 ok=183 fail=5 ** DHT11 FAULT **
+t=472 s | HR: NO FINGER IR=716 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (13 s old)
+t=473 s | HR: NO FINGER IR=630 | Skin=28.12 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (14 s old)
+t=473 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=6 ok=183 fail=6 ** DHT11 FAULT **
+t=474 s | HR: NO FINGER IR=885 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (15 s old)
+t=475 s | HR: NO FINGER IR=481 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (16 s old)
+t=476 s | HR: NO FINGER IR=941 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (17 s old)
+t=476 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=7 ok=183 fail=7 ** DHT11 FAULT **
+t=477 s | HR: NO FINGER IR=817 | Skin=28.11 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (18 s old)
+t=478 s | HR: NO FINGER IR=1006 | Skin=28.12 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (19 s old)
+t=478 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=8 ok=183 fail=8 ** DHT11 FAULT **
+t=479 s | HR: NO FINGER IR=995 | Skin=28.13 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (20 s old)
+t=480 s | HR: NO FINGER IR=859 | Skin=28.14 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (21 s old)
+t=481 s | HR: NO FINGER IR=988 | Skin=28.15 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (22 s old)
+t=481 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=9 ok=183 fail=9 ** DHT11 FAULT **
+t=482 s | HR: NO FINGER IR=673 | Skin=28.15 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (23 s old)
+t=483 s | HR: NO FINGER IR=1337 | Skin=28.15 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (24 s old)
+t=483 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=10 ok=183 fail=10 ** DHT11 FAULT **
+t=484 s | HR: NO FINGER IR=672 | Skin=28.16 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (25 s old)
+t=485 s | HR: NO FINGER IR=700 | Skin=28.16 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (26 s old)
+t=486 s | HR: NO FINGER IR=707 | Skin=28.16 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (27 s old)
+t=486 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=11 ok=183 fail=11 ** DHT11 FAULT **
+t=487 s | HR: NO FINGER IR=674 | Skin=28.17 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (28 s old)
+t=488 s | HR: NO FINGER IR=923 | Skin=28.17 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (29 s old)
+t=488 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=12 ok=183 fail=12 ** DHT11 FAULT **
+t=489 s | HR: NO FINGER IR=495 | Skin=28.17 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (30 s old)
+t=490 s | HR: NO FINGER IR=768 | Skin=28.17 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (31 s old)
+t=491 s | HR: NO FINGER IR=603 | Skin=28.17 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (32 s old)
+t=491 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=13 ok=183 fail=13 ** DHT11 FAULT **
+t=492 s | HR: NO FINGER IR=754 | Skin=28.17 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (33 s old)
+t=493 s | HR: NO FINGER IR=837 | Skin=28.17 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (34 s old)
+t=493 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=14 ok=183 fail=14 ** DHT11 FAULT **
+t=494 s | HR: NO FINGER IR=485 | Skin=28.17 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (35 s old)
+t=495 s | HR: NO FINGER IR=833 | Skin=28.17 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (36 s old)
+t=496 s | HR: NO FINGER IR=525 | Skin=28.17 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (37 s old)
+t=496 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=15 ok=183 fail=15 ** DHT11 FAULT **
+t=497 s | HR: NO FINGER IR=846 | Skin=28.18 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (38 s old)
+t=498 s | HR: NO FINGER IR=766 | Skin=28.17 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (39 s old)
+t=498 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=16 ok=183 fail=16 ** DHT11 FAULT **
+t=499 s | HR: NO FINGER IR=605 | Skin=28.18 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (40 s old)
+t=500 s | HR: NO FINGER IR=791 | Skin=28.19 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (41 s old)
+t=501 s | HR: NO FINGER IR=543 | Skin=28.21 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (42 s old)
+t=501 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=17 ok=183 fail=17 ** DHT11 FAULT **
+t=502 s | HR: NO FINGER IR=854 | Skin=28.21 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (43 s old)
+t=503 s | HR: NO FINGER IR=693 | Skin=28.21 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (44 s old)
+t=503 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=18 ok=183 fail=18 ** DHT11 FAULT **
+t=504 s | HR: NO FINGER IR=700 | Skin=28.21 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (45 s old)
+t=505 s | HR: NO FINGER IR=679 | Skin=28.22 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (46 s old)
+t=506 s | HR: NO FINGER IR=734 | Skin=28.23 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (47 s old)
+t=506 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=19 ok=183 fail=19 ** DHT11 FAULT **
+t=507 s | HR: NO FINGER IR=876 | Skin=28.23 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (48 s old)
+t=508 s | HR: NO FINGER IR=544 | Skin=28.23 C STABLE | Ambient=27.1 C RH=70.2 % FAULT (49 s old)
+t=509 s | HR: NO FINGER IR=811 | Skin=28.24 C STABLE | Ambient=27.1 C RH=70.1 %
+t=510 s | HR: NO FINGER IR=1226 | Skin=28.25 C STABLE | Ambient=27.1 C RH=70.1 %
+t=511 s | HR: NO FINGER IR=1019 | Skin=28.25 C STABLE | Ambient=27.1 C RH=70.1 %
+t=512 s | HR: NO FINGER IR=1075 | Skin=28.25 C STABLE | Ambient=27.5 C RH=72.2 %
+t=513 s | HR: NO FINGER IR=1301 | Skin=28.26 C STABLE | Ambient=27.5 C RH=72.2 %
+t=514 s | HR: NO FINGER IR=2055 | Skin=28.29 C STABLE | Ambient=27.5 C RH=72.3 %
+t=515 s | HR: NO FINGER IR=2827 | Skin=28.29 C STABLE | Ambient=27.5 C RH=72.3 %
+t=516 s | HR: NO FINGER IR=2709 | Skin=28.32 C STABLE | Ambient=27.5 C RH=72.3 %
+t=517 s | HR: NO FINGER IR=1621 | Skin=28.35 C STABLE | Ambient=27.6 C RH=72.6 %
+t=518 s | HR: NO FINGER IR=1652 | Skin=28.34 C STABLE | Ambient=27.6 C RH=72.6 %
+t=519 s | HR: NO FINGER IR=1649 | Skin=28.33 C STABLE | Ambient=27.6 C RH=72.8 %
+FAULT MAX30102: read failed (i2c error=0x20)
+FAULT TMP117: config read failed (i2c error=0x20)
+t=520 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient=27.6 C RH=72.8 %
+t=521 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient=27.6 C RH=72.8 %
+Part ID = 0x15 (expect 0x15)
+MAX30102 OK
+I2C bus busy, resetting I2C1
+TMP117 OK at 0x49, ID=0x0117, config=0x0220
+t=522 s | HR: NO FINGER IR=2071 | Skin=28.37 C SETTLING | Ambient=27.6 C RH=68.6 %
+t=523 s | HR: NO FINGER IR=2018 | Skin=28.40 C SETTLING | Ambient=27.6 C RH=68.6 %
+t=524 s | HR: NO FINGER IR=1643 | Skin=28.41 C SETTLING | Ambient=27.6 C RH=72.4 %
+t=525 s | HR: NO FINGER IR=1794 | Skin=28.42 C SETTLING | Ambient=27.6 C RH=72.4 %
+t=526 s | HR: NO FINGER IR=1593 | Skin=28.45 C SETTLING | Ambient=27.6 C RH=72.4 %
+t=527 s | HR: NO FINGER IR=980 | Skin=28.47 C SETTLING | Ambient=27.6 C RH=72.2 %
+t=528 s | HR: NO FINGER IR=606 | Skin=28.46 C SETTLING | Ambient=27.6 C RH=72.2 %
+t=529 s | HR: NO FINGER IR=915 | Skin=28.46 C SETTLING | Ambient=27.6 C RH=71.9 %
+t=530 s | HR: NO FINGER IR=553 | Skin=28.47 C SETTLING | Ambient=27.6 C RH=71.9 %
+t=531 s | HR: NO FINGER IR=728 | Skin=28.47 C SETTLING | Ambient=27.6 C RH=71.9 %
+t=532 s | HR: NO FINGER IR=688 | Skin=28.47 C SETTLING | Ambient=27.6 C RH=71.7 %
+t=533 s | HR: NO FINGER IR=841 | Skin=28.48 C SETTLING | Ambient=27.6 C RH=71.7 %
+t=534 s | HR: NO FINGER IR=869 | Skin=28.48 C SETTLING | Ambient=27.6 C RH=71.4 %
+t=535 s | HR: NO FINGER IR=652 | Skin=28.49 C SETTLING | Ambient=27.6 C RH=71.4 %
+t=536 s | HR: NO FINGER IR=983 | Skin=28.49 C SETTLING | Ambient=27.6 C RH=71.4 %
+t=537 s | HR: NO FINGER IR=545 | Skin=28.50 C SETTLING | Ambient=27.6 C RH=71.4 %
+t=538 s | HR: NO FINGER IR=950 | Skin=28.50 C SETTLING | Ambient=27.6 C RH=71.4 %
+t=539 s | HR: NO FINGER IR=594 | Skin=28.50 C SETTLING | Ambient=27.6 C RH=71.2 %
+t=540 s | HR: NO FINGER IR=950 | Skin=28.51 C SETTLING | Ambient=27.6 C RH=71.2 %
+t=541 s | HR: NO FINGER IR=562 | Skin=28.51 C SETTLING | Ambient=27.6 C RH=71.2 %
+t=542 s | HR: NO FINGER IR=721 | Skin=28.51 C SETTLING | Ambient=27.6 C RH=71.1 %
+t=543 s | HR: NO FINGER IR=748 | Skin=28.50 C STABLE | Ambient=27.6 C RH=71.1 %
+t=544 s | HR: NO FINGER IR=573 | Skin=28.50 C STABLE | Ambient=27.6 C RH=70.8 %
+t=545 s | HR: NO FINGER IR=928 | Skin=28.51 C STABLE | Ambient=27.6 C RH=70.8 %
+t=546 s | HR: NO FINGER IR=585 | Skin=28.51 C STABLE | Ambient=27.6 C RH=70.8 %
+t=547 s | HR: NO FINGER IR=892 | Skin=28.51 C STABLE | Ambient=27.6 C RH=70.6 %
+t=548 s | HR: NO FINGER IR=829 | Skin=28.51 C STABLE | Ambient=27.6 C RH=70.6 %
+t=549 s | HR: NO FINGER IR=872 | Skin=28.50 C STABLE | Ambient=27.6 C RH=70.5 %
+t=550 s | HR: NO FINGER IR=797 | Skin=28.50 C STABLE | Ambient=27.6 C RH=70.5 %
+t=551 s | HR: NO FINGER IR=837 | Skin=28.50 C STABLE | Ambient=27.6 C RH=70.5 %
+t=552 s | HR: NO FINGER IR=738 | Skin=28.51 C STABLE | Ambient=27.6 C RH=70.3 %
+t=553 s | HR: NO FINGER IR=786 | Skin=28.50 C STABLE | Ambient=27.6 C RH=70.3 %
+
+--- NIRVA: MAX30102 + TMP117 + DHT11 ---
+Reset flags: POR=0 PIN=1 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  found 0x49 (HAL 0x92)
+  found 0x57 (HAL 0xAE)
+TMP117 OK at 0x49, ID=0x0117, config=0x0220
+Part ID = 0x15 (expect 0x15)
+MAX30102 OK
+Register dump:
+  reg 0x00 = 0x01
+  reg 0x04 = 0x00
+  reg 0x05 = 0x00
+  reg 0x06 = 0x00
+  reg 0x08 = 0x5F
+  reg 0x09 = 0x03
+  reg 0x0A = 0x27
+  reg 0x0C = 0x24
+  reg 0x0D = 0x24
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10132 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+Entering main loop
+t=1 s | HR: NO FINGER IR=542 | Skin=28.50 C SETTLING | Ambient: WAITING
+t=2 s | HR: NO FINGER IR=798 | Skin=28.50 C SETTLING | Ambient: WAITING
+t=3 s | HR: NO FINGER IR=656 | Skin=28.49 C SETTLING | Ambient=27.6 C RH=66.5 %
+t=4 s | HR: NO FINGER IR=825 | Skin=28.48 C SETTLING | Ambient=27.6 C RH=66.5 %
+t=5 s | HR: NO FINGER IR=864 | Skin=28.48 C SETTLING | Ambient=27.6 C RH=66.5 %
+t=6 s | HR: NO FINGER IR=632 | Skin=28.47 C SETTLING | Ambient=27.6 C RH=70.0 %
+t=7 s | HR: NO FINGER IR=968 | Skin=28.48 C SETTLING | Ambient=27.6 C RH=70.0 %
+t=8 s | HR: NO FINGER IR=543 | Skin=28.46 C SETTLING | Ambient=27.6 C RH=69.9 %
+t=9 s | HR: NO FINGER IR=812 | Skin=28.46 C SETTLING | Ambient=27.6 C RH=69.9 %
+t=10 s | HR: NO FINGER IR=625 | Skin=28.46 C SETTLING | Ambient=27.6 C RH=69.9 %
+t=11 s | HR: NO FINGER IR=877 | Skin=28.45 C SETTLING | Ambient=27.6 C RH=69.8 %
+t=12 s | HR: NO FINGER IR=837 | Skin=28.45 C SETTLING | Ambient=27.6 C RH=69.8 %
+t=13 s | HR: NO FINGER IR=655 | Skin=28.45 C SETTLING | Ambient=27.5 C RH=69.7 %
+t=14 s | HR: NO FINGER IR=766 | Skin=28.43 C SETTLING | Ambient=27.5 C RH=69.7 %
+t=15 s | HR: NO FINGER IR=547 | Skin=28.42 C SETTLING | Ambient=27.5 C RH=69.7 %
+t=16 s | HR: NO FINGER IR=941 | Skin=28.43 C SETTLING | Ambient=27.5 C RH=69.6 %
+t=17 s | HR: NO FINGER IR=598 | Skin=28.42 C SETTLING | Ambient=27.5 C RH=69.6 %
+t=18 s | HR: NO FINGER IR=969 | Skin=28.42 C SETTLING | Ambient=27.5 C RH=69.5 %
+t=19 s | HR: NO FINGER IR=516 | Skin=28.41 C SETTLING | Ambient=27.5 C RH=69.5 %
+t=20 s | HR: NO FINGER IR=869 | Skin=28.41 C STABLE | Ambient=27.5 C RH=69.5 %
+t=21 s | HR: NO FINGER IR=566 | Skin=28.40 C STABLE | Ambient=27.5 C RH=69.5 %
+t=22 s | HR: NO FINGER IR=17140 | Skin=28.40 C STABLE | Ambient=27.5 C RH=69.5 %
+t=23 s | HR: MEASURING IR=137553 | Skin=28.40 C STABLE | Ambient=27.5 C RH=69.3 %
+t=24 s | HR: MEASURING IR=138112 | Skin=28.41 C STABLE | Ambient=27.5 C RH=69.3 %
+t=25 s | HR: MEASURING IR=138047 | Skin=28.42 C STABLE | Ambient=27.5 C RH=69.3 %
+t=26 s | HR: MEASURING IR=135720 | Skin=28.42 C STABLE | Ambient=27.5 C RH=69.3 %
+t=27 s | HR: MEASURING IR=136287 | Skin=28.42 C STABLE | Ambient=27.5 C RH=69.3 %
+t=28 s | HR: MEASURING IR=136558 | Skin=28.42 C STABLE | Ambient=27.5 C RH=69.2 %
+t=29 s | HR: MEASURING IR=137602 | Skin=28.42 C STABLE | Ambient=27.5 C RH=69.2 %
+t=30 s | HR: MEASURING IR=137587 | Skin=28.42 C STABLE | Ambient=27.5 C RH=69.2 %
+t=31 s | HR: MEASURING IR=138254 | Skin=28.42 C STABLE | Ambient=27.5 C RH=69.3 %
+t=32 s | HR: MEASURING IR=138086 | Skin=28.42 C STABLE | Ambient=27.5 C RH=69.3 %
+t=33 s | HR: MEASURING IR=137513 | Skin=28.42 C STABLE | Ambient=27.5 C RH=69.3 %
+t=34 s | HR: MEASURING IR=137681 | Skin=28.42 C STABLE | Ambient=27.5 C RH=69.3 %
+t=35 s | HR: MEASURING IR=136805 | Skin=28.42 C STABLE | Ambient=27.5 C RH=69.3 %
+t=36 s | HR: HOLD STILL IR=114962 | Skin=28.42 C STABLE | Ambient=27.5 C RH=69.6 %
+t=37 s | HR: HOLD STILL IR=119091 | Skin=28.42 C STABLE | Ambient=27.5 C RH=69.6 %
+t=38 s | HR: HOLD STILL IR=124028 | Skin=28.42 C STABLE | Ambient=27.5 C RH=70.0 %
+t=39 s | HR: HOLD STILL IR=128675 | Skin=28.42 C STABLE | Ambient=27.5 C RH=70.0 %
+t=40 s | HR: HOLD STILL IR=127942 | Skin=28.42 C STABLE | Ambient=27.5 C RH=70.0 %
+t=41 s | HR: HOLD STILL IR=128453 | Skin=28.43 C STABLE | Ambient=27.5 C RH=70.3 %
+t=42 s | HR: HOLD STILL IR=127996 | Skin=28.42 C STABLE | Ambient=27.5 C RH=70.3 %
+t=43 s | HR: HOLD STILL IR=128878 | Skin=28.43 C STABLE | Ambient=27.5 C RH=70.3 %
+t=44 s | HR: HOLD STILL IR=127895 | Skin=28.43 C STABLE | Ambient=27.5 C RH=70.3 %
+t=45 s | HR: HOLD STILL IR=136385 | Skin=28.44 C STABLE | Ambient=27.5 C RH=70.3 %
+t=46 s | HR: HOLD STILL IR=135344 | Skin=28.44 C STABLE | Ambient=27.5 C RH=70.3 %
+t=47 s | HR: HOLD STILL IR=136070 | Skin=28.44 C STABLE | Ambient=27.5 C RH=70.3 %
+t=48 s | HR: HOLD STILL IR=135477 | Skin=28.44 C STABLE | Ambient=27.5 C RH=70.3 %
+t=49 s | HR: HOLD STILL IR=133009 | Skin=28.44 C STABLE | Ambient=27.5 C RH=70.3 %
+t=50 s | HR=45 bpm SpO2(uncal)=81.7% | Skin=28.43 C STABLE | Ambient=27.5 C RH=70.3 %
+t=51 s | HR=45 bpm SpO2(uncal)=81.6% | Skin=28.43 C STABLE | Ambient=27.5 C RH=70.4 %
+t=52 s | HR=45 bpm SpO2(uncal)=82.7% | Skin=28.43 C STABLE | Ambient=27.5 C RH=70.4 %
+t=53 s | HR=45 bpm SpO2(uncal)=84.3% | Skin=28.44 C STABLE | Ambient=27.5 C RH=70.5 %
+t=54 s | HR=45 bpm SpO2(uncal)=84.3% | Skin=28.44 C STABLE | Ambient=27.5 C RH=70.5 %
+t=55 s | HR: NO FINGER IR=9623 | Skin=28.45 C STABLE | Ambient=27.5 C RH=70.5 %
+t=56 s | HR: MEASURING IR=117042 | Skin=28.45 C STABLE | Ambient=27.5 C RH=70.5 %
+t=57 s | HR: MEASURING IR=126207 | Skin=28.46 C STABLE | Ambient=27.5 C RH=70.5 %
+t=58 s | HR: MEASURING IR=127608 | Skin=28.45 C STABLE | Ambient=27.5 C RH=70.3 %
+t=59 s | HR: MEASURING IR=129053 | Skin=28.46 C STABLE | Ambient=27.5 C RH=70.3 %
+t=60 s | HR: MEASURING IR=129679 | Skin=28.46 C STABLE | Ambient=27.5 C RH=70.3 %
+t=61 s | HR: MEASURING IR=130784 | Skin=28.47 C STABLE | Ambient=27.5 C RH=70.2 %
+t=62 s | HR: MEASURING IR=130874 | Skin=28.47 C STABLE | Ambient=27.5 C RH=70.2 %
+t=63 s | HR: MEASURING IR=131100 | Skin=28.48 C STABLE | Ambient=27.5 C RH=70.5 %
+t=64 s | HR: MEASURING IR=131326 | Skin=28.48 C STABLE | Ambient=27.5 C RH=70.5 %
+t=65 s | HR: MEASURING IR=131181 | Skin=28.49 C STABLE | Ambient=27.5 C RH=70.5 %
+t=66 s | HR: MEASURING IR=130989 | Skin=28.50 C STABLE | Ambient=27.5 C RH=70.6 %
+t=67 s | HR: MEASURING IR=131214 | Skin=28.50 C STABLE | Ambient=27.5 C RH=70.6 %
+t=68 s | HR: MEASURING IR=131291 | Skin=28.50 C STABLE | Ambient=27.5 C RH=70.7 %
+t=69 s | HR=82 bpm SpO2(uncal)=99.9% | Skin=28.50 C STABLE | Ambient=27.5 C RH=70.7 %
+t=70 s | HR=82 bpm SpO2(uncal)=99.7% | Skin=28.50 C STABLE | Ambient=27.5 C RH=70.7 %
+t=71 s | HR=82 bpm SpO2(uncal)=99.6% | Skin=28.51 C STABLE | Ambient=27.5 C RH=70.7 %
+t=72 s | HR=83 bpm SpO2(uncal)=99.5% | Skin=28.51 C STABLE | Ambient=27.5 C RH=70.7 %
+t=73 s | HR=83 bpm SpO2(uncal)=99.5% | Skin=28.52 C STABLE | Ambient=27.5 C RH=70.8 %
+t=74 s | HR: NO FINGER IR=839 | Skin=28.52 C STABLE | Ambient=27.5 C RH=70.8 %
+t=75 s | HR: NO FINGER IR=641 | Skin=28.52 C STABLE | Ambient=27.5 C RH=70.8 %
+t=76 s | HR: NO FINGER IR=965 | Skin=28.50 C STABLE | Ambient=27.5 C RH=70.7 %
+t=77 s | HR: NO FINGER IR=516 | Skin=28.50 C STABLE | Ambient=27.5 C RH=70.7 %
+t=78 s | HR: NO FINGER IR=934 | Skin=28.49 C STABLE | Ambient=27.5 C RH=70.6 %
+t=79 s | HR: NO FINGER IR=495 | Skin=28.48 C STABLE | Ambient=27.5 C RH=70.6 %
+t=80 s | HR: NO FINGER IR=956 | Skin=28.48 C STABLE | Ambient=27.5 C RH=70.6 %
+t=81 s | HR: NO FINGER IR=582 | Skin=28.46 C STABLE | Ambient=27.5 C RH=70.5 %
+t=82 s | HR: NO FINGER IR=877 | Skin=28.46 C STABLE | Ambient=27.5 C RH=70.5 %
+t=83 s | HR: NO FINGER IR=777 | Skin=28.46 C STABLE | Ambient=27.5 C RH=70.3 %
+t=84 s | HR: NO FINGER IR=678 | Skin=28.46 C STABLE | Ambient=27.5 C RH=70.3 %
+t=85 s | HR: NO FINGER IR=680 | Skin=28.46 C STABLE | Ambient=27.5 C RH=70.3 %
+t=86 s | HR: NO FINGER IR=804 | Skin=28.45 C STABLE | Ambient=27.5 C RH=70.0 %
+t=87 s | HR: NO FINGER IR=871 | Skin=28.44 C STABLE | Ambient=27.5 C RH=70.0 %
+t=88 s | HR: NO FINGER IR=609 | Skin=28.44 C STABLE | Ambient=27.5 C RH=69.9 %
+t=89 s | HR: NO FINGER IR=957 | Skin=28.43 C STABLE | Ambient=27.5 C RH=69.9 %
+t=90 s | HR: NO FINGER IR=688 | Skin=28.42 C STABLE | Ambient=27.5 C RH=69.9 %

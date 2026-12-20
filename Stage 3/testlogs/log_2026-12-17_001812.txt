@@ -1,0 +1,21 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.17 00:18:12 =~=~=~=~=~=~=~=~=~=~=~=
+t=25 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=1498(+2) MQ7=1520(-1) MQ2=1828(+13) mV
+t=26 s | DHT11 FAIL BIT_LOW | bits=2 raw=00 00 00 00 00 | in_a_row=9 ok=0 fail=9 ** DHT11 FAULT **
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=26 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=1523(+27) MQ7=1511(-10) MQ2=1815(+0) mV
+FAULT TMP117: not found or config failed (i2c error=0x20)
+t=27 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=1516(+20) MQ7=1521(+0) MQ2=1830(+15) mV
+MQ,28,4776,768,1491,787,1528,940,1826
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=28 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=1491(-5) MQ7=1528(+7) MQ2=1826(+11) mV
+t=28 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=10 ok=0 fail=10 ** DHT11 FAULT **
+FAULT TMP117: not found or config failed (i2c error=0x220)
+t=29 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=1478(-18) MQ7=1520(-1) MQ2=1820(+5) mV
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=30 s | HR: SENSOR FAULT | Skin: SENSOR FAULT | Ambient: SENSOR FAULT | Gas=OK MQ4=1521(+25) MQ7=1526(+5) MQ2=1826(+11) mV
+t

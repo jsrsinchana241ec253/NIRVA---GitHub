@@ -1,0 +1,64 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.17 00:29:37 =~=~=~=~=~=~=~=~=~=~=~=
+t=26 s | Vdd=4762 mV | Ambient: SENSOR FAULT
+t=27 s | Vdd=4772 mV | Ambient: SENSOR FAULT
+t=27 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=11 ok=0 fail=11 ** DHT11 FAULT **
+t=28 s | Vdd=4767 mV | Ambient: SENSOR FAULT
+t=29 s | Vdd=4776 mV | Ambient: SENSOR FAULT
+t=30 s | Vdd=4772 mV | Ambient: SENSOR FAULT
+t=30 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=12 ok=0 fail=12 ** DHT11 FAULT **
+t=31 s | Vdd=4772 mV | Ambient: SENSOR FAULT
+t=32 s | Vdd=4767 mV | Ambient: SENSOR FAULT
+t=33 s | Vdd=4762 mV | Ambient=26.5 C RH=79.2% WB=23.7 C
+t=34 s | Vdd=4767 mV | Ambient=26.5 C RH=79.2% WB=23.7 C
+t=35 s | Vdd=4762 mV | Ambient=26.5 C RH=79.2% WB=23.7 C
+t=36 s | Vdd=4772 mV | Ambient=26.5 C RH=84.8% WB=24.4 C
+t=37 s | Vdd=4767 mV | Ambient=26.5 C RH=84.8% WB=24.4 C
+t=38 s | Vdd=4772 mV | Ambient=26.5 C RH=85.4% WB=24.5 C
+t=39 s | Vdd=4772 mV | Ambient=26.5 C RH=85.4% WB=24.5 C
+t=40 s | Vdd=4776 mV | Ambient=26.5 C RH=85.4% WB=24.5 C
+t=41 s | Vdd=4776 mV | Ambient=26.6 C RH=85.6% WB=24.7 C
+t=42 s | Vdd=4772 mV | Ambient=26.6 C RH=85.6% WB=24.7 C
+t=43 s | Vdd=4767 mV | Ambient=26.6 C RH=85.6% WB=24.7 C
+t=44 s | Vdd=4772 mV | Ambient=26.6 C RH=85.6% WB=24.7 C
+t=45 s | Vdd=4772 mV | Ambient=26.6 C RH=85.6% WB=24.7 C
+t=45 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=1 ok=5 fail=13
+t=46 s | Vdd=4772 mV | Ambient=26.6 C RH=85.6% STALE (3 s old)
+t=47 s | Vdd=4781 mV | Ambient=26.6 C RH=85.6% STALE (4 s old)
+t=47 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=2 ok=5 fail=14
+t=48 s | Vdd=4776 mV | Ambient=26.6 C RH=85.6% STALE (5 s old)
+t=49 s | Vdd=4776 mV | Ambient=26.6 C RH=85.6% STALE (6 s old)
+t=50 s | Vdd=4781 mV | Ambient=26.6 C RH=85.6% STALE (7 s old)
+t=50 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=3 ok=5 fail=15 ** DHT11 FAULT **
+t=51 s | Vdd=4781 mV | Ambient=26.6 C RH=85.6% FAULT (8 s old)
+t=52 s | Vdd=4772 mV | Ambient=26.6 C RH=85.6% FAULT (9 s old)
+t=52 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=4 ok=5 fail=16 ** DHT11 FAULT **
+t=53 s | Vdd=4776 mV | Ambient=26.6 C RH=85.6% FAULT (10 s old)
+t=54 s | Vdd=4781 mV | Ambient=26.6 C RH=85.6% FAULT (11 s old)
+t=55 s | Vdd=4776 mV | Ambient=26.6 C RH=85.6% FAULT (12 s old)
+t=55 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=5 ok=5 fail=17 ** DHT11 FAULT **
+t=56 s | Vdd=4776 mV | Ambient=26.6 C RH=85.6% FAULT (13 s old)
+t=57 s | Vdd=4776 mV | Ambient=26.6 C RH=85.6% FAULT (14 s old)
+t=57 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=6 ok=5 fail=18 ** DHT11 FAULT **
+t=58 s | Vdd=4781 mV | Ambient=26.6 C RH=85.6% FAULT (15 s old)
+t=59 s | Vdd=4762 mV | Ambient=26.6 C RH=85.6% FAULT (16 s old)
+t=60 s | Vdd=4772 mV | Ambient=26.6 C RH=85.6% FAULT (17 s old)
+t=60 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=7 ok=5 fail=19 ** DHT11 FAULT **
+t=61 s | Vdd=4767 mV | Ambient=26.6 C RH=85.6% FAULT (18 s old)
+t=62 s | Vdd=4772 mV | Ambient=26.6 C RH=85.6% FAULT (19 s old)
+t=62 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=8 ok=5 fail=20 ** DHT11 FAULT **
+t=63 s | Vdd=4776 mV | Ambient=26.6 C RH=85.6% FAULT (20 s old)
+t=64 s | Vdd=4772 mV | Ambient=26.6 C RH=85.6% FAULT (21 s old)
+t=65 s | Vdd=4772 mV | Ambient=26.6 C RH=85.6% FAULT (22 s old)
+t=65 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=9 ok=5 fail=21 ** DHT11 FAULT **
+t=66 s | Vdd=4772 mV | Ambient=26.6 C RH=85.6% FAULT (23 s old)
+t=67 s | Vdd=4767 mV | Ambient=26.6 C RH=85.6% FAULT (24 s old)
+t=67 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=10 ok=5 fail=22 ** DHT11 FAULT **
+t=68 s | Vdd=4776 mV | Ambient=26.6 C RH=85.6% FAULT (25 s old)
+t=69 s | Vdd=4767 mV | Ambient=26.6 C RH=85.6% FAULT (26 s old)
+t=70 s | Vdd=4772 mV | Ambient=26.6 C RH=85.6% FAULT (27 s old)
+t=70 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=11 ok=5 fail=23 ** DHT11 FAULT **
+t=71 s | Vdd=4767 mV | Ambient=26.6 C RH=85.6% FAULT (28 s old)
+t=72 s | Vdd=4767 mV | Ambient=26.6 C RH=85.6% FAULT (29 s old)
+t=72 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=12 ok=5 fail=24 ** DHT11 FAULT **
+t=73 s | Vdd=4776 mV | Ambient=26.6 C RH=85.6% FAULT (30 s old)
+t=74 s | Vdd=4772 mV | Ambient=26.6 C RH=85.6% FAULT (31 s old)

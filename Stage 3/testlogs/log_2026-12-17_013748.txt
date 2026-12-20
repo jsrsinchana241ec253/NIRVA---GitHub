@@ -1,0 +1,531 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.17 01:37:48 =~=~=~=~=~=~=~=~=~=~=~=
+t=24 s | Vdd=3263 mV | Ambient: SENSOR FAULT
+t=25 s | Vdd=3265 mV | Ambient: SENSOR FAULT
+t=25 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=10 ok=0 fail=10 ** DHT11 FAULT **
+t=26 s | Vdd=3263 mV | Ambient: SENSOR FAULT
+t=27 s | Vdd=3263 mV | Ambient: SENSOR FAULT
+t=27 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=11 ok=0 fail=11 ** DHT11 FAULT **
+t=28 s | Vdd=3263 mV | Ambient: SENSOR FAULT
+t=29 s | Vdd=3261 mV | Ambient: SENSOR FAULT
+t=30 s | Vdd=3265 mV | Ambient: SENSOR FAULT
+t=30 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=12 ok=0 fail=12 ** DHT11 FAULT **
+t=31 s | Vdd=3268 mV | Ambient: SENSOR FAULT
+t=32 s | Vdd=3263 mV | Ambient: SENSOR FAULT
+t=32 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=13 ok=0 fail=13 ** DHT11 FAULT **
+t=33 s | Vdd=3265 mV | Ambient: SENSOR FAULT
+t=34 s | Vdd=3268 mV | Ambient: SENSOR FAULT
+t=35 s | Vdd=3263 mV | Ambient: SENSOR FAULT
+t=35 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=14 ok=0 fail=14 ** DHT11 FAULT **
+t=36 s | Vdd=3268 mV | Ambient: SENSOR FAULT
+t=37 s | Vdd=3268 mV | Ambient: SENSOR FAULT
+t=37 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=15 ok=0 fail=15 ** DHT11 FAULT **
+t=38 s | Vdd=3265 mV | Ambient: SENSOR FAULT
+t=39 s | Vdd=3268 mV | Ambient: SENSOR FAULT
+t=40 s | Vdd=3263 mV | Ambient: SENSOR FAULT
+t=40 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=16 ok=0 fail=16 ** DHT11 FAULT **
+t=41 s | Vdd=3263 mV | Ambient: SENSOR FAULT
+t=42 s | Vdd=3263 mV | Ambient: SENSOR FAULT
+t=43 s | Vdd=3268 mV | Ambient=27.1 C RH=74.0% WB=23.5 C
+t=44 s | Vdd=3265 mV | Ambient=27.1 C RH=74.0% WB=23.5 C
+t=45 s | Vdd=3265 mV | Ambient=27.1 C RH=74.0% WB=23.5 C
+
+--- NIRVA Stage 1 (freeze v2.2+): Vdd + DHT11 ---
+Reset flags: POR=0 PIN=1 SW=0 IWDG=0 WWDG=0
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10161 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+t=1 s | Vdd=3265 mV | Ambient: WAITING
+t=2 s | Vdd=3263 mV | Ambient: WAITING
+t=3 s | Vdd=3270 mV | Ambient=27.2 C RH=83.4% WB=24.9 C
+t=4 s | Vdd=3265 mV | Ambient=27.2 C RH=83.4% WB=24.9 C
+t=5 s | Vdd=3270 mV | Ambient=27.2 C RH=83.4% WB=24.9 C
+t=6 s | Vdd=3265 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=7 s | Vdd=3268 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=8 s | Vdd=3270 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=9 s | Vdd=3265 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=10 s | Vdd=3265 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=11 s | Vdd=3265 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=12 s | Vdd=3270 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=13 s | Vdd=3265 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=14 s | Vdd=3265 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=15 s | Vdd=3265 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=16 s | Vdd=3268 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=17 s | Vdd=3268 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=18 s | Vdd=3263 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=19 s | Vdd=3268 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=20 s | Vdd=3265 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=21 s | Vdd=3270 mV | Ambient=27.2 C RH=83.1% WB=24.9 C
+t=22 s | Vdd=3265 mV | Ambient=27.2 C RH=83.1% WB=24.9 C
+t=23 s | Vdd=3265 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=24 s | Vdd=3265 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=25 s | Vdd=3265 mV | Ambient=27.2 C RH=83.2% WB=24.9 C
+t=26 s | Vdd=3263 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=27 s | Vdd=3263 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=28 s | Vdd=3265 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=29 s | Vdd=3265 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=30 s | Vdd=3265 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=31 s | Vdd=3263 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=32 s | Vdd=3265 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=33 s | Vdd=3265 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=34 s | Vdd=3263 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=35 s | Vdd=3265 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=36 s | Vdd=3265 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=37 s | Vdd=3270 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=38 s | Vdd=3265 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=39 s | Vdd=3265 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=40 s | Vdd=3265 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=41 s | Vdd=3268 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=42 s | Vdd=3263 mV | Ambient=27.3 C RH=83.5% WB=25.0 C
+t=43 s | Vdd=3265 mV | Ambient=27.3 C RH=83.6% WB=25.1 C
+t=44 s | Vdd=3268 mV | Ambient=27.3 C RH=83.6% WB=25.1 C
+t=45 s | Vdd=3263 mV | Ambient=27.3 C RH=83.6% WB=25.1 C
+t=46 s | Vdd=3265 mV | Ambient=27.3 C RH=84.0% WB=25.1 C
+t=47 s | Vdd=3265 mV | Ambient=27.3 C RH=84.0% WB=25.1 C
+t=48 s | Vdd=3270 mV | Ambient=27.3 C RH=84.1% WB=25.1 C
+t=49 s | Vdd=3265 mV | Ambient=27.3 C RH=84.1% WB=25.1 C
+t=50 s | Vdd=3265 mV | Ambient=27.3 C RH=84.1% WB=25.1 C
+t=51 s | Vdd=3268 mV | Ambient=27.3 C RH=84.1% WB=25.1 C
+t=52 s | Vdd=3270 mV | Ambient=27.3 C RH=84.1% WB=25.1 C
+t=53 s | Vdd=3270 mV | Ambient=27.3 C RH=84.1% WB=25.1 C
+t=54 s | Vdd=3270 mV | Ambient=27.3 C RH=84.1% WB=25.1 C
+t=55 s | Vdd=3268 mV | Ambient=27.3 C RH=84.1% WB=25.1 C
+t=56 s | Vdd=3268 mV | Ambient=27.3 C RH=84.0% WB=25.1 C
+
+--- NIRVA Stage 1 (freeze v2.2+): Vdd + DHT11 ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10161 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+t=1 s | Vdd=3268 mV | Ambient: WAITING
+t=2 s | Vdd=3265 mV | Ambient: WAITING
+t=3 s | Vdd=3272 mV | Ambient=26.2 C RH=77.3% WB=23.1 C
+t=4 s | Vdd=3265 mV | Ambient=26.2 C RH=77.3% WB=23.1 C
+t=5 s | Vdd=3265 mV | Ambient=26.2 C RH=77.3% WB=23.1 C
+t=6 s | Vdd=3265 mV | Ambient=26.2 C RH=85.3% WB=24.2 C
+t=7 s | Vdd=3265 mV | Ambient=26.2 C RH=85.3% WB=24.2 C
+t=8 s | Vdd=3270 mV | Ambient=26.3 C RH=85.7% WB=24.4 C
+t=9 s | Vdd=3265 mV | Ambient=26.3 C RH=85.7% WB=24.4 C
+
+--- NIRVA Stage 1 (freeze v2.2+): Vdd + DHT11 ---
+Reset flags: POR=0 PIN=0 SW=1 IWDG=0 WWDG=0
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10161 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+
+--- NIRVA Stage 2 (freeze v2.2+): Vdd + DHT11 + MAX30102 ---
+Reset flags: POR=0 PIN=0 SW=1 IWDG=0 WWDG=0
+I2C scan...
+  nothing found
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+Register dump:
+  reg 0x00 = READ FAIL
+  reg 0x04 = READ FAIL
+  reg 0x05 = READ FAIL
+  reg 0x06 = READ FAIL
+  reg 0x08 = READ FAIL
+  reg 0x09 = READ FAIL
+  reg 0x0A = READ FAIL
+  reg 0x0C = READ FAIL
+  reg 0x0D = READ FAIL
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10049 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+t=4 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient: WAITING
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=5 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient: WAITING
+t=6 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.3 C RH=86.1% WB=24.4 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=7 s | Vdd=3270 mV | HR: SENSOR FAULT | Ambient=26.3 C RH=86.1% WB=24.4 C
+t=8 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.3 C RH=86.1% WB=24.4 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=9 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.5 C RH=86.8% WB=24.7 C
+t=10 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.5 C RH=86.8% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=11 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.5 C RH=86.8% WB=24.7 C
+t=12 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.5 C RH=86.8% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=13 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.5 C RH=86.8% WB=24.7 C
+t=14 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.5 C RH=86.8% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=15 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.5 C RH=86.8% WB=24.7 C
+t=16 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.5 C RH=86.8% WB=24.7 C
+t=17 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.5 C RH=86.8% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=18 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.5 C RH=86.8% WB=24.7 C
+
+--- NIRVA Stage 2 (freeze v2.2+): Vdd + DHT11 + MAX30102 ---
+Reset flags: POR=0 PIN=1 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  nothing found
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+Register dump:
+  reg 0x00 = READ FAIL
+  reg 0x04 = READ FAIL
+  reg 0x05 = READ FAIL
+  reg 0x06 = READ FAIL
+  reg 0x08 = READ FAIL
+  reg 0x09 = READ FAIL
+  reg 0x0A = READ FAIL
+  reg 0x0C = READ FAIL
+  reg 0x0D = READ FAIL
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10049 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+t=4 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient: WAITING
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=5 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient: WAITING
+t=6 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=86.6% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=7 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=86.6% WB=24.8 C
+t=8 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=86.6% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=9 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=86.6% WB=24.8 C
+t=10 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=86.6% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=11 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=86.4% WB=24.8 C
+t=12 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=86.4% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=13 s | Vdd=3270 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=86.4% WB=24.8 C
+t=14 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=86.6% WB=24.9 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=15 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=86.6% WB=24.9 C
+t=16 s | Vdd=3270 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=86.8% WB=24.9 C
+t=17 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=86.8% WB=24.9 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=18 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=86.8% WB=24.9 C
+t=19 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=86.8% WB=24.9 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=20 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=86.8% WB=24.9 C
+t=21 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=87.2% WB=25.0 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=22 s | Vdd=3270 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=87.2% WB=25.0 C
+
+--- NIRVA Stage 2 (freeze v2.2+): Vdd + DHT11 + MAX30102 ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  nothing found
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+Register dump:
+  reg 0x00 = READ FAIL
+  reg 0x04 = READ FAIL
+  reg 0x05 = READ FAIL
+  reg 0x06 = READ FAIL
+  reg 0x08 = READ FAIL
+  reg 0x09 = READ FAIL
+  reg 0x0A = READ FAIL
+  reg 0x0C = READ FAIL
+  reg 0x0D = READ FAIL
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10049 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+t=4 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient: WAITING
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=5 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient: WAITING
+t=6 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.5 C RH=76.1% WB=23.2 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=7 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.5 C RH=76.1% WB=23.2 C
+t=8 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.5 C RH=76.1% WB=23.2 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=9 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=84.8% WB=24.5 C
+t=10 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=84.8% WB=24.5 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=11 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=84.9% WB=24.6 C
+t=12 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=84.9% WB=24.6 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=13 s | Vdd=3270 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=84.9% WB=24.6 C
+t=14 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=85.1% WB=24.6 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=15 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=85.1% WB=24.6 C
+t=16 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=85.3% WB=24.6 C
+t=17 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=85.3% WB=24.6 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=18 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=85.3% WB=24.6 C
+t=19 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=85.3% WB=24.6 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=20 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.6 C RH=85.3% WB=24.6 C
+t=21 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=22 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+t=23 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=24 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+t=25 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=26 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+t=27 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=28 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+t=29 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=30 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+t=31 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=32 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+t=33 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=34 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+t=35 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=36 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+t=37 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=38 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+t=39 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=40 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+t=41 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=42 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+t=43 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=44 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+t=45 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=46 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+t=47 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=48 s | Vdd=3270 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.4% WB=24.7 C
+t=49 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.3% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=50 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.3% WB=24.7 C
+t=51 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.3% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=52 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.3% WB=24.7 C
+t=53 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.3% WB=24.7 C
+t=54 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.3% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=55 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.7 C RH=85.3% WB=24.7 C
+t=56 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.2% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=57 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.2% WB=24.8 C
+t=58 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.2% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=59 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.2% WB=24.8 C
+t=60 s | Vdd=3270 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.2% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=61 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.2% WB=24.8 C
+t=62 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.2% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=63 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.2% WB=24.8 C
+t=64 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.2% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=65 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.2% WB=24.8 C
+t=66 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=67 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+t=68 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=69 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+t=70 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=71 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+t=72 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=73 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+t=74 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=75 s | Vdd=3270 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+t=76 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=77 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+t=78 s | Vdd=3270 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=79 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+t=80 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=81 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=84.8% WB=24.7 C
+t=82 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=84.8% WB=24.7 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=83 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=84.8% WB=24.7 C
+t=84 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=85 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+t=86 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=87 s | Vdd=3270 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+t=88 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=89 s | Vdd=3270 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+t=90 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+t=91 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=92 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+t=93 s | Vdd=3268 mV | HR: SENSOR FAULT | Ambient=26.8 C RH=85.0% WB=24.8 C
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=94 s | Vdd=3265 mV | HR: SENSOR FAULT | Ambient=26.9 C RH=85.0% WB=24.9 C
+
+--- NIRVA Stage 2 (freeze v2.2+): Vdd + DHT11 + MAX30102 ---
+
+--- NIRVA Stage 2 (freeze v2.2+): Vdd + DHT11 + MAX30102 ---
+Reset flags: POR=1 PIN=0 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  found 0x57 (HAL 0xAE)
+Part ID = 0x15 (expect 0x15)
+MAX30102 OK
+Register dump:
+  reg 0x00 = 0x01
+  reg 0x04 = 0x00
+  reg 0x05 = 0x00
+  reg 0x06 = 0x00
+  reg 0x08 = 0x5F
+  reg 0x09 = 0x03
+  reg 0x0A = 0x27
+  reg 0x0C = 0x24
+  reg 0x0D = 0x24
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10148 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+t=1 s | Vdd=3261 mV | HR: NO FINGER IR=702 | Ambient: WAITING
+t=2 s | Vdd=3265 mV | HR: NO FINGER IR=722 | Ambient: WAITING
+t=3 s | Vdd=3263 mV | HR: NO FINGER IR=535 | Ambient=26.7 C RH=77.0% WB=23.5 C
+t=4 s | Vdd=3257 mV | HR: NO FINGER IR=782 | Ambient=26.7 C RH=77.0% WB=23.5 C
+t=5 s | Vdd=3257 mV | HR: NO FINGER IR=544 | Ambient=26.7 C RH=77.0% WB=23.5 C
+t=6 s | Vdd=3257 mV | HR: NO FINGER IR=710 | Ambient=26.7 C RH=83.9% WB=24.5 C
+t=7 s | Vdd=3261 mV | HR: NO FINGER IR=678 | Ambient=26.7 C RH=83.9% WB=24.5 C
+t=8 s | Vdd=3259 mV | HR: NO FINGER IR=763 | Ambient=26.7 C RH=84.3% WB=24.6 C
+t=9 s | Vdd=3261 mV | HR: NO FINGER IR=708 | Ambient=26.7 C RH=84.3% WB=24.6 C
+t=10 s | Vdd=3252 mV | HR: NO FINGER IR=733 | Ambient=26.7 C RH=84.3% WB=24.6 C
+t=11 s | Vdd=3263 mV | HR: MEASURING IR=120747 | Ambient=26.7 C RH=84.4% WB=24.6 C
+t=12 s | Vdd=3261 mV | HR: MEASURING IR=125549 | Ambient=26.7 C RH=84.4% WB=24.6 C
+t=13 s | Vdd=3263 mV | HR: MEASURING IR=126134 | Ambient=26.7 C RH=84.4% WB=24.6 C
+t=14 s | Vdd=3261 mV | HR: MEASURING IR=126098 | Ambient=26.7 C RH=84.4% WB=24.6 C
+t=15 s | Vdd=3263 mV | HR: MEASURING IR=126897 | Ambient=26.7 C RH=84.4% WB=24.6 C
+t=16 s | Vdd=3261 mV | HR: MEASURING IR=126711 | Ambient=26.7 C RH=84.6% WB=24.6 C
+t=17 s | Vdd=3261 mV | HR: MEASURING IR=129862 | Ambient=26.7 C RH=84.6% WB=24.6 C
+t=18 s | Vdd=3261 mV | HR: MEASURING IR=124130 | Ambient=26.7 C RH=84.6% WB=24.6 C
+t=19 s | Vdd=3261 mV | HR: MEASURING IR=124139 | Ambient=26.7 C RH=84.6% WB=24.6 C
+t=20 s | Vdd=3261 mV | HR: MEASURING IR=123187 | Ambient=26.7 C RH=84.6% WB=24.6 C
+t=21 s | Vdd=3261 mV | HR: MEASURING IR=123258 | Ambient=26.7 C RH=84.6% WB=24.6 C
+t=22 s | Vdd=3259 mV | HR: MEASURING IR=122817 | Ambient=26.7 C RH=84.6% WB=24.6 C
+t=23 s | Vdd=3261 mV | HR: MEASURING IR=123504 | Ambient=26.8 C RH=84.5% WB=24.7 C
+t=24 s | Vdd=3263 mV | HR: MEASURING IR=122879 | Ambient=26.8 C RH=84.5% WB=24.7 C
+t=25 s | Vdd=3263 mV | HR=92 bpm SpO2(uncal)=99.1% | Ambient=26.8 C RH=84.5% WB=24.7 C
+t=26 s | Vdd=3261 mV | HR=92 bpm SpO2(uncal)=99.7% | Ambient=26.7 C RH=84.6% WB=24.6 C
+t=27 s | Vdd=3263 mV | HR=90 bpm SpO2(uncal)=99.8% | Ambient=26.7 C RH=84.6% WB=24.6 C
+t=28 s | Vdd=3259 mV | HR: NO FINGER IR=928 | Ambient=26.8 C RH=84.5% WB=24.7 C
+t=29 s | Vdd=3263 mV | HR: NO FINGER IR=878 | Ambient=26.8 C RH=84.5% WB=24.7 C
+t=30 s | Vdd=3257 mV | HR: NO FINGER IR=626 | Ambient=26.8 C RH=84.5% WB=24.7 C
+t=31 s | Vdd=3261 mV | HR: NO FINGER IR=817 | Ambient=26.8 C RH=84.5% WB=24.7 C

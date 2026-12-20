@@ -1,0 +1,70 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.17 02:26:06 =~=~=~=~=~=~=~=~=~=~=~=
+t=109 s | Vdd=3281 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=110 s | Vdd=3281 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+t=111 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=43 ok=0 fail=43 ** DHT11 FAULT **
+t=111 s | Vdd=3283 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=112 s | Vdd=3281 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+t=113 s | Vdd=3283 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+t=113 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=44 ok=0 fail=44 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=114 s | Vdd=3281 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+t=115 s | Vdd=3281 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=116 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=45 ok=0 fail=45 ** DHT11 FAULT **
+t=116 s | Vdd=3276 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+t=117 s | Vdd=3281 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=118 s | Vdd=3278 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+t=118 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=46 ok=0 fail=46 ** DHT11 FAULT **
+t=119 s | Vdd=3281 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=120 s | Vdd=3281 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+t=121 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=47 ok=0 fail=47 ** DHT11 FAULT **
+t=121 s | Vdd=3281 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=122 s | Vdd=3278 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+t=123 s | Vdd=3281 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+t=123 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=48 ok=0 fail=48 ** DHT11 FAULT **
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=124 s | Vdd=3278 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+t=125 s | Vdd=3283 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=126 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=49 ok=0 fail=49 ** DHT11 FAULT **
+t=126 s | Vdd=3281 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+t=127 s | Vdd=3281 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=128 s | Vdd=3278 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+t=128 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=50 ok=0 fail=50 ** DHT11 FAULT **
+t=129 s | Vdd=3283 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t=130 s | Vdd=3281 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+t=131 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=51 ok=0 fail=51 ** DHT11 FAULT **
+t=131 s | Vdd=3281 mV | HR: SENSOR FAULT | Ambient: SENSOR FAULT
+I2C bus busy, resetting I2C1
+max30102_init = -1
+FAULT MAX30102: init failed (i2c error=0x20)
+t

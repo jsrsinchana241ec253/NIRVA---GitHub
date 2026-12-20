@@ -1,0 +1,114 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.17 00:15:34 =~=~=~=~=~=~=~=~=~=~=~=
+t=159 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=160 s | Vdd=4744 mV | Ambient: SENSOR FAULT
+t=160 s | DHT11 FAIL NO_RESPONSE | bits=0 raw=00 00 00 00 00 | in_a_row=64 ok=0 fail=64 ** DHT11 FAULT **
+t=161 s | Vdd=4748 mV | Ambient: SENSOR FAULT
+t=162 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=162 s | DHT11 FAIL NO_RESPONSE | bits=0 raw=00 00 00 00 00 | in_a_row=65 ok=0 fail=65 ** DHT11 FAULT **
+t=163 s | Vdd=4748 mV | Ambient: SENSOR FAULT
+t=164 s | Vdd=4735 mV | Ambient: SENSOR FAULT
+t=165 s | Vdd=4748 mV | Ambient: SENSOR FAULT
+t=165 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=66 ok=0 fail=66 ** DHT11 FAULT **
+t=166 s | Vdd=4744 mV | Ambient: SENSOR FAULT
+t=167 s | Vdd=4744 mV | Ambient: SENSOR FAULT
+t=167 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=67 ok=0 fail=67 ** DHT11 FAULT **
+t=168 s | Vdd=4744 mV | Ambient: SENSOR FAULT
+t=169 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=170 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=170 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=68 ok=0 fail=68 ** DHT11 FAULT **
+t=171 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=172 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=172 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=69 ok=0 fail=69 ** DHT11 FAULT **
+t=173 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=174 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=175 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=175 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=70 ok=0 fail=70 ** DHT11 FAULT **
+t=176 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=177 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=177 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=71 ok=0 fail=71 ** DHT11 FAULT **
+t=178 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=179 s | Vdd=4744 mV | Ambient: SENSOR FAULT
+t=180 s | Vdd=4762 mV | Ambient: SENSOR FAULT
+t=180 s | DHT11 FAIL NO_RESPONSE | bits=0 raw=00 00 00 00 00 | in_a_row=72 ok=0 fail=72 ** DHT11 FAULT **
+t=181 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=182 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=182 s | DHT11 FAIL NO_RESPONSE | bits=0 raw=00 00 00 00 00 | in_a_row=73 ok=0 fail=73 ** DHT11 FAULT **
+t=183 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=184 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=185 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=185 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=74 ok=0 fail=74 ** DHT11 FAULT **
+t=186 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=187 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=187 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=75 ok=0 fail=75 ** DHT11 FAULT **
+t=188 s | Vdd=4762 mV | Ambient: SENSOR FAULT
+t=189 s | Vdd=4748 mV | Ambient: SENSOR FAULT
+t=190 s | Vdd=4748 mV | Ambient: SENSOR FAULT
+t=190 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=76 ok=0 fail=76 ** DHT11 FAULT **
+t=191 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=192 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=192 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=77 ok=0 fail=77 ** DHT11 FAULT **
+t=193 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=194 s | Vdd=4717 mV | Ambient: SENSOR FAULT
+t=195 s | Vdd=4690 mV | Ambient: SENSOR FAULT
+t=195 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=78 ok=0 fail=78 ** DHT11 FAULT **
+t=196 s | Vdd=4748 mV | Ambient: SENSOR FAULT
+t=197 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=197 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=79 ok=0 fail=79 ** DHT11 FAULT **
+t=198 s | Vdd=4748 mV | Ambient: SENSOR FAULT
+t=199 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+
+--- NIRVA Stage 1 (freeze v2.2+): Vdd + DHT11 ---
+Reset flags: POR=0 PIN=1 SW=0 IWDG=0 WWDG=0
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10161 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+t=1 s | Vdd=4758 mV | Ambient: WAITING
+t=2 s | Vdd=4758 mV | Ambient: WAITING
+t=2 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=1 ok=0 fail=1
+t=3 s | Vdd=4753 mV | Ambient: WAITING
+t=4 s | Vdd=4753 mV | Ambient: WAITING
+t=5 s | Vdd=4762 mV | Ambient: WAITING
+t=5 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=2 ok=0 fail=2
+t=6 s | Vdd=4758 mV | Ambient: WAITING
+t=7 s | Vdd=4758 mV | Ambient: WAITING
+t=7 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=3 ok=0 fail=3 ** DHT11 FAULT **
+t=8 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=9 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=10 s | Vdd=4748 mV | Ambient: SENSOR FAULT
+t=10 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=4 ok=0 fail=4 ** DHT11 FAULT **
+t=11 s | Vdd=4744 mV | Ambient: SENSOR FAULT
+t=12 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=12 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=5 ok=0 fail=5 ** DHT11 FAULT **
+t=13 s | Vdd=4744 mV | Ambient: SENSOR FAULT
+t=14 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=15 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=15 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=6 ok=0 fail=6 ** DHT11 FAULT **
+t=16 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=17 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=17 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=7 ok=0 fail=7 ** DHT11 FAULT **
+t=18 s | Vdd=4762 mV | Ambient: SENSOR FAULT
+t=19 s | Vdd=4767 mV | Ambient: SENSOR FAULT
+t=20 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=20 s | DHT11 FAIL NO_RESPONSE | bits=0 raw=00 00 00 00 00 | in_a_row=8 ok=0 fail=8 ** DHT11 FAULT **
+t=21 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=22 s | Vdd=4762 mV | Ambient: SENSOR FAULT
+t=22 s | DHT11 FAIL NO_RESPONSE | bits=0 raw=00 00 00 00 00 | in_a_row=9 ok=0 fail=9 ** DHT11 FAULT **
+t=23 s | Vdd=4762 mV | Ambient: SENSOR FAULT
+t=24 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=25 s | Vdd=4762 mV | Ambient: SENSOR FAULT
+t=25 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=10 ok=0 fail=10 ** DHT11 FAULT **
+t=26 s | Vdd=4762 mV | Ambient: SENSOR FAULT
+t=27 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=27 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=11 ok=0 fail=11 ** DHT11 FAULT **
+t=28 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=29 s | Vdd=4762 mV | Ambient: SENSOR FAULT
+t=30 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=30 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=12 ok=0 fail=12 ** DHT11 FAULT **
+t=31 s | Vdd=4767 mV | Ambient: SENSOR FAULT
+t=32 s | Vdd=4762 mV | Ambient: SENSOR FAULT
+t=32 s | DHT11 FAIL LINE_LOW | bits=0 raw=00 00 00 00 00 | in_a_row=13 ok=0 fail=13 ** DHT11 FAULT **
+t=33 s | Vdd=4758 mV | Ambient: SENSOR FAULT
+t=34 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=35 s | Vdd=4753 mV | Ambient: SENSOR FAULT
+t=35 s | DHT11 FAIL NO_RESPONSE | bits=0 raw=00 00 00 00 00 | in_a_row=14 ok=0 fail=14 ** DHT11 FAULT **
+t

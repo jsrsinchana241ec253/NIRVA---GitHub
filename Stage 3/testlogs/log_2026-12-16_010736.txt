@@ -1,0 +1,23 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.16 01:07:36 =~=~=~=~=~=~=~=~=~=~=~=
+t=71 s | HR: NO FINGER IR=1066 | Skin: SENSOR FAULT | Ambient=28.0 C RH=81.8 % | Gas: SUPPLY LOW 2545 mV
+t=72 s | HR: NO FINGER IR=1011 | Skin: SENSOR FAULT | Ambient=28.0 C RH=81.8 % | Gas: SUPPLY LOW 2546 mV
+TMP117 dbg 0x49: ID fail st=0 id=0x0101
+FAULT TMP117: not found or config failed (i2c error=0x00)
+t=73 s | HR: NO FINGER IR=776 | Skin: SENSOR FAULT | Ambient=27.9 C RH=81.8 % | Gas: SUPPLY LOW 2546 mV
+t=74 s | HR: NO FINGER IR=997 | Skin: SENSOR FAULT | Ambient=27.9 C RH=81.8 % | Gas: SUPPLY LOW 2548 mV
+TMP117 dbg 0x49: ID fail st=0 id=0x0101
+FAULT TMP117: not found or config failed (i2c error=0x00)
+MQ,75,2546,820,848,1990,2060,82,83
+WARN,vdd below 3000 mV
+t=75 s | HR: NO FINGER IR=866 | Skin: SENSOR FAULT | Ambient=27.9 C RH=81.8 % | Gas: SUPPLY LOW 2546 mV
+t=76 s | HR: NO FINGER IR=884 | Skin: SENSOR FAULT | Ambient=28.0 C RH=81.7 % | Gas: SUPPLY LOW 2548 mV
+TMP117 dbg 0x49: ID fail st=0 id=0x0101
+FAULT TMP117: not found or config failed (i2c error=0x00)
+t=77 s | HR: NO FINGER IR=1069 | Skin: SENSOR FAULT | Ambient=28.0 C RH=81.7 % | Gas: SUPPLY LOW 2548 mV
+t=78 s | HR: NO FINGER IR=763 | Skin: SENSOR FAULT | Ambient=28.0 C RH=81.5 % | Gas: SUPPLY LOW 2548 mV
+TMP117 dbg 0x49: ID fail st=0 id=0x0101
+FAULT TMP117: not found or config failed (i2c error=0x00)
+t=79 s | HR: NO FINGER IR=1027 | Skin: SENSOR FAULT | Ambient=28.0 C RH=81.5 % | Gas: SUPPLY LOW 2548 mV
+MQ,80,2545,821,850,1991,2061,81,83
+WARN,vdd below 3000 mV
+t=80 s | HR: NO FINGER IR=1242 | Skin: SENSOR FAULT | Ambient=28.0 C RH=81.5 % | Gas: SUPPLY LOW 2545 mV

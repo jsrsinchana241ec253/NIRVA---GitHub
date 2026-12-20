@@ -1,0 +1,105 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.15 19:13:45 =~=~=~=~=~=~=~=~=~=~=~=
+MQ,65,2545,656,678,140,143,698,721
+WARN,vdd below 3000 mV
+t=65 s | HR: NO FINGER IR=1800 | Skin=28.21 C STABLE | Ambient=27.4 C RH=81.1 % | Gas: SUPPLY LOW 2545 mV
+t=66 s | HR: NO FINGER IR=1614 | Skin=28.21 C STABLE | Ambient=27.4 C RH=81.0 % | Gas: SUPPLY LOW 2545 mV
+t=67 s | HR: NO FINGER IR=1795 | Skin=28.21 C STABLE | Ambient=27.4 C RH=81.0 % | Gas: SUPPLY LOW 2530 mV
+t=68 s | HR: NO FINGER IR=1829 | Skin=28.20 C STABLE | Ambient=27.4 C RH=81.1 % | Gas: SUPPLY LOW 2553 mV
+t=69 s | HR: NO FINGER IR=1749 | Skin=28.20 C STABLE | Ambient=27.4 C RH=81.1 % | Gas: SUPPLY LOW 2541 mV
+MQ,70,2544,664,686,144,148,694,718
+WARN,vdd below 3000 mV
+t=70 s | HR: NO FINGER IR=1840 | Skin=28.21 C STABLE | Ambient=27.4 C RH=81.1 % | Gas: SUPPLY LOW 2544 mV
+t=71 s | HR: NO FINGER IR=1585 | Skin=28.21 C STABLE | Ambient=27.4 C RH=81.0 % | Gas: SUPPLY LOW 2546 mV
+
+--- NIRVA v2.2: MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2 + OLED + buttons ---
+Reset flags: POR=0 PIN=1 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  found 0x49 (HAL 0x92)
+  found 0x57 (HAL 0xAE)
+FAULT TMP117: not found or config failed (i2c error=0x00)
+Part ID = 0x15 (expect 0x15)
+MAX30102 OK
+Register dump:
+  reg 0x00 = 0x00
+  reg 0x04 = 0x00
+  reg 0x05 = 0x00
+  reg 0x06 = 0x00
+  reg 0x08 = 0x5F
+  reg 0x09 = 0x03
+  reg 0x0A = 0x27
+  reg 0x0C = 0x24
+  reg 0x0D = 0x24
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10141 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+MQ ready: PA0=MQ4 PA1=MQ7 PA3=MQ2, baseline AUTO (captured after warm-up, key b = again), outputs OFF, warm-up 900 s, N-of-M 3 of 5
+MQ_HDR,t_s,vdd_mv,mq4_raw,mq4_ao_mv,mq7_raw,mq7_ao_mv,mq2_raw,mq2_ao_mv
+OLED OK at 0x3C on I2C2 (PB10 SCL, PB11 SDA)
+Buttons: ACK=PB8 PAGE=PB9 TEST=PA4 (to GND, pressed = LOW)
+Entering main loop. Keys: m = mark, b = baseline, a = ack, s = self-test, x = watchdog test, 1-6 = FAKE gas, 0 = clear
+Watchdog ON, timeout about 4000 ms
+t=1 s | HR: NO FINGER IR=1730 | Skin: SENSOR FAULT | Ambient: WAITING | Gas: SUPPLY LOW 2534 mV
+I2C bus busy, resetting I2C1
+FAULT TMP117: not found or config failed (i2c error=0x00)
+t=2 s | HR: NO FINGER IR=1662 | Skin: SENSOR FAULT | Ambient: WAITING | Gas: SUPPLY LOW 2538 mV
+t=3 s | HR: NO FINGER IR=1709 | Skin: SENSÿ
+--- NIRVA v2.2: MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2 + OLED + buttons ---
+Reset flags: POR=1 PIN=1 SW=0 IWDG=0 WWDG=0
+I2C scan...
+  found 0x49 (HAL 0x92)
+  found 0x57 (HAL 0xAE)
+FAULT TMP117: not found or config failed (i2c error=0x00)
+Part ID = 0x15 (expect 0x15)
+MAX30102 OK
+Register dump:
+  reg 0x00 = 0x00
+  reg 0x04 = 0x00
+  reg 0x05 = 0x00
+  reg 0x06 = 0x00
+  reg 0x08 = 0x5F
+  reg 0x09 = 0x03
+  reg 0x0A = 0x27
+  reg 0x0C = 0x24
+  reg 0x0D = 0x24
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10158 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+MQ ready: PA0=MQ4 PA1=MQ7 PA3=MQ2, baseline AUTO (captured after warm-up, key b = again), outputs OFF, warm-up 900 s, N-of-M 3 of 5
+MQ_HDR,t_s,vdd_mv,mq4_raw,mq4_ao_mv,mq7_raw,mq7_ao_mv,mq2_raw,mq2_ao_mv
+OLED OK at 0x3C on I2C2 (PB10 SCL, PB11 SDA)
+Buttons: ACK=PB8 PAGE=PB9 TEST=PA4 (to GND, pressed = LOW)
+Entering main loop. Keys: m = mark, b = baseline, a = ack, s = self-test, x = watchdog test, 1-6 = FAKE gas, 0 = clear
+Watchdog ON, timeout about 4000 ms
+t=1 s | HR: NO FINGER IR=1909 | Skin: SENSOR FAULT | Ambient: WAITING | Gas: SUPPLY LOW 2518 mV
+I2C bus busy, resetting I2C1
+FAULT TMP117: not found or config failed (i2c error=0x00)
+t=2 s | HR: NO FINGER IR=1797 | Skin: SENSOR FAULT | Ambient: WAITING | Gas: SUPPLY LOW 2521 mV
+t=3 s | HR: NO FINGER IR=1739 | Skin: SENSOR FAULT | Ambient=27.4 C RH=81.1 % | Gas: SUPPLY LOW 2521 mV
+t=4 s | HR: NO FINGER IR=1798 | Skin: SENSOR FAULT | Ambient=27.4 C RH=81.1 % | Gas: SUPPLY LOW 2523 mV
+I2C bus busy, resetting I2C1
+FAULT TMP117: not found or config failed (i2c error=0x00)
+MQ,5,2530,679,698,144,146,694,713
+WARN,vdd below 3000 mV
+t=5 s | HR: NO FINGER IR=1763 | Skin: SENSOR FAULT | Ambient=27.4 C RH=81.5 % | Gas: SUPPLY LOW 2530 mV
+t=6 s | HR: NO FINGER IR=1881 | Skin: SENSOR FAULT | Ambient=27.4 C RH=81.5 % | Gas: SUPPLY LOW 2529 mV
+I2C bus busy, resetting I2C1
+TMP117 OK at 0x49, ID=0x0117, config=0x0220
+t=7 s | HR: NO FINGER IR=1596 | Skin=28.35 C SETTLING | Ambient=27.4 C RH=81.5 % | Gas: SUPPLY LOW 2514 mV
+t=8 s | HR: NO FINGER IR=1894 | Skin=28.35 C SETTLING | Ambient=27.4 C RH=81.5 % | Gas: SUPPLY LOW 2534 mV
+t=9 s | HR: NO FINGER IR=1712 | Skin=28.35 C SETTLING | Ambient=27.4 C RH=81.5 % | Gas: SUPPLY LOW 2533 mV
+MQ,10,2529,663,681,145,148,696,715
+WARN,vdd below 3000 mV
+t=10 s | HR: NO FINGER IR=1796 | Skin=28.34 C SETTLING | Ambient=27.5 C RH=81.5 % | Gas: SUPPLY LOW 2529 mV
+t=11 s | HR: NO FINGER IR=1844 | Skin=28.34 C SETTLING | Ambient=27.5 C RH=81.5 % | Gas: SUPPLY LOW 2523 mV
+t=12 s | HR: NO FINGER IR=1618 | Skin=28.34 C SETTLING | Ambient=27.5 C RH=81.5 % | Gas: SUPPLY LOW 2538 mV
+t=13 s | HR: NO FINGER IR=1878 | Skin=28.35 C SETTLING | Ambient=27.5 C RH=81.5 % | Gas: SUPPLY LOW 2537 mV
+t=14 s | HR: NO FINGER IR=1639 | Skin=28.35 C SETTLING | Ambient=27.5 C RH=81.5 % | Gas: SUPPLY LOW 2536 mV
+MQ,15,2540,687,710,141,145,699,721
+WARN,vdd below 3000 mV
+t=15 s | HR: NO FINGER IR=1885 | Skin=28.36 C SETTLING | Ambient=27.5 C RH=81.5 % | Gas: SUPPLY LOW 2540 mV
+t=16 s | HR: NO FINGER IR=1796 | Skin=28.35 C SETTLING | Ambient=27.5 C RH=81.5 % | Gas: SUPPLY LOW 2537 mV
+t=17 s | HR: NO FINGER IR=1686 | Skin=28.36 C SETTLING | Ambient=27.5 C RH=81.5 % | Gas: SUPPLY LOW 2533 mV
+t=18 s | HR: NO FINGER IR=1787 | Skin=28.37 C SETTLING | Ambient=27.5 C RH=81.5 % | Gas: SUPPLY LOW 2538 mV
+t=19 s | HR: NO FINGER IR=1612 | Skin=28.36 C SETTLING | Ambient=27.5 C RH=81.5 % | Gas: SUPPLY LOW 2523 mV
+
+--- NIRVA v2.2: MAX30102 + TMP117 + DHT11 + MQ-4/MQ-7/MQ-2 + ÿ

@@ -1,0 +1,302 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2026.12.17 00:34:49 =~=~=~=~=~=~=~=~=~=~=~=
+t=20 s | Vdd=4758 mV | Ambient=27.6 C RH=83.9% WB=25.4 C
+t=21 s | Vdd=4758 mV | Ambient=27.6 C RH=83.9% WB=25.4 C
+
+--- NIRVA Stage 1 (freeze v2.2+): Vdd + DHT11 ---
+Reset flags: POR=0 PIN=1 SW=0 IWDG=0 WWDG=0
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10161 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+t=1 s | Vdd=4753 mV | Ambient: WAITING
+t=2 s | Vdd=4762 mV | Ambient: WAITING
+t=3 s | Vdd=4758 mV | Ambient=27.6 C RH=83.7% WB=25.4 C
+t=4 s | Vdd=4748 mV | Ambient=27.6 C RH=83.7% WB=25.4 C
+t=5 s | Vdd=4758 mV | Ambient=27.6 C RH=83.7% WB=25.4 C
+t=6 s | Vdd=4762 mV | Ambient=27.7 C RH=83.7% WB=25.5 C
+t=7 s | Vdd=4758 mV | Ambient=27.7 C RH=83.7% WB=25.5 C
+t=8 s | Vdd=4758 mV | Ambient=27.7 C RH=83.5% WB=25.4 C
+t=9 s | Vdd=4753 mV | Ambient=27.7 C RH=83.5% WB=25.4 C
+t=10 s | Vdd=4748 mV | Ambient=27.7 C RH=83.5% WB=25.4 C
+t=11 s | Vdd=4758 mV | Ambient=27.7 C RH=83.4% WB=25.4 C
+t=12 s | Vdd=4753 mV | Ambient=27.7 C RH=83.4% WB=25.4 C
+t=13 s | Vdd=4753 mV | Ambient=27.8 C RH=83.3% WB=25.5 C
+t=14 s | Vdd=4753 mV | Ambient=27.8 C RH=83.3% WB=25.5 C
+t=15 s | Vdd=4758 mV | Ambient=27.8 C RH=83.3% WB=25.5 C
+t=16 s | Vdd=4753 mV | Ambient=27.7 C RH=83.2% WB=25.4 C
+t=17 s | Vdd=4748 mV | Ambient=27.7 C RH=83.2% WB=25.4 C
+t=18 s | Vdd=4753 mV | Ambient=27.7 C RH=83.0% WB=25.4 C
+t=19 s | Vdd=4753 mV | Ambient=27.7 C RH=83.0% WB=25.4 C
+t=20 s | Vdd=4758 mV | Ambient=27.7 C RH=83.0% WB=25.4 C
+t=21 s | Vdd=4758 mV | Ambient=27.7 C RH=83.0% WB=25.4 C
+t=22 s | Vdd=4753 mV | Ambient=27.7 C RH=83.0% WB=25.4 C
+t=23 s | Vdd=4758 mV | Ambient=27.8 C RH=82.8% WB=25.4 C
+t=24 s | Vdd=4753 mV | Ambient=27.8 C RH=82.8% WB=25.4 C
+t=25 s | Vdd=4758 mV | Ambient=27.8 C RH=82.8% WB=25.4 C
+t=26 s | Vdd=4753 mV | Ambient=27.8 C RH=82.8% WB=25.4 C
+t=27 s | Vdd=4762 mV | Ambient=27.8 C RH=82.8% WB=25.4 C
+t=28 s | Vdd=4758 mV | Ambient=27.8 C RH=82.6% WB=25.4 C
+t=29 s | Vdd=4753 mV | Ambient=27.8 C RH=82.6% WB=25.4 C
+t=30 s | Vdd=4758 mV | Ambient=27.8 C RH=82.6% WB=25.4 C
+t=31 s | Vdd=4758 mV | Ambient=27.8 C RH=82.6% WB=25.4 C
+t=32 s | Vdd=4753 mV | Ambient=27.8 C RH=82.6% WB=25.4 C
+t=33 s | Vdd=4753 mV | Ambient=27.8 C RH=82.6% WB=25.4 C
+t=34 s | Vdd=4753 mV | Ambient=27.8 C RH=82.6% WB=25.4 C
+t=35 s | Vdd=4762 mV | Ambient=27.8 C RH=82.6% WB=25.4 C
+t=36 s | Vdd=4753 mV | Ambient=27.8 C RH=82.4% WB=25.4 C
+t=37 s | Vdd=4758 mV | Ambient=27.8 C RH=82.4% WB=25.4 C
+t=38 s | Vdd=4758 mV | Ambient=27.8 C RH=82.4% WB=25.4 C
+t=39 s | Vdd=4753 mV | Ambient=27.8 C RH=82.4% WB=25.4 C
+t=40 s | Vdd=4748 mV | Ambient=27.8 C RH=82.4% WB=25.4 C
+t=41 s | Vdd=4762 mV | Ambient=27.8 C RH=82.4% WB=25.4 C
+t=42 s | Vdd=4758 mV | Ambient=27.8 C RH=82.4% WB=25.4 C
+t=43 s | Vdd=4758 mV | Ambient=27.8 C RH=82.3% WB=25.4 C
+t=44 s | Vdd=4758 mV | Ambient=27.8 C RH=82.3% WB=25.4 C
+t=45 s | Vdd=4753 mV | Ambient=27.8 C RH=82.3% WB=25.4 C
+t=46 s | Vdd=4748 mV | Ambient=27.8 C RH=82.3% WB=25.4 C
+t=47 s | Vdd=4762 mV | Ambient=27.8 C RH=82.3% WB=25.4 C
+t=48 s | Vdd=4753 mV | Ambient=27.8 C RH=82.1% WB=25.3 C
+t=49 s | Vdd=4753 mV | Ambient=27.8 C RH=82.1% WB=25.3 C
+t=50 s | Vdd=4762 mV | Ambient=27.8 C RH=82.1% WB=25.3 C
+t=51 s | Vdd=4748 mV | Ambient=27.8 C RH=82.1% WB=25.3 C
+t=52 s | Vdd=4753 mV | Ambient=27.8 C RH=82.1% WB=25.3 C
+t=53 s | Vdd=4762 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=54 s | Vdd=4758 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=55 s | Vdd=4753 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=56 s | Vdd=4753 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=57 s | Vdd=4753 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=58 s | Vdd=4758 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=59 s | Vdd=4753 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=60 s | Vdd=4758 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=61 s | Vdd=4762 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=62 s | Vdd=4758 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=63 s | Vdd=4758 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=64 s | Vdd=4762 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=65 s | Vdd=4758 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=66 s | Vdd=4762 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=67 s | Vdd=4767 mV | Ambient=27.9 C RH=81.9% WB=25.4 C
+t=68 s | Vdd=4762 mV | Ambient=27.9 C RH=81.8% WB=25.4 C
+t=69 s | Vdd=4767 mV | Ambient=27.9 C RH=81.8% WB=25.4 C
+t=70 s | Vdd=4758 mV | Ambient=27.9 C RH=81.8% WB=25.4 C
+t=71 s | Vdd=4767 mV | Ambient=27.9 C RH=81.8% WB=25.4 C
+t=72 s | Vdd=4762 mV | Ambient=27.9 C RH=81.8% WB=25.4 C
+t=73 s | Vdd=4758 mV | Ambient=27.9 C RH=81.8% WB=25.4 C
+t=74 s | Vdd=4753 mV | Ambient=27.9 C RH=81.8% WB=25.4 C
+t=75 s | Vdd=4762 mV | Ambient=27.9 C RH=81.8% WB=25.4 C
+t=76 s | Vdd=4762 mV | Ambient=27.9 C RH=81.4% WB=25.3 C
+t=77 s | Vdd=4762 mV | Ambient=27.9 C RH=81.4% WB=25.3 C
+t=78 s | Vdd=4762 mV | Ambient=27.9 C RH=81.4% WB=25.3 C
+t=79 s | Vdd=4767 mV | Ambient=27.9 C RH=81.4% WB=25.3 C
+t=80 s | Vdd=4762 mV | Ambient=27.9 C RH=81.4% WB=25.3 C
+t=81 s | Vdd=4762 mV | Ambient=27.9 C RH=81.3% WB=25.3 C
+t=82 s | Vdd=4762 mV | Ambient=27.9 C RH=81.3% WB=25.3 C
+t=83 s | Vdd=4758 mV | Ambient=27.9 C RH=81.3% WB=25.3 C
+t=84 s | Vdd=4758 mV | Ambient=27.9 C RH=81.3% WB=25.3 C
+t=85 s | Vdd=4748 mV | Ambient=27.9 C RH=81.3% WB=25.3 C
+t=86 s | Vdd=4758 mV | Ambient=27.9 C RH=81.3% WB=25.3 C
+t=87 s | Vdd=4753 mV | Ambient=27.9 C RH=81.3% WB=25.3 C
+t=88 s | Vdd=4748 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=89 s | Vdd=4753 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=90 s | Vdd=4758 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=91 s | Vdd=4753 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=92 s | Vdd=4758 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=93 s | Vdd=4762 mV | Ambient=28.0 C RH=81.0% WB=25.4 C
+t=94 s | Vdd=4758 mV | Ambient=28.0 C RH=81.0% WB=25.4 C
+t=95 s | Vdd=4748 mV | Ambient=28.0 C RH=81.0% WB=25.4 C
+t=96 s | Vdd=4753 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=97 s | Vdd=4753 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=98 s | Vdd=4758 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=99 s | Vdd=4762 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=100 s | Vdd=4753 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=101 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=102 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=103 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=104 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=105 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=106 s | Vdd=4772 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=107 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=108 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=109 s | Vdd=4758 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=110 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=111 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=112 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=113 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=114 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=115 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=116 s | Vdd=4772 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=117 s | Vdd=4762 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=118 s | Vdd=4762 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=119 s | Vdd=4762 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=120 s | Vdd=4762 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=121 s | Vdd=4762 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=122 s | Vdd=4758 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=123 s | Vdd=4758 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=124 s | Vdd=4758 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=125 s | Vdd=4767 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=126 s | Vdd=4767 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=127 s | Vdd=4767 mV | Ambient=27.9 C RH=81.1% WB=25.3 C
+t=128 s | Vdd=4762 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=129 s | Vdd=4762 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=130 s | Vdd=4767 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=131 s | Vdd=4762 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=132 s | Vdd=4762 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=133 s | Vdd=4758 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=134 s | Vdd=4762 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=135 s | Vdd=4762 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=136 s | Vdd=4762 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=137 s | Vdd=4762 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=138 s | Vdd=4762 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=139 s | Vdd=4762 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=140 s | Vdd=4767 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=141 s | Vdd=4753 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=142 s | Vdd=4758 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=143 s | Vdd=4762 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=144 s | Vdd=4762 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=145 s | Vdd=4767 mV | Ambient=27.9 C RH=80.9% WB=25.2 C
+t=146 s | Vdd=4758 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=147 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=148 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=149 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=150 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=151 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=152 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=153 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=154 s | Vdd=4772 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=155 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=156 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=157 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=158 s | Vdd=4758 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=159 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=160 s | Vdd=4772 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=161 s | Vdd=4772 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+
+--- NIRVA Stage 1 (freeze v2.2+): Vdd + DHT11 ---
+Reset flags: POR=1 PIN=1 SW=0 IWDG=0 WWDG=0
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10161 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+t=1 s | Vdd=4762 mV | Ambient: WAITING
+t=2 s | Vdd=4762 mV | Ambient: WAITING
+t=3 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=4 s | Vdd=4758 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=5 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=6 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=7 s | Vdd=4758 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=8 s | Vdd=4758 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=9 s | Vdd=4758 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=10 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=11 s | Vdd=4758 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=12 s | Vdd=4758 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=13 s | Vdd=4758 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=14 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=15 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=16 s | Vdd=4767 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=17 s | Vdd=4758 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=18 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=19 s | Vdd=4767 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=20 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=21 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=22 s | Vdd=4767 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=23 s | Vdd=4758 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=24 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=25 s | Vdd=4758 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=26 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=27 s | Vdd=4753 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=28 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=29 s | Vdd=4767 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=30 s | Vdd=4758 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=31 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=32 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=33 s | Vdd=4762 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=34 s | Vdd=4758 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=35 s | Vdd=4762 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=36 s | Vdd=4762 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=37 s | Vdd=4758 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=38 s | Vdd=4762 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=39 s | Vdd=4758 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=40 s | Vdd=4767 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=41 s | Vdd=4762 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=42 s | Vdd=4767 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=43 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=44 s | Vdd=4758 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=45 s | Vdd=4758 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=46 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=47 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=48 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=49 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=50 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=51 s | Vdd=4758 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=52 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=53 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=54 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=55 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=56 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=57 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=58 s | Vdd=4762 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=59 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=60 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=61 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=62 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=63 s | Vdd=4767 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=64 s | Vdd=4772 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=65 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=66 s | Vdd=4767 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=67 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=68 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=69 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=70 s | Vdd=4767 mV | Ambient=27.9 C RH=80.8% WB=25.2 C
+t=71 s | Vdd=4767 mV | Ambient=28.0 C RH=80.6% WB=25.3 C
+t=72 s | Vdd=4767 mV | Ambient=28.0 C RH=80.6% WB=25.3 C
+t=73 s | Vdd=4767 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=74 s | Vdd=4767 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=75 s | Vdd=4767 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=76 s | Vdd=4772 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=77 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=78 s | Vdd=4772 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=79 s | Vdd=4767 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=80 s | Vdd=4772 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=81 s | Vdd=4758 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=82 s | Vdd=4767 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=83 s | Vdd=4767 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=84 s | Vdd=4758 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=85 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=86 s | Vdd=4762 mV | Ambient=28.0 C RH=80.6% WB=25.3 C
+t=87 s | Vdd=4758 mV | Ambient=28.0 C RH=80.6% WB=25.3 C
+t=88 s | Vdd=4758 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=89 s | Vdd=4748 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=90 s | Vdd=4758 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=91 s | Vdd=4753 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=92 s | Vdd=4758 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=93 s | Vdd=4748 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=94 s | Vdd=4758 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=95 s | Vdd=4762 mV | Ambient=27.9 C RH=80.7% WB=25.2 C
+t=96 s | Vdd=4762 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=97 s | Vdd=4753 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+t=98 s | Vdd=4767 mV | Ambient=28.0 C RH=80.5% WB=25.3 C
+t=99 s | Vdd=4762 mV | Ambient=28.0 C RH=80.5% WB=25.3 C
+t=100 s | Vdd=4762 mV | Ambient=28.0 C RH=80.5% WB=25.3 C
+t=101 s | Vdd=4767 mV | Ambient=27.9 C RH=80.6% WB=25.2 C
+
+--- NIRVA Stage 1 (freeze v2.2+): Vdd + DHT11 ---
+Reset flags: POR=1 PIN=1 SW=0 IWDG=0 WWDG=0
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10161 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+t=1 s | Vdd=4767 mV | Ambient: WAITING
+t=2 s | Vdd=4762 mV | Ambient: WAITING
+t=3 s | Vdd=4762 mV | Ambient=28.0 C RH=80.5% WB=25.3 C
+t=4 s | Vdd=4767 mV | Ambient=28.0 C RH=80.5% WB=25.3 C
+t=5 s | Vdd=4767 mV | Ambient=28.0 C RH=80.5% WB=25.3 C
+t=6 s | Vdd=4767 mV | Ambient=28.0 C RH=80.5% WB=25.3 C
+t=7 s | Vdd=4767 mV | Ambient=28.0 C RH=80.5% WB=25.3 C
+t=8 s | Vdd=4758 mV | Ambient=28.0 C RH=80.5% WB=25.3 C
+
+--- NIRVA Stage 1 (freeze v2.2+): Vdd + DHT11 ---
+Reset flags: POR=1 PIN=1 SW=0 IWDG=0 WWDG=0
+WARNING: TIM2 prescaler=0 period=65535, forced to 71/65535 for DHT11. Fix it in CubeMX.
+TIM2 check: 10161 counts in HAL_Delay(10), expect 10000-11000 : OK
+DHT11 ready on PB5, first read in 2.5 s
+t=1 s | Vdd=4748 mV | Ambient: WAITING
+t=2 s | Vdd=4748 mV | Ambient: WAITING
+t=3 s | Vdd=4748 mV | Ambient=28.0 C RH=80.5% WB=25.3 C
+t=4 s | Vdd=4739 mV | Ambient=28.0 C RH=80.5% WB=25.3 C
+t=5 s | Vdd=4739 mV | Ambient=28.0 C RH=80.5% WB=25.3 C
