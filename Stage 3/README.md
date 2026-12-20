@@ -8,11 +8,5 @@ Mine-safety wearable. STM32F103 (Blue Pill), sensors: MAX30102, TMP117, DHT11, M
 - docs: wiring and power notes
 - media: photos and the video link
 
-## Status
-| Item | Status | Evidence |
-| MAX30102 + TMP117 + DHT11 | working | firmware/NIRVA_main |
-| MQ sensors, baseline | done 11 Dec | test_logs/mq_baseline |
-| Gas response (canister) | planned 14 to 17 Dec | |
-
 ## How to build
 Open the project in STM32CubeIDE, build, flash with ST-Link.
