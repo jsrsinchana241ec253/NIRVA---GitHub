@@ -39,6 +39,10 @@ Vishwakarma Awards 2026-27 | Application ID **VK26-IITH-SM-0280** | Team: Sincha
 
 Folders: `firmware/` (code), `test_logs/` (raw logs), `media/` (photos, video link).
 
+## Real-Time (1x Speed) Demo Proof
+**[Watch Unedited 1x-Speed Test Clips in Browser (Google Drive Folder)](https://drive.google.com/drive/folders/1F4EE5IInuE_FqvhYGMp_cg3HgQAgVCK2?usp=sharing)**  
+*Parts of our submitted videos were sped up to fit competition time limits; this folder holds the normal-speed recordings for clear inspection of the OLED, buzzer/LED latching, and PuTTY logs.*
+
 ## Quick start
 
 STM32CubeIDE, device STM32F103C8Tx, SYS Debug = Serial Wire. Replace `Core/Src/main.c` with the firmware file, check the constants block, build, flash with an ST-Link, open a terminal at 115200 baud. Full steps in docs/06.
