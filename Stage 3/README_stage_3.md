@@ -30,12 +30,12 @@ Vishwakarma Awards 2026-27 | Application ID **VK26-IITH-SM-0280** | Team: Sincha
 
 | File | What it covers |
 |---|---|
-| [docs/01_system_overview.md](docs/01_system_overview.md) | what each part does and why |
-| [docs/02_wiring_and_pin_map.md](docs/02_wiring_and_pin_map.md) | pins, divider, power, layout |
-| [docs/03_test_methodology_and_results.md](docs/03_test_methodology_and_results.md) | every test and number |
-| [docs/04_known_limits_and_honest_claims.md](docs/04_known_limits_and_honest_claims.md) | what we do and do not claim |
-| [docs/05_build_log_and_changes.md](docs/05_build_log_and_changes.md) | timeline, problems, changes since Stage 2 |
-| [docs/06_build_flash_and_use.md](docs/06_build_flash_and_use.md) | build, flash, keys, log format |
+| [docs/01_system_overview_final.md](docs/01_system_overview.md) | what each part does and why |
+| [docs/02_wiring_and_pin_map_final.md](docs/02_wiring_and_pin_map.md) | pins, divider, power, layout |
+| [docs/03_test_methodology_and_results_final.md](docs/03_test_methodology_and_results.md) | every test and number |
+| [docs/04_known_limits_and_honest_claims_final.md](docs/04_known_limits_and_honest_claims.md) | what we do and do not claim |
+| [docs/05_build_log_and_changes_final.md](docs/05_build_log_and_changes.md) | timeline, problems, changes since Stage 2 |
+| [docs/06_build_flash_and_use_final.md](docs/06_build_flash_and_use.md) | build, flash, keys, log format |
 
 Folders: `firmware/` (code), `test_logs/` (raw logs), `media/` (photos, video link).
 
