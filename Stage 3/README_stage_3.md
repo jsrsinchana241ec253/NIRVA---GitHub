@@ -24,9 +24,9 @@ Vishwakarma Awards 2026-27 | Application ID **VK26-IITH-SM-0280** | Team: Sincha
 | **CO AND METHANE GASES UNTESTED**| **DUE TO UNAVAILABILITY ; PLANNED FOR FUTURE**|
 | Real gas-to-buzzer latency | Not measured |
 | Kalman filter, battery, LoRa/MQTT, enclosure, PCB | Planned, not built |
-**GHDHD**
 
-## Where to read more
+
+# Where to read more
 
 | File | What it covers |
 |---|---|
