@@ -1,6 +1,6 @@
 # 06. Build, flash and use
 
-How to rebuild the firmware, run it, and read what it prints. Hardware first: [02_wiring_and_pin_map.md](02_wiring_and_pin_map.md).
+How to rebuild the firmware, run it, and read what it prints. Hardware first: [02_wiring_and_pin_map_final.md](02_wiring_and_pin_map_final.md).
 
 > Safety: demonstration prototype only. Heaters on only while someone is present, on a non-flammable surface, with no flame near. Never use an uncontrolled gas source.
 

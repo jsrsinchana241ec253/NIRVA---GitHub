@@ -55,7 +55,7 @@ One USB 5 V 2 A adapter feeds everything:
 | 5 V | adapter | MQ heaters and sensor supply (measured 4.62 to 4.68 V at the sensor pins, steady within 0.02 V, about 86 % of nominal heater power) |
 | 3.3 V | AMS1117 regulator | Blue Pill 3V3 pin, MAX30102, TMP117, DHT11, OLED, buzzer module |
 
-Rules that came from problems we hit (see [05_build_log_and_changes.md](05_build_log_and_changes.md)):
+Rules that came from problems we hit (see [05_build_log_and_changes_final.md](05_build_log_and_changes_final.md)):
 
 - Never connect two 3.3 V sources together.
 - Power the Blue Pill first, the sensors second.

@@ -2,7 +2,7 @@
 
 What NIRVA is, what each part does, and why it is built this way.
 
-> Demonstration prototype. Not approved, certified or tested for underground use. See [04_known_limits_and_honest_claims.md](04_known_limits_and_honest_claims.md).
+> Demonstration prototype. Not approved, certified or tested for underground use. See [04_known_limits_and_honest_claims_final.md](04_known_limits_and_honest_claims.md).
 
 ## The problem
 
@@ -44,7 +44,7 @@ The DHT11 is **context**, not a sixth safety parameter: ambient temperature and 
 | Controls | four push buttons | ACK, PAGE, TEST, ON/OFF |
 | Debug | UART1 at 115200 | one log line per second to a terminal |
 
-Pins and wiring: [02_wiring_and_pin_map.md](02_wiring_and_pin_map.md).
+Pins and wiring: [02_wiring_and_pin_map_final.md](02_wiring_and_pin_map.md).
 
 ## Firmware in one picture
 
