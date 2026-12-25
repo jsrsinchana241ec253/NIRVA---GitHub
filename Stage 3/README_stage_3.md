@@ -37,7 +37,7 @@ Vishwakarma Awards 2026-27 | Application ID **VK26-IITH-SM-0280** | Team: Sincha
 | [docs/05_build_log_and_changes_final.md](docs/05_build_log_and_changes_final.md) | timeline, problems, changes since Stage 2 |
 | [docs/06_build_flash_and_use_final.md](docs/06_build_flash_and_use_final.md) | build, flash, keys, log format |
 
-Folders: `firmware/` (code), `test_logs/` (raw logs), `media/` (photos, video link).
+Folders: `firmware/` (code), `testlogs/` (raw logs), `media/` (photos, video link).
 
 ## Real-Time (1x Speed) Demo Proof
 **[Watch Unedited 1x-Speed Test Clips in Browser (Google Drive Folder)](https://drive.google.com/drive/folders/1F4EE5IInuE_FqvhYGMp_cg3HgQAgVCK2?usp=sharing)**  
