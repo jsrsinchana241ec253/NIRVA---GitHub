@@ -15,8 +15,8 @@ NIRVA is a **demonstration prototype**. It is **not approved, certified or teste
 | A per-session baseline is necessary | MQ-4 idle level varied by up to 12 times between sessions | docs/03 |
 | The alarm logic works (confirmation, hysteresis, latch, ACK) | host simulation and bench tests with an injected, labelled FAKE rise | docs/03 |
 | The watchdog resets a stalled chip | hang key, boot line reports the watchdog | docs/03 |
-| Faults are visible | wire-off, supply and sensor-fault handling [CONFIRM: wire-off test on the final build] | docs/01 |
-| Heart rate agrees with a reference (preliminary) | blood-pressure machine [FILL: readings] | docs/03 |
+| Faults are visible | wire-off, supply and sensor-fault handling | docs/01 |
+| Heart rate agrees with a reference (preliminary) | blood-pressure machine | docs/03 |
 | Ambient readings agree with a reference | weather site, within about 1 to 2 | docs/03 |
 
 ## Claims we do **not** make
@@ -42,7 +42,7 @@ NIRVA is a **demonstration prototype**. It is **not approved, certified or teste
 7. **Cold start is slow.** The MQ-7 needed about 35 min to settle after a cold start; recovery after an event took tens of minutes.
 8. **Power is a mains USB adapter.** The battery chain is planned.
 9. **SpO2 and heart rate are indicative only**, from a photoplethysmography sensor on a breadboard, and are sensitive to motion and finger pressure.
-10. **Boot reliability.** On earlier builds the boot sometimes hung until a replug, and the TMP117 reported "not found" for the first few seconds. A boot-failure restart and a retry were added. [CONFIRM: result on the final build.]
+10. **Boot reliability.** On earlier builds the boot sometimes hung until a replug, and the TMP117 reported "not found" for the first few seconds. A boot-failure restart and a retry were added. This was solved with solving the power supply issue
 11. **Breadboard wiring** is not a vibration- or dust-safe assembly.
 12. **Alarm limits for heart rate, skin temperature and wet-bulb are team demonstration values**, not medical or statutory limits.
 

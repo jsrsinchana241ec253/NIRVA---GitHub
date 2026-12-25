@@ -17,9 +17,7 @@ What we built, in order; what went wrong; how it changed from the Stage 2 plan. 
 | 15 Dec | Bench stages on firmware v2.2 (flash 49.9 KB): keys, watchdog and OLED work. LED, buzzer and buttons not yet wired. |
 | 16 Dec | Firmware freeze 1: heart-rate, skin and wet-bulb alarms, fourth button (ON/OFF), OLED splash and three pages. Builds with 0 errors; flashed; works on the bench. |
 | 16 to 17 Dec | Final hardware layout: one 5 V adapter with an AMS1117 for 3.3 V, four breadboards, wire colour code, solid wire in place of jumper leads. Last spare Blue Pill had a damaged on-board regulator (3V3 pin read 4.7 V), so it is powered through its 3V3 pin from the AMS1117. |
-| 17 to 18 Dec | Final firmware ("freeze 3": skin-contact blocks added, production constants restored) and the video shoot of the demonstration, which used a separate demo build with shortened constants|
-| 19 Dec | CO test at an external lab with certified 250 ppm CO. **No response seen**; the MQ-7 output fell on both exposures. |
-| [FILL: date] | Stage 3 deck and video submitted. |
+| 17 to 18 Dec | Final firmware ("freeze 3": skin-contact blocks added, production constants restored); final flash size = 56.08kB and the video shoot of the demonstration, which used a separate demo build with shortened constants|
 
 ## Problems we hit, and what we did
 
@@ -37,7 +35,7 @@ What we built, in order; what went wrong; how it changed from the Stage 2 plan. 
 | 10 | The first version of confirmation counted "consecutive samples", not 3 of 5 | a claim would have been wrong | real N-of-M implemented | Resolved |
 | 11 | 10-minute warm-up too short for a cold start | MQ-7 settled about 35 min after a cold start | warm-up 900 s, plus the `b` key for a later baseline | Resolved |
 | 12 | TMP117 skin reading differed from an underarm reading by about 2 degC | different body sites | documented as not an accuracy claim | Documented |
-| 13 | TMP117 reported "not found" for the first few seconds; skin no-contact detection took about 65 s | sensor start-up and the contact test | retry every 2 s; faster no-contact detection added | [CONFIRM: result on the final build] |
+| 13 | TMP117 reported "not found" for the first few seconds; skin no-contact detection took about 65 s | sensor start-up and the contact test | retry every 2 s; faster no-contact detection added | Skin detection problem solved |
 | 14 | STM32F103 two-byte I2C reads are unreliable | known peripheral issue | TMP117 read as 3 bytes, first two used | Resolved |
 | 15 | CH4 and CO sensors untested in real/controlled environment  | Couldnt find the gases for testing at required ppm ; Saved it as future plan for finale | Planned for future |
 

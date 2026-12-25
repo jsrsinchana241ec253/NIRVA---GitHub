@@ -44,8 +44,8 @@ Six disturbance events of unknown cause raised all three sensors together, fast,
 
 | Check | Result | Status |
 |---|---|---|
-| Heart rate vs BP machine | agreed [FILL: readings, largest difference in bpm] | preliminary |
-| SpO2 | no reference oximeter | **not verified** |
+| Heart rate vs BP machine | agreed; largest difference in bpm=5 | preliminary |
+| SpO2 (partly verified with fingertip oximeter) | largest difference = 4% | preliminary |
 | Skin vs underarm thermometer | about 2 degC apart (different body sites) | partial |
 | Ambient vs weather site | within about 1 to 2 degC | within sensor band |
 
