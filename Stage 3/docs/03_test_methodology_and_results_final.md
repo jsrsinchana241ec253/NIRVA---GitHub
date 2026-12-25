@@ -16,7 +16,7 @@ How we tested, what we measured, and what each test can and cannot prove. All ga
 | Idle logs (hands-off, flat, 20 min or more, no event) | noise, drift, warm-up, natural rises; sets thresholds | thresholds come from the same data, so they need gas validation |
 | Injected FAKE rise (labelled in every line) | WARN, ALARM, latch and ACK logic and outputs | sensor sensitivity |
 | Watchdog (`x` key) | chip resets after a hang | n/a |
-| Reference checks | vitals and ambient read plausibly | SpO2 (no oximeter) |
+| Reference checks | vitals and ambient read plausibly | SpO2 - preliminary tests |
 
 ## Idle results
 
