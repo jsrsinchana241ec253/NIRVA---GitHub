@@ -51,7 +51,7 @@ Six disturbance events of unknown cause raised all three sensors together, fast,
 
 
 ## Methane and CO 
- "Response with a known gas concentration has not been tested."
+Response to a known gas concentration is not proven.
 
 ## Not tested
 Gas response, real latency, battery operation, long soak on the final build, anything in a mine.

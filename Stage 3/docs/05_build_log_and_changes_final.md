@@ -37,7 +37,7 @@ What we built, in order; what went wrong; how it changed from the Stage 2 plan. 
 | 12 | TMP117 skin reading differed from an underarm reading by about 2 degC | different body sites | documented as not an accuracy claim | Documented |
 | 13 | TMP117 reported "not found" for the first few seconds; skin no-contact detection took about 65 s | sensor start-up and the contact test | retry every 2 s; faster no-contact detection added | Skin detection problem solved |
 | 14 | STM32F103 two-byte I2C reads are unreliable | known peripheral issue | TMP117 read as 3 bytes, first two used | Resolved |
-| 15 | CH4 and CO sensors untested in real/controlled environment  | Couldnt find the gases for testing at required ppm ; Saved it as future plan for finale | Planned for future |
+| 15 | CO and methane response not proven | No conclusive test yet; planned for the finale | Planned |
 
 ## Changes since the Stage 2 plan
 

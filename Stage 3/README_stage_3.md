@@ -21,7 +21,7 @@ Vishwakarma Awards 2026-27 | Application ID **VK26-IITH-SM-0280** | Team: Sincha
 | Heart rate, ambient temperature and humidity | Agree with references (preliminary) |
 | Skin temperature | Partial: about 2 degC from an underarm reading, different body sites |
 | SpO2 | Preliminary tests with fingertip oximeter |
-| **CO AND METHANE GASES UNTESTED**| **DUE TO UNAVAILABILITY ; PLANNED FOR FUTURE**|
+| CO and methane response | Not proven yet; planned for future |
 | Real gas-to-buzzer latency | Not measured |
 | Kalman filter, battery, LoRa/MQTT, enclosure, PCB | Planned, not built |
 
