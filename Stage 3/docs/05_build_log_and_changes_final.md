@@ -56,5 +56,5 @@ What we built, in order; what went wrong; how it changed from the Stage 2 plan. 
 ## What we would do differently
 
 - Measure the heater supply and the sensor idle level **before** writing alarm logic. We lost most of a week to a starved heater rail.
-- Test every sensor against a known stimulus **early**, not at the end. The CO result came with no time left to investigate.
-- Keep the gas exposure budget for the diagnosis (control run, dry against humid), not only for the pass attempt.
+- Test every sensor against a known stimulus **early**, not at the end
+Test every sensor against a known stimulus early, not at the end.
