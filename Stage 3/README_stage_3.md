@@ -1,6 +1,6 @@
 # NIRVA: Intelligence Beneath the Surface
 
-A wearable safety monitor for underground coal miners. One STM32 reads **heart rate, SpO2, skin temperature, methane/combustible gas and carbon monoxide** together, and raises a **local buzzer and LED alarm with no network**.
+A wearable safety monitor for underground coal miners. One STM32 reads **heart rate, SpO2, skin temperature, methane/combustible gas, carbon monoxide and wet-bulb heat stress** together, and raises a **local buzzer and LED alarm with no network**.
 
 Vishwakarma Awards 2026-27 | Application ID **VK26-IITH-SM-0280** | Team: Sinchana R (ECE) and Sanjitha LP (Mining Engineering), NITK Surathkal
 
@@ -20,7 +20,7 @@ Vishwakarma Awards 2026-27 | Application ID **VK26-IITH-SM-0280** | Team: Sincha
 | Alarm logic, watchdog | Bench-tested with an injected, labelled FAKE rise |
 | Heart rate, ambient temperature and humidity | Agree with references (preliminary) |
 | Skin temperature | Partial: about 2 degC from an underarm reading, different body sites |
-| SpO2 | Preliminary tests with fingertip oximeter |
+| SpO2 | Not validated: compared with a borrowed fingertip oximeter, NIRVA read up to 4 % higher |
 | CO and methane response | Not proven yet; planned for future |
 | Real gas-to-buzzer latency | Not measured |
 | Kalman filter, battery, LoRa/MQTT, enclosure, PCB | Planned, not built |
@@ -37,7 +37,7 @@ Vishwakarma Awards 2026-27 | Application ID **VK26-IITH-SM-0280** | Team: Sincha
 | [docs/05_build_log_and_changes_final.md](docs/05_build_log_and_changes_final.md) | timeline, problems, changes since Stage 2 |
 | [docs/06_build_flash_and_use_final.md](docs/06_build_flash_and_use_final.md) | build, flash, keys, log format |
 
-Folders: `firmware/` (code), `testlogs/` (raw logs), `media/` (photos, video link).
+Folders: `firmware/` (code), `testlogs/` (raw logs), `media/` (photos, videos).
 
 ## Real-Time (1x Speed) Demo Proof
 **[Watch Unedited 1x-Speed Test Clips in Browser (Google Drive Folder)](https://drive.google.com/drive/folders/1F4EE5IInuE_FqvhYGMp_cg3HgQAgVCK2?usp=sharing)**  

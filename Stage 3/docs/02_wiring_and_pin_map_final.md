@@ -80,5 +80,5 @@ Wire colours: red VCC, black GND, yellow GPIO or ADC, blue SCL, green SDA. Solid
 
 - Clock: 8 MHz crystal, PLL x9 = 72 MHz, APB1 divided by 2, ADC clock 72/6 = 12 MHz.
 - ADC: 12-bit, 239.5 cycle sampling for the gas channels, 16-sample average. The real supply is computed from the internal reference: `Vdd = 1200 mV x 4096 / raw_VREFINT`.
-- The chip reports 128 KB flash (ID 0x410) although a C8 is nominally 64 KB. The build is about 49.9 KB, so it fits either way.
+- The chip reports 128 KB flash (ID 0x410) although a C8 is nominally 64 KB. The final build is 56.08 kB, so it fits either way.
 - The STM32F103 I2C peripheral has a known problem with 2-byte reads; the TMP117 is therefore read as 3 bytes and the first two are used.

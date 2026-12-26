@@ -14,21 +14,19 @@ NIRVA is a bench prototype of a different idea: **one low-cost controller reads 
 
 | Zone | Sensors | Why it is separate |
 |---|---|---|
-| Wrist zone | MAX30102 (heart rate, SpO2), TMP117 (skin temperature) | needs skin contact |
-| Pod zone | MQ-4 and MQ-2 (methane/combustible), MQ-7 (CO), DHT11 (ambient temperature and humidity) | heated gas sensors need open air and must stay away from the skin-temperature sensor |
+| Wrist zone | MAX30102 (heart rate, SpO2), TMP117 (skin temperature), DHT11 (ambient temperature and humidity) | skin sensors need contact; DHT11 is kept away from gas-sensor heat |
+| Pod zone | MQ-4 and MQ-2 (methane/combustible), MQ-7 (CO) | heated gas sensors need open air and must stay away from the temperature sensors |
 
 In the Stage 3 prototype both zones sit on solderless breadboards and are wired to the same Blue Pill. A wearable wrist module and a chest or helmet pod joined by a cable is the planned form, not built yet.
-In the prototype DHT11 sits in wrist zone to be thermally isolated from the Gas sensors 
+In the prototype DHT11 sits with the wrist-zone sensors, on a separate board from the heated gas sensors.
 
 ## The five parameters
 
 1. Heart rate (MAX30102)
-2. SpO2 (MAX30102)
+2. SpO2 (MAX30102), indicative only
 3. Skin temperature (TMP117)
-4. Methane / combustible gas (MQ-4 for the low range, MQ-2 for the upper range)
-5. Carbon monoxide (MQ-7)
-
-The DHT11 is **context**, not a sixth safety parameter: ambient temperature and humidity are used to compute a wet-bulb temperature (Stull 2011 approximation) for a heat-stress alarm.
+4. Combustible and toxic gas: methane / combustible gas (MQ-4 for the low range, MQ-2 for the upper range) and carbon monoxide (MQ-7)
+5. Wet-bulb heat stress, computed from DHT11 ambient temperature and humidity (Stull 2011 approximation)
 
 ## Hardware blocks
 
@@ -88,25 +86,25 @@ raw ADC (16-sample average)
 
 ### The body and heat alarms
 
-Heart rate, skin temperature and wet-bulb temperature are each checked once per second. A level is raised only after **3 consecutive seconds** beyond its limit. Limits are demonstration values set by the team, not medical or statutory limits (the wet-bulb numbers reference CMR 2017 in the firmware comment; verify the regulation number before citing it).
+Heart rate, skin temperature and wet-bulb temperature are each checked once per second. A level is raised only after **3 consecutive seconds** beyond its limit. Heart-rate and skin limits are demonstration values set by the team, not medical or statutory limits. The wet-bulb numbers come from Coal Mines Regulations 2017, Regulation 153(2)(d): wet-bulb must not exceed 33.5 °C, and above 30.5 °C the air must move at 1 m/s or more. NIRVA uses them as WARN and ALARM levels; its DHT11 estimate is not a statutory measurement.
 
 ### The vitals estimator
 
-The firmware assumes an effective MAX30102 sample rate of 26.05 samples per second (`PPG_FS_HZ`). Over a 10 s window the firmware band-pass filters the signal, scans 45 to 150 bpm with a Goertzel filter bank, locks onto the strongest peak, and reports the median of the last 5 estimates. If the signal is poor it says `HOLD STILL` rather than guessing. SpO2 uses a simple ratio-of-ratios formula that is **not calibrated** and is shown with `(uncal)`.
+The firmware assumes an effective MAX30102 sample rate of 26.05 samples per second (`PPG_FS_HZ`). Over a 10 s window the firmware band-pass filters the signal, scans 40 to 180 bpm with a Goertzel filter bank, locks onto the strongest peak, and reports the median of the last 5 estimates. If the signal is poor it says `HOLD STILL` rather than guessing. SpO2 uses a simple ratio-of-ratios formula that is **not calibrated**. The screen and log label it `(cal)`; that label is a mistake.
 
 ### Fail-safe behaviour
 
 A fault must be visible, never silent:
 
 - Gas chain fault (ADC at or below 3 counts, at or above 4090, supply read failed, or supply below 3000 mV for 3 s): slow LED blink and a buzzer chirp every 10 s.
-- MAX30102 or TMP117 stops answering: `SENSOR FAULT`, retry every 2 s with an I2C bus recovery.
+- MAX30102 or TMP117 stops answering: `SENSOR FAULT`, then retries (MAX30102 every 2 s, TMP117 every 0.5 s) with an I2C bus recovery.
 - DHT11: `STALE`, then `FAULT` after 3 failed reads.
 - Independent watchdog: the chip resets if the loop stalls for about 4 s.
 - Boot: a failed clock start lights the on-board LED and restarts instead of hanging.
 
 ## What the user sees
 
-The OLED shows a 5 s NIRVA splash, then three pages (PAGE button): all readings with a status line, diagnostics (supply, uptime, warm-up left, last latency, baselines, boot cause), and vitals only.
+The OLED shows a 5 s NIRVA splash, then three pages (PAGE button): [1/3] Gas and Air (gas channels, ambient, wet-bulb), [2/3] Vitals (heart rate, SpO2, skin temperature), [3/3] System (supply, uptime, sensor health, warm-up left, baselines, last latency, boot cause).
 
 ## Design choices in one list
 

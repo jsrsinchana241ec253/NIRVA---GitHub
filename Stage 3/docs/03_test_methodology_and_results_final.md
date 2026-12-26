@@ -4,10 +4,10 @@ How we tested, what we measured, and what each test can and cannot prove. All ga
 
 ## Setup
 
--Institute lab, Not a mine.
+- Institute lab, not a mine.
 - Heaters at about 4.65 V (about 86 % of nominal), steady within 0.02 V. Controller supply 3340 mV, spread 11 mV.
 - 612 minutes of hands-off idle logs over four sessions (12 to 13 Dec). 
-- Tools: multimeter, saved UART logs, blood-pressure machine, underarm thermometer, a weather website [https://roomtemperaturecalculator.com/]
+- Tools: multimeter, saved UART logs, blood-pressure machine, underarm thermometer, a borrowed fingertip oximeter, a weather website [https://roomtemperaturecalculator.com/]
 ## Tests
 
 | Test | What it proves | What it does not prove |
@@ -16,7 +16,7 @@ How we tested, what we measured, and what each test can and cannot prove. All ga
 | Idle logs (hands-off, flat, 20 min or more, no event) | noise, drift, warm-up, natural rises; sets thresholds | thresholds come from the same data, so they need gas validation |
 | Injected FAKE rise (labelled in every line) | WARN, ALARM, latch and ACK logic and outputs | sensor sensitivity |
 | Watchdog (`x` key) | chip resets after a hang | n/a |
-| Reference checks | vitals and ambient read plausibly | SpO2 - verified results |
+| Reference checks | vitals and ambient read plausibly | accuracy (one reference each, few readings); SpO2 is not validated |
 
 ## Idle results
 
@@ -45,7 +45,7 @@ Six disturbance events of unknown cause raised all three sensors together, fast,
 | Check | Result | Status |
 |---|---|---|
 | Heart rate vs BP machine | agreed; largest difference in bpm=5 | preliminary |
-| SpO2 (partly verified with fingertip oximeter) | largest difference = 4% | preliminary |
+| SpO2 vs borrowed fingertip oximeter | NIRVA read up to 4 % higher | not validated |
 | Skin vs underarm thermometer | about 2 degC apart (different body sites) | partial |
 | Ambient vs weather site | within about 1 to 2 degC | within sensor band |
 

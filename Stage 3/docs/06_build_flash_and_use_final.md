@@ -31,7 +31,7 @@ Write code only between the `USER CODE` markers. Some init code sits outside the
 1. Back up the current `Core/Src/main.c`.
 2. Paste the firmware file over `Core/Src/main.c`.
 3. Check the constants block (below). **A file may carry bench-only values.**
-4. Build. Expect 0 errors. Flash size is about 50 KB.
+4. Build. Expect 0 errors. Flash size is about 56 kB.
 5. Flash with the ST-Link.
 6. Open the terminal at 115200 and press RESET.
 
@@ -60,7 +60,7 @@ Power the Blue Pill first and the sensors second.
 | Button | Pin | Action |
 |---|---|---|
 | ACK | PB8 | acknowledge a latched alarm (silences the buzzer; the LED stays until the cause clears) |
-| PAGE | PB9 | next OLED page (readings, diagnostics, vitals) |
+| PAGE | PB9 | next OLED page (gas and air, vitals, system) |
 | TEST | PA4 | self-test: LED 1.5 s and a short beep, plus a status line |
 | ON/OFF | PA5 | software standby: OLED off, tasks stopped, outputs off (not a hardware emergency stop) |
 
@@ -73,8 +73,8 @@ Power the Blue Pill first and the sensors second.
 | `a` | acknowledge | yes |
 | `s` | self-test | yes |
 | `x` | hang the loop to test the watchdog | yes |
-| `1` `2` `3` | alarm-sized FAKE rise on MQ-4 / MQ-7 / MQ-2 (+250 / +950 / +270 mV) | yes |
-| `4` `5` `6` | warn-sized FAKE rise (+110 / +470 / +120 mV) | yes |
+| `1` `2` `3` | alarm-sized FAKE rise on MQ-4 / MQ-7 / MQ-2 (+400 / +1350 / +420 mV) | yes |
+| `4` `5` `6` | warn-sized FAKE rise (+145 / +675 / +160 mV) | yes |
 | `0` | remove all FAKE rises | yes |
 
 Pressing a fake key again removes that rise. Every line and the OLED are marked `[FAKE]` or `** FAKE GAS TEST **` while a fake rise is on. A fake rise tests logic, outputs, buttons and logging. **It does not test sensor sensitivity.**
@@ -84,14 +84,14 @@ Pressing a fake key again removes that rise. Every line and the OLED are marked 
 One line per second:
 
 ```
-t=123 s | HR=72 bpm SpO2(uncal)=97.0% | Skin=33.40 C STABLE | Ambient=26.8 C RH=55.0% WB=20.1 C | Gas=OK MQ4=312(+3) MQ7=1850(-5) MQ2=351(+1) mV
+t=123 s | HR=72 bpm SpO2(cal)=97.0% | Skin=33.40 C STABLE | Ambient=26.8 C RH=55.0% WB=20.1 C | Gas=OK MQ4=312(+3) MQ7=1850(-5) MQ2=351(+1) mV
 ```
 
 (The numbers above are an example of the format, not a measurement.)
 
 | Part | Meaning |
 |---|---|
-| `HR`, `SpO2(uncal)` | heart rate; uncalibrated SpO2. `NO FINGER`, `MEASURING`, `HOLD STILL` or `SENSOR FAULT` instead of a guess. |
+| `HR`, `SpO2(cal)` | heart rate; SpO2 is **not calibrated** even though the label says `(cal)`. `NO FINGER`, `MEASURING`, `HOLD STILL` or `SENSOR FAULT` instead of a guess. |
 | `Skin` | wrist skin temperature; `SETTLING` until stable |
 | `Ambient`, `RH`, `WB` | DHT11 temperature, humidity, computed wet-bulb; `STALE` or `FAULT` if reads fail |
 | `Gas=` | `WARMUP`, `BASELINE`, `OK`, `WARN`, `ALARM` (with `/LATCHED` or `/LATCH-ACK`), `SENSOR FAULT`, `SUPPLY LOW`. Numbers are sensor mV and, in brackets, the change from baseline. |

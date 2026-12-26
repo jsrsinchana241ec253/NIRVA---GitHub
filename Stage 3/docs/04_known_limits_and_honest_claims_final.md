@@ -17,11 +17,12 @@ NIRVA is a **demonstration prototype**. It is **not approved, certified or teste
 | The watchdog resets a stalled chip | hang key, boot line reports the watchdog | docs/03 |
 | Faults are visible | wire-off, supply and sensor-fault handling | docs/01 |
 | Heart rate agrees with a reference (preliminary) | blood-pressure machine | docs/03 |
-| Ambient readings agree with a reference | weather site, within about 1 to 2 | docs/03 |
+| Ambient readings agree with a reference | weather site, within about 1 to 2 degC | docs/03 |
 
 ## Claims we do **not** make
 
 - Any detection of methane or carbon monoxide at **any concentration**.
+- Any SpO2 accuracy. The on-screen `(cal)` label is a mistake: the formula is not calibrated, and in our logs most values are 98 % or higher.
 - Any ppm value. There is no calibrated mV-to-ppm relation.
 - Any measured gas-to-buzzer latency. Only the software decision time (about 2 s with an injected rise) is known.
 - A skin-temperature accuracy. The wrist skin reading differs from an underarm reading by about 2 degC because they are different body sites.
@@ -42,9 +43,9 @@ NIRVA is a **demonstration prototype**. It is **not approved, certified or teste
 7. **Cold start is slow.** The MQ-7 needed about 35 min to settle after a cold start; recovery after an event took tens of minutes.
 8. **Power is a mains USB adapter.** The battery chain is planned.
 9. **SpO2 and heart rate are indicative only**, from a photoplethysmography sensor on a breadboard, and are sensitive to motion and finger pressure.
-10. **Boot reliability.** On earlier builds the boot sometimes hung until a replug, and the TMP117 reported "not found" for the first few seconds. A boot-failure restart and a retry were added. This was solved with solving the power supply issue
+10. **Boot reliability.** On earlier builds the boot sometimes hung until a replug, and the TMP117 reported "not found" for the first few seconds. A boot-failure restart and a retry were added. The hang improved after the power-supply fix.
 11. **Breadboard wiring** is not a vibration- or dust-safe assembly.
-12. **Alarm limits for heart rate, skin temperature and wet-bulb are team demonstration values**, not medical or statutory limits.
+12. **Alarm limits for heart rate and skin temperature are team demonstration values**, not medical limits. The wet-bulb numbers follow CMR 2017 Regulation 153(2)(d), but the DHT11-based estimate is not a statutory measurement.
 
 ## Constants: production values against bench-only values
 
@@ -67,4 +68,4 @@ Some firmware files in this repository were built for bench testing and carry te
 
 ## What would change these limits
 
-A gas test with known mixtures, a heater drive that follows the datasheet, a second MQ-7 as a control, a reference oximeter, and certified-grade sensing for any real mine use. See the roadmap in the README.
+A gas test with known mixtures, a heater drive that follows the datasheet, a second MQ-7 as a control, a reference oximeter, and certified-grade sensing for any real mine use. See "Next" in the Stage 3 README.
